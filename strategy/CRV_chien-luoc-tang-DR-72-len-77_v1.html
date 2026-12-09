@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerViet — Chiến Lược Đẩy DR 72 → 77 (Hậu Gỡ vieclam.tuoitre.vn)</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --blue: #1b4d89;
+      --blue-mid: #2563eb;
+      --blue-soft: #eff5fc;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #dce4ef;
+      --text: #1e293b;
+      --muted: #52637a;
+      --red-bg: #fde8e8; --red-fg: #9b1c1c; --red-bd: #f8b4b4;
+      --amber-bg: #fef3c7; --amber-fg: #92400e; --amber-bd: #fcd34d;
+      --green-bg: #def7ec; --green-fg: #03543f; --green-bd: #84e1bc;
+      --purple-bg: #f3e8ff; --purple-fg: #6b21a8; --purple-bd: #d8b4fe;
+      --slate-bg: #f1f5f9; --slate-fg: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 1260px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1f3a 0%, #1b4d89 65%, #2563eb 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 12px 32px rgba(15, 41, 74, 0.16);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 25px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+    .hero p { font-size: 13.5px; color: rgba(255,255,255,0.88); max-width: 820px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-white { background: #fff; color: var(--navy); }
+    .btn-ghost { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 1050px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      border-top: 4px solid var(--blue);
+      box-shadow: 0 2px 6px rgba(15,41,74,0.04);
+    }
+    .kpi-card.green { border-top-color: #059669; }
+    .kpi-card.amber { border-top-color: #d97706; }
+    .kpi-card.purple { border-top-color: #7c3aed; }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; line-height: 1.15; }
+    .kpi-card.green .kpi-val { color: #047857; }
+    .kpi-card.purple .kpi-val { color: #6d28d9; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Section */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15,41,74,0.04);
+    }
+    .section-head {
+      background: var(--blue-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-head h2 { font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .section-head .meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .section-body { padding: 18px 20px; }
+
+    /* Math & Pitfalls Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    @media (max-width: 1100px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .grid-2, .grid-5 { grid-template-columns: 1fr; } }
+
+    .box {
+      border-radius: 12px;
+      padding: 15px 17px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .box.danger { background: #fff5f5; border-color: var(--red-bd); }
+    .box.ok { background: #f0fdf4; border-color: var(--green-bd); }
+    .box.info { background: #eff6ff; border-color: #bfdbfe; }
+    .box h3 { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .box ul { padding-left: 18px; font-size: 13px; }
+    .box li { margin-bottom: 6px; }
+
+    /* Pillar cards */
+    .pillar {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 4px solid var(--blue);
+    }
+    .pillar.p1 { border-top-color: #7c3aed; }
+    .pillar.p2 { border-top-color: #059669; }
+    .pillar.p3 { border-top-color: #2563eb; }
+    .pillar.p4 { border-top-color: #d97706; }
+    .pillar.p5 { border-top-color: #0f294a; }
+    .pillar-num { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .pillar h3 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin: 3px 0 6px; line-height: 1.3; }
+    .pillar p { font-size: 12.6px; color: var(--muted); }
+    .pillar-kpi {
+      background: var(--blue-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-red { background: var(--red-bg); color: var(--red-fg); border: 1px solid var(--red-bd); }
+    .b-amber { background: var(--amber-bg); color: var(--amber-fg); border: 1px solid var(--amber-bd); }
+    .b-green { background: var(--green-bg); color: var(--green-fg); border: 1px solid var(--green-bd); }
+    .b-purple { background: var(--purple-bg); color: var(--purple-fg); border: 1px solid var(--purple-bd); }
+    .b-blue { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .b-gray { background: var(--slate-bg); color: var(--slate-fg); border: 1px solid var(--border); }
+
+    /* Table & Filters */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .chip:hover:not(.active) { background: var(--blue-soft); border-color: var(--blue); }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .pbar { flex: 1; max-width: 260px; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, #059669, #10b981); transition: width 0.2s; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.done-row { opacity: 0.52; background: #f8fafc; }
+    tr.done-row .dom-name { text-decoration: line-through; }
+    tr.hidden-row { display: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .center { text-align: center; }
+    .chk { width: 17px; height: 17px; accent-color: #059669; cursor: pointer; margin-top: 2px; }
+    .dom-name { font-weight: 700; color: var(--navy); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; }
+    .sub-note { font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+
+    /* Templates */
+    .tpl-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .tpl-head {
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tpl-head strong { font-size: 13px; color: var(--navy); }
+    .tpl-pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5px; }
+      .hero-actions, .controls, .no-print { display: none !important; }
+      .hero { background: #0f294a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
+      .section { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <span class="hero-tag">CHIẾN LƯỢC OFFPAGE · Q1–Q2/2027 · CAREERVIET.VN</span>
+        <h1>Chiến Lược Đẩy DR 72 → 77 Sau Khi Gỡ vieclam.tuoitre.vn</h1>
+        <p>
+          Lộ trình 6 tháng dựa trên nền dữ liệu live Ahrefs ngày <strong>08/12/2026</strong> (<strong>952 Dofollow RD</strong> không tính <code>tuoitre.vn</code>) kết hợp danh sách <strong>70 Target Domains mới có sức đẩy DR cao nhất</strong> (đã kiểm chứng 100% hiện chưa có Dofollow live về CareerViet), chia 4 nhóm thực thi: Trường ĐH/Gov · Báo chí DF &amp; Data PR · HR-Tech/SaaS · Badge Doanh nghiệp NTD.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-white" onclick="exportVisibleCSV()">📥 Xuất CSV List Domain</button>
+        <button class="btn btn-ghost" onclick="window.print()">🖨️ In / Xuất PDF</button>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Nền DR hiện tại</div>
+        <div class="kpi-val">DR 72</div>
+        <div class="kpi-sub">952 DF RD (không tính tuoitre.vn)</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Mục tiêu 6 tháng</div>
+        <div class="kpi-val">DR 75–77</div>
+        <div class="kpi-sub">Tăng +3 đến +5 bậc trên thang logarit</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Mục tiêu DF RD Mới</div>
+        <div class="kpi-val">+150–220</div>
+        <div class="kpi-sub">Unique Dofollow RD (DR 45–87, ít outbound)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Nền DR ≥ 70 hiện có</div>
+        <div class="kpi-val">116 DF RD</div>
+        <div class="kpi-sub">42 DF RD DR≥80 · 74 DF RD DR 70–79</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Tiềm năng NF → DF</div>
+        <div class="kpi-val">62 domain</div>
+        <div class="kpi-sub">DR ≥ 70 đang trỏ NF-only (0 điểm DR)</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Target List Đợt 1</div>
+        <div class="kpi-val">70 domain</div>
+        <div class="kpi-sub">20 Edu/Gov · 20 Báo · 15 SaaS · 15 NTD</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: DR MATH & PITFALLS -->
+    <section class="section">
+      <div class="section-head">
+        <h2>📐 Phần 1 · Bản Chất Toán Học Để Leo Thang DR 72 → 77 (Tránh Đốt Tiền Sai Chỗ)</h2>
+        <span class="meta">Ahrefs DR = Thang logarit × Unique Dofollow RD × (Sức mạnh nguồn ÷ Dofollow linked domains)</span>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="box danger">
+            <h3>❌ 3 Việc KHÔNG Giúp Tăng DR 72 → 75+ (Tránh dồn ngân sách)</h3>
+            <ul>
+              <li><strong>Mua thêm hàng nghìn textlink sidebar trên 20–30 báo cũ:</strong> Ahrefs chỉ đếm mỗi domain <strong>1 lần duy nhất</strong>. Đặt 1 link hay 500 link trên cùng <code>baophapluat.vn</code> vẫn là 1 RD → DR <strong>+0 điểm</strong>.</li>
+              <li><strong>Book PR báo lớn nhưng gắn <code>NOFOLLOW</code>:</strong> Hiện có <strong>62 domain DR ≥ 70</strong> trỏ về CareerViet dạng NOFOLLOW-only (<code>vnexpress</code> 90, <code>dantri</code> 85, <code>tienphong</code> 82, <code>soha</code> 76…). Có ích cho Brand/Traffic nhưng đóng góp <strong>= 0 cho DR</strong>.</li>
+              <li><strong>Bơm Social Profile / Web 2.0 / Directory đại trà:</strong> Các site này trỏ ra hàng trăm nghìn đến hàng triệu domain nên sức mạnh chia cho <code>df_linked_domains</code> bị loãng gần về 0.</li>
+            </ul>
+          </div>
+          <div class="box ok">
+            <h3>✅ Công Thức Đẩy DR Hiệu Quả Nhất Cho CareerViet</h3>
+            <ul>
+              <li><strong>Ưu tiên Domain MỚI (Unique DF RD) có <code>df_linked_domains</code> thấp:</strong> 1 link Dofollow từ trường ĐH (<code>ttn.edu.vn</code> DR 50 chỉ 18 outbound; <code>hcmuc.edu.vn</code> DR 48 chỉ 85 outbound) hoặc SaaS (<code>cnv.vn</code> DR 68 chỉ 29 outbound; <code>base.vn</code> DR 67 chỉ 207 outbound) <strong>nặng bằng 20–50 link từ site bán link</strong>.</li>
+              <li><strong>Giữ "mỏ neo" báo chính <code>tuoitre.vn</code> (DR 87 · 1.240 outbound):</strong> Chỉ cần giữ 1–2 bài PR Dofollow trên báo chính khi tắt <code>vieclam.tuoitre.vn</code> → giữ nguyên cột trụ DR 87 mà sạch 9,3M link mirror.</li>
+              <li><strong>Đòn bẩy quy mô miễn phí:</strong> Tận dụng tệp <strong>2.196 NTD</strong> (Badge <em>Enterprise of Choice</em>) + cứu <strong>29 trường ĐH</strong> đã mất + <strong>Data PR</strong> hàng quý từ khảo sát lương VietnamSalary.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 5 STRATEGIC PILLARS -->
+    <section class="section">
+      <div class="section-head">
+        <h2>🏛️ Phần 2 · Kiến Trúc Chiến Lược 5 Trụ Cột Tăng Trưởng DR Bền Vững</h2>
+        <span class="meta">Kết hợp đồng thời: Kéo tăng thật DR (Ahrefs) + Tăng thật TrustRank &amp; Organic Apply (Google)</span>
+      </div>
+      <div class="section-body">
+        <div class="grid-5">
+          <div class="pillar p1">
+            <div>
+              <div class="pillar-num">Trụ cột 1 · Chi phí ~0</div>
+              <h3>🎓 Cứu &amp; Mở Rộng Trường ĐH (.edu.vn) + Gov</h3>
+              <p>Cứu 29 trường ĐH vừa mất T10→T12 qua 301 redirect URL 404/410 + outreach 34 trường/KCN trong list 274 prospect đã link ≥ 2 đối thủ. Outbound siêu thấp → đẩy DR mạnh nhất.</p>
+            </div>
+            <div class="pillar-kpi">KPI: +40–55 DF RD (DR 48–76)</div>
+          </div>
+
+          <div class="pillar p2">
+            <div>
+              <div class="pillar-num">Trụ cột 2 · Scale lớn nhất</div>
+              <h3>🏢 Badge "Enterprise of Choice" cho NTD</h3>
+              <p>Tạo badge HTML nhúng có 1 link DF Brand/Naked cho Top 500 doanh nghiệp khách hàng (2.196 company page hiện ~0 RD vs TopCV 134 RD). Triển khai qua Sales/CS.</p>
+            </div>
+            <div class="pillar-kpi">KPI: +80–120 DF RD (DR 35–76)</div>
+          </div>
+
+          <div class="pillar p3">
+            <div>
+              <div class="pillar-num">Trụ cột 3 · Kéo đỉnh DR</div>
+              <h3>📰 Báo Chí DF Mới &amp; Digital Data PR</h3>
+              <p>Mở mới đầu báo DR 62–87 cho DF (chưa từng có DF) + giữ 1–2 bài DF báo chính <code>tuoitre.vn</code>. Chuẩn hóa 1 báo cáo dữ liệu lương/nhân sự mỗi quý để báo chí tự trích dẫn.</p>
+            </div>
+            <div class="pillar-kpi">KPI: +30–45 DF RD (DR 62–87)</div>
+          </div>
+
+          <div class="pillar p4">
+            <div>
+              <div class="pillar-num">Trụ cột 4 · Outbound siêu thấp</div>
+              <h3>💼 Đối Tác HR-Tech / B2B SaaS / Hiệp Hội</h3>
+              <p>Hợp tác Co-marketing, Webinar, Guest Post chuyên gia HR &amp; trang Đối tác với các SaaS DR 55–81 (<code>base.vn</code>, <code>misa</code>, <code>manatal</code>, <code>deel</code>, <code>anphabe</code>…).</p>
+            </div>
+            <div class="pillar-kpi">KPI: +15–25 DF RD (DR 50–85)</div>
+          </div>
+
+          <div class="pillar p5">
+            <div>
+              <div class="pillar-num">Trụ cột 5 · Giữ nền &amp; Tự hút</div>
+              <h3>🛠️ Linkable Tools &amp; Khóa Rò Rỉ Link</h3>
+              <p>Gom 4 Tool mới (lương OT, thử việc, trợ cấp, lương hưu) về thẳng <code>careerviet.vn/cong-cu/</code>. Fix 326 link NF ở 3 báo vendor &amp; reclaim 404/410 định kỳ hàng quý.</p>
+            </div>
+            <div class="pillar-kpi">KPI: Chặn rụng &gt;90% DF RD cũ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 6-MONTH ROADMAP -->
+    <section class="section">
+      <div class="section-head">
+        <h2>🗓️ Phần 3 · Lộ Trình Thực Thi 6 Tháng (T12/2026 → Q2/2027)</h2>
+        <span class="meta">Cam kết KPI đầu vào theo số DF RD mới DR ≥ 50 (không cam kết cứng điểm số công cụ bên thứ ba)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:165px;">Giai đoạn</th>
+              <th style="width:115px;">Mục tiêu DR</th>
+              <th style="width:140px;">KPI DF RD Mới</th>
+              <th>Hạng mục triển khai trọng tâm</th>
+              <th style="width:155px;">Chủ trì chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GĐ 1 · T12/2026 – T1/2027</strong><div class="sub-note">Giữ nền hậu gỡ tuoitre</div></td>
+              <td><span class="badge b-blue">DR 72 → 73</span></td>
+              <td><strong>+25–35 DF RD</strong><div class="sub-note">(gồm cứu .edu.vn)</div></td>
+              <td>
+                • Đặt 1–2 bài PR DF trên báo chính <code>tuoitre.vn</code> trước/ngay khi gỡ <code>vieclam.tuoitre.vn</code>.<br/>
+                • Cứu 29 trường <code>.edu.vn</code> bị mất (301 redirect URL 404/410) + fix 326 link NF của 3 báo vendor &amp; khôi phục <code>baodongnai.com.vn</code>.<br/>
+                • Book ngay các báo DF mở mới DR cao: <code>luatvietnam.vn</code> (81), <code>vietnamnet.vn</code> (86), <code>hanoimoi.vn</code> (74), <code>baoxaydung.vn</code> (77).
+              </td>
+              <td>SEO Lead · Tech · Offpage</td>
+            </tr>
+            <tr>
+              <td><strong>GĐ 2 · Q1/2027</strong><div class="sub-note">Tăng tốc 2 kênh miễn phí</div></td>
+              <td><span class="badge b-purple">DR 73 → 75</span></td>
+              <td><strong>+70–90 DF RD</strong><div class="sub-note">(DR 40–85)</div></td>
+              <td>
+                • Ra mắt bộ <strong>Badge Enterprise of Choice 2026</strong> + Badge Company Page → Team Sales/CS gửi Top 300 NTD lớn (mục tiêu 40–60 NTD gắn link DF).<br/>
+                • Outreach 15–20 trường ĐH/KCN mới trong danh sách bên dưới (<code>ulis.vnu</code>, <code>hcmut</code>, <code>neu</code>, <code>ctu</code>, <code>ptit</code>, <code>hungyen.gov.vn</code>).<br/>
+                • Phát hành <strong>Báo cáo Lương &amp; Xu hướng Tuyển dụng Tết 2027</strong> (Data PR) + hợp tác 10 đối tác HR-Tech/SaaS.
+              </td>
+              <td>Offpage · Sales/CS CRV · Content</td>
+            </tr>
+            <tr>
+              <td><strong>GĐ 3 · Q2/2027</strong><div class="sub-note">Chạm đỉnh bền vững</div></td>
+              <td><span class="badge b-green">DR 75 → 76–77</span></td>
+              <td><strong>+60–80 DF RD</strong><div class="sub-note">(DR 45–88)</div></td>
+              <td>
+                • Mở rộng chiến dịch Badge NTD đợt 2 lên nhóm 500–1.000 doanh nghiệp (đạt tổng +100 DF RD NTD).<br/>
+                • Đưa 4 công cụ tính lương/thuế mới lên trực tiếp <code>careerviet.vn/cong-cu/</code> để tự hút link tự nhiên.<br/>
+                • Phát hành Data PR Quý 2 (Khảo sát Nhân sự giữa năm) + mở mới 15–20 báo tỉnh/ngành DF chưa có trong hồ sơ.
+              </td>
+              <td>Offpage · Product CRV · PR</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE 70-DOMAIN TARGET DATABASE -->
+    <section class="section">
+      <div class="section-head">
+        <h2>🎯 Phần 4 · Danh Sách Mới 70 Target Domains Đẩy DR Mạnh Nhất (Đã Verify 0 DF Live ngày 08/12)</h2>
+        <span class="meta">Mọi domain đều đã đối chiếu ngược với 'Referring domain 08.12.2026.xlsx' — lọc &amp; xuất CSV trực tiếp</span>
+      </div>
+
+      <div class="controls">
+        <div class="chips" id="cat-filters">
+          <button class="chip active" data-cat="all">Tất cả (70)</button>
+          <button class="chip" data-cat="edu">🎓 Trường ĐH &amp; Gov (20)</button>
+          <button class="chip" data-cat="press">📰 Báo chí DF &amp; Data PR (20)</button>
+          <button class="chip" data-cat="saas">💼 HR-Tech &amp; SaaS (15)</button>
+          <button class="chip" data-cat="ntd">🏢 Doanh nghiệp NTD (15)</button>
+        </div>
+        <div class="search-row">
+          <select id="prio-filter" class="search-input" style="min-width:130px;">
+            <option value="all">Mọi ưu tiên</option>
+            <option value="P0">🔴 P0 · Làm ngay</option>
+            <option value="P1">🟠 P1 · Q1/2027</option>
+            <option value="P2">🟡 P2 · Q2/2027</option>
+          </select>
+          <input type="text" id="search-box" class="search-input" placeholder="Tìm domain, ngành, chiến thuật..." />
+          <button class="btn btn-green" onclick="exportVisibleCSV()">📥 Xuất CSV</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <strong>Tiến độ Outreach:</strong>
+        <div class="pbar"><div class="pfill" id="pfill"></div></div>
+        <span id="ptext" style="font-weight:700;color:var(--navy);">0 / 70 đã lấy được DF</span>
+        <span style="margin-left:auto;color:var(--muted);" id="showing-count">Đang hiển thị: 70 domain</span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="domain-table">
+          <thead>
+            <tr>
+              <th class="center" style="width:42px;">Done</th>
+              <th style="width:48px;">#</th>
+              <th style="min-width:210px;">Domain mục tiêu</th>
+              <th class="num" style="width:60px;">DR</th>
+              <th style="width:140px;">Nhóm</th>
+              <th style="width:92px;">Ưu tiên</th>
+              <th style="width:145px;">Trạng thái `08/12`</th>
+              <th style="min-width:290px;">Chiến thuật tiếp cận &amp; Trang đích đề xuất</th>
+            </tr>
+          </thead>
+          <tbody id="domain-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: READY-TO-USE OUTREACH TEMPLATES -->
+    <section class="section">
+      <div class="section-head">
+        <h2>✉️ Phần 5 · 3 Mẫu Outreach Sẵn Dùng Cho Team Offpage &amp; Sales/CS (Copy 1-Click)</h2>
+        <span class="meta">Áp dụng trực tiếp cho Trụ cột 1, 2 và 4</span>
+      </div>
+      <div class="section-body">
+        <div class="grid-3">
+          <div class="tpl-card">
+            <div class="tpl-head">
+              <strong>1. Mẫu Badge NTD (Enterprise of Choice / Company Page)</strong>
+              <button class="btn btn-primary" style="padding:5px 10px;font-size:12px;" onclick="copyTpl('tpl1', this)">📋 Copy</button>
+            </div>
+            <div class="tpl-pre" id="tpl1">Chào anh/chị [Tên HR/Marketing],
+
+Chúc mừng [Tên Công ty] đang thu hút lượt quan tâm cao trên CareerViet (hiện trang tuyển dụng của quý công ty đạt [X] lượt xem/tháng).
+
+Để ứng viên tìm hiểu về [Tên Công ty] có thể truy cập và nộp hồ sơ trực tiếp nhanh nhất, CareerViet gửi tặng bộ nút/badge chính thức "Ứng tuyển trực tiếp trên CareerViet" (hoặc huy hiệu "Nhà tuyển dụng yêu thích") để gắn tại trang Tuyển dụng / Footer website công ty:
+
+&lt;a href="https://careerviet.vn/vi/nha-tuyen-dung/[slug-cong-ty]" target="_blank"&gt;Xem tin tuyển dụng của [Tên Công ty] trên CareerViet&lt;/a&gt;
+
+Khi gắn nút này, ứng viên từ website công ty sẽ đồng bộ thẳng về hệ thống quản lý hồ sơ trên CareerViet. Anh/chị chuyển giúp team kỹ thuật gắn lên trang Tuyển dụng nhé!</div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-head">
+              <strong>2. Mẫu Outreach Cổng Việc Làm Trường ĐH (.edu.vn)</strong>
+              <button class="btn btn-primary" style="padding:5px 10px;font-size:12px;" onclick="copyTpl('tpl2', this)">📋 Copy</button>
+            </div>
+            <div class="tpl-pre" id="tpl2">Kính gửi Trung tâm Hướng nghiệp &amp; Việc làm sinh viên — [Tên Trường ĐH],
+
+Em là [Tên] đại diện CareerViet.vn. Hiện CareerViet đang có hơn [X] tin tuyển dụng Thực tập sinh &amp; Fresher phù hợp trực tiếp với sinh viên [Khoa/Trường] (kèm công cụ tạo CV chuẩn ATS &amp; cẩm nang phỏng vấn miễn phí).
+
+Em nhận thấy cổng thông tin việc làm sinh viên của trường đang có mục "Đối tác tuyển dụng / Cơ hội thực tập" (hoặc link cũ trỏ về CareerViet bị lỗi 404). Bên em xin phép đề xuất cập nhật đường dẫn chính thức về kho việc làm Thực tập sinh &amp; ngành [Ngành] để sinh viên trường truy cập hoàn toàn miễn phí:
+• URL: https://careerviet.vn/viec-lam/thuc-tap-sinh-k-vi.html
+• Hoặc hỗ trợ đồng tổ chức Workshop kỹ năng viết CV / Ngày hội việc làm cùng nhà trường.
+
+Rất mong nhận được phản hồi từ Quý Thầy/Cô!</div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-head">
+              <strong>3. Mẫu Đổi Chéo Guest Post / Partner HR-Tech &amp; SaaS</strong>
+              <button class="btn btn-primary" style="padding:5px 10px;font-size:12px;" onclick="copyTpl('tpl3', this)">📋 Copy</button>
+            </div>
+            <div class="tpl-pre" id="tpl3">Chào team Marketing / Partnership [Tên SaaS — vd Base.vn / MISA AMIS],
+
+CareerViet.vn (mạng việc làm &amp; tuyển dụng hàng đầu VN với &gt;5 triệu lượt xem/tháng) đang triển khai chuỗi bài phân tích dữ liệu thị trường lao động &amp; chuyển đổi số nhân sự 2027.
+
+Bên em rất muốn đề xuất hợp tác nội dung 2 chiều (Win–Win) giữa 2 thương hiệu:
+1. CareerViet cung cấp dữ liệu độc quyền từ Khảo sát Lương VietnamSalary 2027 để đồng xuất bản bài phân tích chuyên sâu trên blog của [Tên SaaS] (kèm 1 trích dẫn nguồn Dofollow về CareerViet).
+2. Đổi lại, CareerViet sẽ giới thiệu giải pháp của [Tên SaaS] trong chuyên mục Cẩm nang HR / Hệ sinh thái đối tác trên CareerViet.vn.
+
+Anh/chị xem nếu phù hợp mình trao đổi nhanh 15 phút trong tuần này nhé!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Tạo ngày 09/12/2026 · Dự án SEO CareerViet.vn · Dữ liệu xác minh: <code>Referring domain 08.12.2026.xlsx</code> · <code>CAREERVIET_phan-loai-refdomains_2026-10-05_v1.xlsx</code> · <code>CAREERVIET_backlink-research-doi-thu_v1.xlsx</code> (7-Prospect-274).
+    </footer>
+  </div>
+
+  <script>
+    // 70 Verified High-DR Target Domains (All confirmed 0 live DF links on 08/12/2026, except tuoitre.vn main-site anchor strategy)
+    const DOMAINS = [
+      // === NHÓM 1: 20 TRƯỜNG ĐH & CƠ QUAN NHÀ NƯỚC (.edu.vn / .gov.vn / .org.vn) ===
+      { id: 1, dom: "student.ulis.vnu.edu.vn", dr: 76, cat: "edu", prio: "P0", st: "Chưa có (ĐT: 2)", strat: "Mở mới · Cổng SV ĐH Ngoại ngữ ĐHQGHN — đề xuất mục việc làm ngôn ngữ/thực tập về /viec-lam/ha-noi-l4-vi.html" },
+      { id: 2, dom: "coe.ctu.edu.vn", dr: 70, cat: "edu", prio: "P0", st: "Chưa có (ĐT: 2)", strat: "Mở mới · Khoa Công nghệ ĐH Cần Thơ — bổ sung link sạch cho /viec-lam/can-tho-l71-vi.html" },
+      { id: 3, dom: "fme.hcmut.edu.vn", dr: 69, cat: "edu", prio: "P0", st: "Chưa có (ĐT: 3)", strat: "Mở mới · Khoa Cơ khí ĐH Bách Khoa TP.HCM (trỏ cả 3 đối thủ) — tài trợ workshop CV kỹ sư → /ho-chi-minh-l8-vi.html" },
+      { id: 4, dom: "jobs.neu.edu.vn", dr: 67, cat: "edu", prio: "P0", st: "Chưa có (ĐT: 3)", strat: "Mở mới · Cổng việc làm ĐH Kinh tế Quốc dân (trỏ cả 3 đối thủ) — hợp tác đăng tin thực tập sinh kinh tế/kế toán" },
+      { id: 5, dom: "vnuhcm.edu.vn", dr: 63, cat: "edu", prio: "P0", st: "Mất T10→T12 (-15 DF)", strat: "Cứu link · Outbound chỉ 457 — kiểm tra Ahrefs Lost 404/301 + liên hệ ĐHQG TP.HCM khôi phục link" },
+      { id: 6, dom: "phnt.hcmuaf.edu.vn", dr: 63, cat: "edu", prio: "P1", st: "Chưa có (ĐT: 3)", strat: "Mở mới · ĐH Nông Lâm TP.HCM (trỏ cả 3 đối thủ) — gửi danh mục tin thực tập & tạo CV miễn phí" },
+      { id: 7, dom: "pace.edu.vn", dr: 62, cat: "edu", prio: "P1", st: "Đang NF-only (ĐT: 3)", strat: "Chuyển NF→DF · Học viện Quản lý PACE (416 outbound, 335k traffic) — hợp tác bài quản trị nhân sự / báo cáo lương" },
+      { id: 8, dom: "banqlkcn.hungyen.gov.vn", dr: 61, cat: "edu", prio: "P0", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới (.gov.vn) · Ban QL KCN Hưng Yên (đối thủ có DF) — đề xuất liên kết trang tuyển dụng KCN miền Bắc" },
+      { id: 9, dom: "ptit.edu.vn", dr: 60, cat: "edu", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới · Học viện Công nghệ Bưu chính Viễn thông — hợp tác tin tuyển dụng IT / CNTT" },
+      { id: 10, dom: "hcmute.edu.vn", dr: 59, cat: "edu", prio: "P0", st: "Mất T10→T12 (-63 DF)", strat: "Cứu link · ĐH Sư phạm Kỹ thuật TP.HCM — rà 404/410 để 301 redirect và kiểm tra widget cũ trên ffl.hcmute.edu.vn" },
+      { id: 11, dom: "csaed.hcmue.edu.vn", dr: 59, cat: "edu", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới · ĐH Sư phạm TP.HCM — gửi kho việc làm Giáo dục Đào tạo (/giao-duc-dao-tao-tai-ho-chi-minh-c13l8-vi.html)" },
+      { id: 12, dom: "usth.edu.vn", dr: 56, cat: "edu", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới · ĐH Khoa học & Công nghệ Hà Nội — chia sẻ cơ hội thực tập sinh & việc làm tiếng Anh" },
+      { id: 13, dom: "hvtc.edu.vn", dr: 55, cat: "edu", prio: "P0", st: "Mất T10→T12 (-143 DF)", strat: "Cứu link · Học viện Tài chính (961 outbound) — kiểm tra nguyên nhân mất 143 DF link, dựng 301 cứu ngay" },
+      { id: 14, dom: "hlu.edu.vn", dr: 53, cat: "edu", prio: "P0", st: "Mất T10→T12 (-155 DF)", strat: "Cứu link · ĐH Luật Hà Nội (787 outbound) — cứu 155 DF link (cực giá trị cho cụm /luat-phap-ly-c24 & tool thuế/BHXH)" },
+      { id: 15, dom: "sgu.edu.vn", dr: 53, cat: "edu", prio: "P0", st: "Mất T10→T12 (-28 DF)", strat: "Cứu link · ĐH Sài Gòn (chỉ 309 outbound!) — rà URL mất 404/301 khôi phục ngay" },
+      { id: 16, dom: "buv.edu.vn", dr: 53, cat: "edu", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới · ĐH Anh Quốc Việt Nam (BUV) — tài trợ career fair / link tài nguyên CV tiếng Anh" },
+      { id: 17, dom: "dthu.edu.vn", dr: 52, cat: "edu", prio: "P1", st: "Mất T10→T12 (-2 DF)", strat: "Cứu link · ĐH Đồng Tháp (438 outbound) — kiểm tra link gãy từ mục hướng nghiệp sinh viên" },
+      { id: 18, dom: "ttn.edu.vn", dr: 50, cat: "edu", prio: "P0", st: "Mất T10→T12 (-12 DF)", strat: "Cứu link · ĐH Tây Nguyên — CHỈ 18 OUTBOUND DOMAINS (tỷ lệ truyền DR cực khủng!) → ưu tiên cứu số 1" },
+      { id: 19, dom: "humg.edu.vn", dr: 49, cat: "edu", prio: "P0", st: "Mất T10→T12 (-325 DF)", strat: "Cứu link · ĐH Mỏ - Địa chất (mất nhiều link nhất: 325 DF) — check 404/301 & liên hệ cổng SV trường" },
+      { id: 20, dom: "hcmuc.edu.vn", dr: 48, cat: "edu", prio: "P0", st: "Mất T10→T12 (-76 DF)", strat: "Cứu link · ĐH Văn hóa TP.HCM — CHỈ 85 OUTBOUND DOMAINS → cứu 76 DF link giúp giữ DR rất tốt" },
+
+      // === NHÓM 2: 20 BÁO CHÍ & TẠP CHÍ DOFOLLOW MỚI + DATA PR ===
+      { id: 21, dom: "tuoitre.vn", dr: 87, cat: "press", prio: "P0", st: "Mỏ neo hậu gỡ mirror", strat: "BẮT BUỘC · Đặt 1–2 bài PR/chuyên mục có link DF trên báo chính tuoitre.vn (1.240 outbound) khi tắt vieclam.tuoitre.vn" },
+      { id: 22, dom: "vietnamnet.vn", dr: 86, cat: "press", prio: "P0", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới DF · Book bài PR / Data PR Báo cáo Lương 2027 (báo lớn DR 86 đối thủ đang có DF)" },
+      { id: 23, dom: "luatvietnam.vn", dr: 81, cat: "press", prio: "P0", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới DF · Đầu báo pháp luật uy tín hỗ trợ 2 link Dofollow — trỏ về cụm Tool tính lương/thuế & /ke-toan" },
+      { id: 24, dom: "en.prnasia.com", dr: 80, cat: "press", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Data PR Quốc tế · Phát hành thông cáo tiếng Anh Báo cáo Thị trường Lao động VN 2027 → hút syndication DF" },
+      { id: 25, dom: "baoxaydung.vn", dr: 77, cat: "press", prio: "P0", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới DF · Báo Xây dựng (đối thủ có DF) — đúng chủ đề trỏ về /viec-lam/xay-dung-tai-ho-chi-minh-c8l8-vi.html" },
+      { id: 26, dom: "hanoimoi.vn", dr: 74, cat: "press", prio: "P0", st: "Mất / 0 link (ĐT: 3 · DF)", strat: "Mở mới DF · Báo lõi Hà Nội (chưa lên slot T10) — book bài PR/chuyên mục DF trỏ về /viec-lam/ha-noi-l4-vi.html" },
+      { id: 27, dom: "thethaovanhoa.vn", dr: 73, cat: "press", prio: "P1", st: "Chưa có (ĐT: 2)", strat: "Mở mới · Thông tấn xã VN — gửi bài Data PR xu hướng nghề nghiệp Gen Z / thương lượng link DF" },
+      { id: 28, dom: "baodongnai.com.vn", dr: 71, cat: "press", prio: "P0", st: "Rụng 100% (ĐT: 2 · DF)", strat: "Khôi phục DF · Yêu cầu vendor khôi phục + book 1 bài PR in-content DF trỏ về /viec-lam/dong-nai-l61-vi.html" },
+      { id: 29, dom: "baolamdong.vn", dr: 71, cat: "press", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới DF · Báo địa phương Lâm Đồng (Vieclam24h có DF) — bài PR in-content về /viec-lam/lam-dong-l63-vi.html" },
+      { id: 30, dom: "baohatinh.vn", dr: 71, cat: "press", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Mở mới DF · Nằm trong Top 6 báo bền không rụng link của Vieclam24h — book bài PR DF" },
+      { id: 31, dom: "baoquangninh.vn", dr: 69, cat: "press", prio: "P2", st: "Chưa có (ĐT: 2)", strat: "Mở mới · Báo tỉnh công nghiệp/du lịch trọng điểm phía Bắc — mở rộng unique domain báo địa phương" },
+      { id: 32, dom: "huengaynay.vn", dr: 63, cat: "press", prio: "P1", st: "Mất T10→T12 (ĐT: 2)", strat: "Khôi phục DF · Báo Thừa Thiên Huế — book bài in-content DF trỏ về /viec-lam/thua-thien-hue-l54-vi.html" },
+      { id: 33, dom: "thoibaonganhang.vn", dr: 63, cat: "press", prio: "P1", st: "Mất T10→T12", strat: "Khôi phục DF · Top 6 báo không rụng link benchmark — cực hợp trỏ về /viec-lam/ngan-hang-c19-vi.html" },
+      { id: 34, dom: "nhadautu.vn", dr: 62, cat: "press", prio: "P1", st: "Chưa có (ĐT: 2)", strat: "Mở mới DF · Tạp chí Nhà đầu tư — gửi bài phân tích thị trường nhân sự cấp cao / tài chính ngân hàng" },
+      { id: 35, dom: "markettimes.vn", dr: 62, cat: "press", prio: "P2", st: "Chưa có (ĐT: 2)", strat: "Mở mới · Báo kinh tế thị trường — phù hợp bài Data PR lương thưởng 2027" },
+      { id: 36, dom: "vnexpress.net", dr: 90, cat: "press", prio: "P1", st: "Đang NF-only (5 link)", strat: "Data PR / Earned · Outbound 3.935 — gửi báo cáo độc quyền chuyên mục Kinh doanh/Nhịp sống để tăng cơ hội trích dẫn & brand authority" },
+      { id: 37, dom: "dantri.com.vn", dr: 85, cat: "press", prio: "P1", st: "Đang NF-only (1 link)", strat: "Data PR · Outbound chỉ 722 — tài trợ chuyên mục Việc làm / gửi số liệu khảo sát lao động định kỳ" },
+      { id: 38, dom: "tienphong.vn", dr: 82, cat: "press", prio: "P2", st: "Đang NF-only (27 link)", strat: "Chuyển đổi · Outbound chỉ 159 — thương lượng gói PR chuyên đề có link DF khi ký combo Q1/2027" },
+      { id: 39, dom: "kenh14.vn", dr: 78, cat: "press", prio: "P2", st: "Chưa có (ĐT: 3)", strat: "Data PR Gen Z · Trỏ cả 3 đối thủ — hợp tác nội dung khảo sát lương Gen Z / mẫu CV (trỏ về /cv-hay)" },
+      { id: 40, dom: "znews.vn", dr: 78, cat: "press", prio: "P2", st: "Chưa có (ĐT: 2)", strat: "Data PR · Gửi thông cáo Báo cáo Lương & Tuyển dụng 2027 (chuyên mục Kinh doanh / Công sở)" },
+
+      // === NHÓM 3: 15 ĐỐI TÁC HR-TECH, B2B SAAS & HIỆP HỘI ===
+      { id: 41, dom: "jetro.go.jp", dr: 85, cat: "saas", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "Hợp tác dữ liệu · Tổ chức Xúc tiến Thương mại Nhật Bản — chia sẻ báo cáo nhân sự khối FDI Nhật tại VN (trỏ /viec-lam/tieng-nhat)" },
+      { id: 42, dom: "deel.com", dr: 81, cat: "saas", prio: "P1", st: "Chưa có (ĐT: 2 · DF)", strat: "B2B Partner / Guest Post · Nền tảng HR toàn cầu (đối thủ có DF) — đề xuất góp số liệu lương VN trong Global Hiring Guide" },
+      { id: 43, dom: "tenten.vn", dr: 79, cat: "saas", prio: "P2", st: "Chưa có (ĐT: 2)", strat: "Co-marketing · Blog doanh nghiệp/SME lớn — trao đổi bài viết xây dựng website tuyển dụng & tuyển nhân sự IT" },
+      { id: 44, dom: "nhanhoa.com", dr: 79, cat: "saas", prio: "P2", st: "Chưa có (ĐT: 2)", strat: "Co-marketing · Đổi chéo bài viết chuyên đề SME tuyển dụng hiệu quả 2027" },
+      { id: 45, dom: "amis.misa.vn", dr: 73, cat: "saas", prio: "P0", st: "Chưa có (ĐT: 3)", strat: "HR-Tech Partner · MISA AMIS HRM (trỏ cả 3 đối thủ!) — đề xuất tích hợp/hợp tác nội dung HRM + bài phân tích thuế TNCN/lương" },
+      { id: 46, dom: "manatal.com", dr: 72, cat: "saas", prio: "P0", st: "Chưa có (ĐT: 3)", strat: "ATS Integration · Phần mềm ATS tích hợp job board (trỏ cả 3 đối thủ!) — đăng ký CareerViet vào trang Supported Job Boards (link DF)" },
+      { id: 47, dom: "cnv.vn", dr: 68, cat: "saas", prio: "P0", st: "Đang NF-only (ĐT: 2)", strat: "Chuyển NF→DF · CHỈ 29 OUTBOUND DOMAINS (tỉ lệ truyền DR cực khủng!) — liên hệ đối tác đổi sang DF trong bài/trang đối tác" },
+      { id: 48, dom: "base.vn", dr: 67, cat: "saas", prio: "P0", st: "Đang NF-only (ĐT: 3)", strat: "HR-Tech Partner · CHỈ 207 OUTBOUND DOMAINS — hợp tác Base E-Hiring tích hợp đăng tin / đồng tổ chức webinar HR (link DF)" },
+      { id: 49, dom: "accesstrade.vn", dr: 65, cat: "saas", prio: "P1", st: "Chưa có (ĐT: 2)", strat: "Partner / Guest Post · Gửi bài xu hướng việc làm Digital Marketing / Affiliate 2027" },
+      { id: 50, dom: "meinvoice.vn", dr: 64, cat: "saas", prio: "P1", st: "Chưa có (ĐT: 2)", strat: "Guest Post Kế toán · Hệ sinh thái MISA — hợp tác bài hướng dẫn tính thuế TNCN/lương trỏ về /tinh-luong-gross-net & /ke-toan" },
+      { id: 51, dom: "anphabe.com", dr: 58, cat: "saas", prio: "P1", st: "Chưa có (ĐT: 3)", strat: "Cộng đồng HR · Trỏ cả 3 đối thủ — hợp tác chéo khảo sát nhân sự / bài chuyên gia thương hiệu nhà tuyển dụng" },
+      { id: 52, dom: "trungtamwto.vn", dr: 57, cat: "saas", prio: "P1", st: "Chưa có (ĐT: 3)", strat: "Tổ chức VCCI · Trung tâm WTO & Hội nhập — gửi số liệu thị trường lao động xuất nhập khẩu/logistics (/logistics-k-vi.html)" },
+      { id: 53, dom: "wtocenter.vn", dr: 55, cat: "saas", prio: "P2", st: "Chưa có (ĐT: 2)", strat: "Tổ chức VCCI (bản EN) — chia sẻ dữ liệu nguồn nhân lực FDI tại Việt Nam" },
+      { id: 54, dom: "vnba.org.vn", dr: 50, cat: "saas", prio: "P1", st: "Chưa có (ĐT: 2)", strat: "Hiệp hội Ngân hàng VN · Gửi báo cáo nhân sự & mức lương ngành Ngân hàng 2027 → trỏ DF về /viec-lam/ngan-hang-c19-vi.html" },
+      { id: 55, dom: "dolenglish.vn", dr: 47, cat: "saas", prio: "P2", st: "Đang NF-only (896k tr)", strat: "Chuyển NF→DF · CHỈ 202 OUTBOUND DOMAINS, traffic gần 900k — hợp tác chuyên mục CV tiếng Anh & phỏng vấn IELTS" },
+
+      // === NHÓM 4: 15 DOANH NGHIỆP NTD TIÊU BIỂU (CHIẾN DỊCH BADGE ENTERPRISE OF CHOICE / COMPANY PAGE) ===
+      { id: 56, dom: "fpt.com.vn", dr: 76, cat: "ntd", prio: "P0", st: "Mẫu Top NTD (0 DF)", strat: "Badge Enterprise of Choice · Team Sales/CS gửi badge + nút 'Ứng tuyển trên CareerViet' gắn tại trang Tuyển dụng tập đoàn" },
+      { id: 57, dom: "vingroup.net", dr: 74, cat: "ntd", prio: "P1", st: "Mẫu Top NTD (0 DF)", strat: "Badge Enterprise of Choice · Gắn huy hiệu Nhà tuyển dụng yêu thích 2026 trỏ DF về trang sự kiện / company page" },
+      { id: 58, dom: "fptshop.com.vn", dr: 74, cat: "ntd", prio: "P0", st: "Mẫu Top NTD (0 DF)", strat: "Badge NTD · Gửi gói nút nhúng tin tuyển dụng khối bán lẻ cho trang tuyển dụng FPT Shop" },
+      { id: 59, dom: "nguyenkim.com", dr: 74, cat: "ntd", prio: "P0", st: "Vừa mất T10→T12 (-2 DF)", strat: "Cứu link NTD · Đã từng có 2 link DF đến 05/10 — CS liên hệ khôi phục link trên trang tuyển dụng Nguyễn Kim" },
+      { id: 60, dom: "vietcombank.com.vn", dr: 73, cat: "ntd", prio: "P1", st: "Mẫu Top NTD (0 DF)", strat: "Badge Enterprise of Choice · Đề xuất gắn huy hiệu Nhà tuyển dụng yêu thích ngành Ngân hàng có link DF" },
+      { id: 61, dom: "techcombank.com", dr: 72, cat: "ntd", prio: "P0", st: "Mẫu Top NTD (0 DF)", strat: "Badge Enterprise of Choice · Khách hàng lớn tuyển dụng thường xuyên — gửi badge tích hợp trang Careers" },
+      { id: 62, dom: "vpbank.com.vn", dr: 71, cat: "ntd", prio: "P1", st: "Mẫu Top NTD (0 DF)", strat: "Badge NTD · Gửi nút 'Xem vị trí đang tuyển trên CareerViet' qua Account Manager phụ trách khối Ngân hàng" },
+      { id: 63, dom: "mbbank.com.vn", dr: 70, cat: "ntd", prio: "P0", st: "Mẫu Top NTD (0 DF)", strat: "Badge NTD · Khối tài chính công nghệ — đính kèm mã nhúng badge ở email báo cáo hiệu quả tin tuyển dụng" },
+      { id: 64, dom: "vinamilk.com.vn", dr: 69, cat: "ntd", prio: "P1", st: "Mẫu Top NTD (0 DF)", strat: "Badge Enterprise of Choice · Thương hiệu dẫn đầu FMCG — gửi chứng nhận & badge HTML gắn mục Giải thưởng/Tuyển dụng" },
+      { id: 65, dom: "masangroup.com", dr: 66, cat: "ntd", prio: "P1", st: "Mẫu Top NTD (0 DF)", strat: "Badge NTD · Đề xuất đồng bộ link trang công ty CareerViet tại mục Cơ hội nghề nghiệp" },
+      { id: 66, dom: "mwg.vn", dr: 65, cat: "ntd", prio: "P1", st: "Mẫu Top NTD (0 DF)", strat: "Badge NTD · Thế Giới Di Động — gửi badge tuyển dụng bán lẻ quy mô lớn" },
+      { id: 67, dom: "nestle.com.vn", dr: 64, cat: "ntd", prio: "P1", st: "Mẫu Top NTD (0 DF)", strat: "Badge Enterprise of Choice · Khối MNC FMCG — gắn huy hiệu giải thưởng trỏ về trang Enterprise of Choice" },
+      { id: 68, dom: "unilever.com.vn", dr: 62, cat: "ntd", prio: "P2", st: "Mẫu Top NTD (0 DF)", strat: "Badge Enterprise of Choice · Khối MNC — gửi chứng nhận & badge cho trang Employer Branding" },
+      { id: 69, dom: "sunhouse.com.vn", dr: 61, cat: "ntd", prio: "P2", st: "Mẫu Top NTD (0 DF)", strat: "Badge NTD · Doanh nghiệp sản xuất/gia dụng lớn — dễ triển khai gắn link footer trang Tuyển dụng" },
+      { id: 70, dom: "thacogroup.vn", dr: 58, cat: "ntd", prio: "P2", st: "Mẫu Top NTD (0 DF)", strat: "Badge NTD · Tập đoàn công nghiệp đa ngành (nhu cầu tuyển lớn tại Quảng Nam/HCM/HN) — gửi bộ badge qua CS" },
+    ];
+
+    const CAT_META = {
+      edu: { label: "🎓 Trường ĐH & Gov", cls: "b-purple" },
+      press: { label: "📰 Báo chí & Data PR", cls: "b-blue" },
+      saas: { label: "💼 HR-Tech & SaaS", cls: "b-amber" },
+      ntd: { label: "🏢 Doanh nghiệp NTD", cls: "b-green" },
+    };
+    const PRIO_META = {
+      P0: { label: "🔴 P0 · Khẩn", cls: "b-red" },
+      P1: { label: "🟠 P1 · Q1/27", cls: "b-amber" },
+      P2: { label: "🟡 P2 · Q2/27", cls: "b-gray" },
+    };
+
+    const STORE_KEY = "crv_dr72_77_domains_v1";
+    let doneMap = {};
+    try { doneMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
+
+    let curCat = "all";
+    let curPrio = "all";
+    let curQuery = "";
+
+    const tbody = document.getElementById("domain-tbody");
+    const pfill = document.getElementById("pfill");
+    const ptext = document.getElementById("ptext");
+    const showingCount = document.getElementById("showing-count");
+
+    function render() {
+      tbody.innerHTML = "";
+      let visible = 0;
+      const q = curQuery.trim().toLowerCase();
+
+      DOMAINS.forEach(item => {
+        const matchCat = curCat === "all" || item.cat === curCat;
+        const matchPrio = curPrio === "all" || item.prio === curPrio;
+        const matchQ = !q ||
+          item.dom.toLowerCase().includes(q) ||
+          item.st.toLowerCase().includes(q) ||
+          item.strat.toLowerCase().includes(q);
+        const show = matchCat && matchPrio && matchQ;
+        if (show) visible++;
+
+        const tr = document.createElement("tr");
+        if (!show) tr.classList.add("hidden-row");
+        if (doneMap[item.dom]) tr.classList.add("done-row");
+
+        const cm = CAT_META[item.cat];
+        const pm = PRIO_META[item.prio];
+        tr.innerHTML = `
+          <td class="center"><input type="checkbox" class="chk" ${doneMap[item.dom] ? "checked" : ""} data-dom="${item.dom}" /></td>
+          <td style="color:var(--muted);font-weight:600;">${item.id}</td>
+          <td><div class="dom-name">${item.dom}</div></td>
+          <td class="num"><strong>${item.dr}</strong></td>
+          <td><span class="badge ${cm.cls}">${cm.label}</span></td>
+          <td><span class="badge ${pm.cls}">${pm.label}</span></td>
+          <td><span style="font-size:12px;color:var(--text);font-weight:600;">${item.st}</span></td>
+          <td style="font-size:12.5px;color:var(--text);">${item.strat}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".chk").forEach(chk => {
+        chk.addEventListener("change", () => {
+          const d = chk.dataset.dom;
+          doneMap[d] = chk.checked;
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(doneMap)); } catch {}
+          chk.closest("tr").classList.toggle("done-row", chk.checked);
+          updateProgress();
+        });
+      });
+
+      showingCount.textContent = `Đang hiển thị: ${visible} / ${DOMAINS.length} domain`;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = DOMAINS.filter(d => doneMap[d.dom]).length;
+      const pct = Math.round((done / DOMAINS.length) * 100);
+      pfill.style.width = pct + "%";
+      ptext.textContent = `${done} / ${DOMAINS.length} đã lấy được DF (${pct}%)`;
+    }
+
+    document.querySelectorAll("#cat-filters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cat-filters .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        curCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    document.getElementById("prio-filter").addEventListener("change", e => {
+      curPrio = e.target.value;
+      render();
+    });
+
+    document.getElementById("search-box").addEventListener("input", e => {
+      curQuery = e.target.value;
+      render();
+    });
+
+    function exportVisibleCSV() {
+      const q = curQuery.trim().toLowerCase();
+      const filtered = DOMAINS.filter(item =>
+        (curCat === "all" || item.cat === curCat) &&
+        (curPrio === "all" || item.prio === curPrio) &&
+        (!q || item.dom.toLowerCase().includes(q) || item.st.toLowerCase().includes(q) || item.strat.toLowerCase().includes(q))
+      );
+      const header = ["STT", "Domain", "DR", "Nhom", "Uu tien", "Trang thai 08/12", "Chien thuat tiep can", "Da xong"];
+      const esc = s => '"' + String(s).replace(/"/g, '""') + '"';
+      const lines = [header.map(esc).join(",")].concat(
+        filtered.map(r => [r.id, r.dom, r.dr, CAT_META[r.cat].label, r.prio, r.st, r.strat, doneMap[r.dom] ? "YES" : "NO"].map(esc).join(","))
+      );
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "careerviet-target-domains-DR72-77.csv";
+      a.click();
+    }
+
+    function copyTpl(id, btn) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "✅ Đã copy!";
+        setTimeout(() => btn.textContent = old, 2000);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
