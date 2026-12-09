@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerViet SEO — Scope Governance & Control System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="internal-mode">
+
+  <!-- TOP EXECUTIVE BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark">CRV</div>
+        <div>
+          <h1 class="brand-title">CareerViet SEO — Hệ thống Quản lý Phạm vi Hợp đồng</h1>
+          <div class="brand-meta">
+            <span id="meta-period">01/05/2026 – 30/04/2027</span>
+            <span>•</span>
+            <span id="meta-current">Tháng 8 (12/2026)</span>
+            <span>•</span>
+            <span>Sync: <strong id="meta-synced">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <!-- 2-Mode Toggle -->
+        <div class="mode-switch" role="group" aria-label="Chế độ hiển thị">
+          <button class="mode-btn active" data-mode="internal" onclick="setMode('internal')">🔒 Internal Mode</button>
+          <button class="mode-btn" data-mode="client" onclick="setMode('client')">👁 Client Mode</button>
+        </div>
+
+        <button class="btn btn-primary" id="btn-sync" onclick="syncGoogleSheets()">↻ Sync Google Sheet</button>
+        <button class="btn" onclick="exportActiveCsv()">⬇ Xuất CSV</button>
+        <button class="btn" onclick="window.print()">🖨 In / PDF</button>
+        <a class="btn" id="link-main-sheet" href="#" target="_blank" rel="noopener">📊 Sheet Chính</a>
+        <a class="btn" id="link-tech-sheet" href="#" target="_blank" rel="noopener">🛠 Sheet Tech</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ACTIVE MODE INDICATOR -->
+  <div id="mode-banner" class="mode-banner internal">
+    🔒 INTERNAL MODE (NỘI BỘ GTV): Đang hiển thị giá trị hợp đồng (1,804 tỷ), đơn giá 14 hạng mục nguyên liệu & cảnh báo lệch số KPI. Chuyển sang <strong>Client Mode</strong> trước khi chia sẻ màn hình với khách hàng.
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-wrap">
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="exec" onclick="switchTab('exec')">
+        1. Executive Control
+      </button>
+      <button class="nav-tab" data-tab="ledger" onclick="switchTab('ledger')">
+        2. Sổ cái Phạm vi HĐ <span class="tab-count" id="cnt-ledger">18</span>
+      </button>
+      <button class="nav-tab" data-tab="deps" onclick="switchTab('deps')">
+        3. CRV Dependencies & SLA <span class="tab-count" id="cnt-deps">0</span>
+      </button>
+      <button class="nav-tab" data-tab="plan" onclick="switchTab('plan')">
+        4. Master Plan & OKR Q3 <span class="tab-count" id="cnt-plan">0</span>
+      </button>
+      <button class="nav-tab" data-tab="tech" onclick="switchTab('tech')">
+        5. Technical QA & Change Log <span class="tab-count" id="cnt-tech">0</span>
+      </button>
+      <button class="nav-tab" data-tab="recovery" onclick="switchTab('recovery')">
+        6. Kế hoạch KPI T12–T4 <span class="tab-count">100% / 80%</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: EXECUTIVE CONTROL ==================== -->
+    <section id="tab-exec" class="tab-panel active">
+      <!-- Internal-only Contract & Discrepancy Alert Strip -->
+      <div class="alert-grid internal-only">
+        <div class="alert-card info">
+          <div class="alert-title">🔒 Cấu trúc giá trị HĐ 2904 (Nội bộ GTV)</div>
+          <div class="alert-body" id="internal-financial-summary">—</div>
+        </div>
+        <div class="alert-card warn">
+          <div class="alert-title">⚠ Cảnh báo lệch 2 bộ số KPI cần chốt ngay (Nội bộ)</div>
+          <div class="alert-body" id="internal-discrepancy-summary">—</div>
+        </div>
+      </div>
+
+      <!-- 4 Executive KPI Cards -->
+      <div class="kpi-grid" id="exec-kpi-cards"></div>
+
+      <!-- 12-Month Run-rate Interactive Chart -->
+      <div class="card">
+        <div class="section-hdr">
+          <div>
+            <h2 class="section-title">Biểu đồ Run-rate 12 tháng (Kế hoạch vs Thực tế vs Cùng kỳ 2025)</h2>
+            <div class="section-sub">Cấu trúc back-loaded: 5 tháng cuối (T12/2026 – T4/2027) gánh phần lớn sản lượng, đỉnh sau Tết T3–T4/2027</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="pill-group">
+              <button class="pill active" data-scen="100" onclick="setScenario('100')">Kịch bản 100%</button>
+              <button class="pill" data-scen="80" onclick="setScenario('80')">Backup 80%</button>
+            </div>
+            <div class="pill-group">
+              <button class="pill active" data-chart="pv" onclick="setChartMetric('pv')">Organic Pageview</button>
+              <button class="pill" data-chart="apply" onclick="setChartMetric('apply')">Apply CV (ApplyThanks)</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="runrate-chart"></div>
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#cbd5e1"></i>Mục tiêu kế hoạch (hoặc kịch bản 100%/80% T12–T4)</span>
+          <span><i class="legend-dot" style="background:#16a34a"></i>Thực tế ≥100% KH</span>
+          <span><i class="legend-dot" style="background:#d97706"></i>Thực tế 70–99% KH</span>
+          <span><i class="legend-dot" style="background:#dc2626"></i>Thực tế &lt;70% KH</span>
+          <span><i class="legend-dot" style="background:#2563eb;border-radius:99px"></i>Đường cùng kỳ 2025 (YoY)</span>
+        </div>
+      </div>
+
+      <!-- Bottom 2-col: Top CRV Blockers + Decisions Needed -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-hdr">
+            <div>
+              <h2 class="section-title">Top Blocker phía CRV quá hạn SLA / P0 đang chặn KPI</h2>
+              <div class="section-sub">Ưu tiên xử lý trong buổi họp tuần & báo cáo điều hành</div>
+            </div>
+            <button class="btn btn-light" onclick="switchTab('deps')">Xem tất cả →</button>
+          </div>
+          <div class="mini-list" id="exec-top-blockers"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-hdr">
+            <div>
+              <h2 class="section-title">Quyết định cần chốt (Decision Log)</h2>
+              <div class="section-sub">Các điểm cần Lead / PO / C-level xác nhận để mở khóa tiến độ</div>
+            </div>
+          </div>
+          <div class="mini-list" id="exec-decisions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SCOPE LEDGER ==================== -->
+    <section id="tab-ledger" class="tab-panel">
+      <div class="filter-bar">
+        <div class="pill-group" id="ledger-filters">
+          <button class="pill active" data-val="all" onclick="filterLedger('all')">Tất cả</button>
+          <button class="pill" data-val="in-scope" onclick="filterLedger('in-scope')">In-Scope HĐ (M01–M14)</button>
+          <button class="pill" data-val="extra" onclick="filterLedger('extra')">Extra / Vượt cam kết</button>
+          <button class="pill" data-val="risk" onclick="filterLedger('risk')">Chậm / Thiếu tracking</button>
+        </div>
+        <input type="text" id="ledger-search" placeholder="Tìm theo mã M01–M14, hạng mục, ghi chú..." oninput="renderLedger()" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Phạm vi</th>
+              <th>Nhóm</th>
+              <th>Hạng mục công việc</th>
+              <th>ĐVT</th>
+              <th class="num">Cam kết</th>
+              <th class="num">Thực tế</th>
+              <th class="num">Nghiệm thu</th>
+              <th class="num">Tiến độ</th>
+              <th class="num internal-only">Đơn giá (đ) 🔒</th>
+              <th class="num internal-only">Thành tiền (đ) 🔒</th>
+              <th>Trạng thái</th>
+              <th>Ghi chú & Bằng chứng</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Internal-only Payment Milestones -->
+      <div class="card internal-only" style="margin-top:18px;">
+        <div class="section-hdr">
+          <div>
+            <h2 class="section-title">🔒 Lịch thanh toán 4 đợt & Cơ cấu gói KPI (Nội bộ GTV)</h2>
+            <div class="section-sub">Nguồn: 2. KPI & 00-client-context/kpi-commitments.md (điều khoản KPI &lt; 0% → không thanh toán phí KPI 692,19tr)</div>
+          </div>
+        </div>
+        <div class="table-wrap" style="box-shadow:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Đợt</th>
+                <th>Mốc thời gian</th>
+                <th class="num">Giá trị ước tính (gồm VAT)</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="tranches-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CRV DEPENDENCIES & SLA ==================== -->
+    <section id="tab-deps" class="tab-panel">
+      <div class="kpi-grid" id="deps-kpi-cards"></div>
+
+      <div class="filter-bar">
+        <select id="dep-prio" onchange="renderDeps()">
+          <option value="">Tất cả Priority</option>
+          <option value="P0">P0 - Critical</option>
+          <option value="P1">P1 - High</option>
+          <option value="P2">P2 - Medium</option>
+        </select>
+        <select id="dep-team" onchange="renderDeps()">
+          <option value="">Tất cả Đội CRV</option>
+          <option value="Dev CRV">Dev CRV</option>
+          <option value="Product CRV">Product CRV</option>
+          <option value="Team CRV">Team CRV</option>
+        </select>
+        <select id="dep-status" onchange="renderDeps()">
+          <option value="">Tất cả Trạng thái 2 lớp</option>
+          <option value="overdue">Chỉ hiện Quá hạn SLA (&gt;0 ngày)</option>
+          <option value="QA Fail - Cần sửa lại">QA Fail - Cần sửa lại</option>
+          <option value="QA Partial - Cần bổ sung">QA Partial - Cần bổ sung</option>
+          <option value="Quá hạn SLA - Cần Escalate">Quá hạn SLA - Cần Escalate</option>
+          <option value="Pending CRV">Pending CRV</option>
+          <option value="CRV Đang làm">CRV Đang làm</option>
+        </select>
+        <input type="text" id="dep-search" placeholder="Tìm đầu việc, PIC, tác động KPI..." oninput="renderDeps()" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Priority</th>
+              <th>Mảng</th>
+              <th>Đầu việc cần CRV phối hợp</th>
+              <th>Đội CRV</th>
+              <th>PIC GTV</th>
+              <th>Deadline</th>
+              <th class="num">Quá hạn SLA</th>
+              <th>Trạng thái 2 lớp</th>
+              <th>Tác động KPI</th>
+            </tr>
+          </thead>
+          <tbody id="deps-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MASTER PLAN & OKR Q3 ==================== -->
+    <section id="tab-plan" class="tab-panel">
+      <div class="filter-bar">
+        <div class="pill-group">
+          <button class="pill active" id="sub-plan-btn" onclick="setPlanView('tasks')">Bảng Master Plan chuẩn hóa</button>
+          <button class="pill" id="sub-okr-btn" onclick="setPlanView('okrs')">OKRs Quý III (GĐ2: T11–T1)</button>
+        </div>
+        <select id="plan-month" onchange="renderPlan()">
+          <option value="T8">Tháng 8 (12/2026) — Hiện tại</option>
+          <option value="T7">Tháng 7 (11/2026)</option>
+          <option value="T6">Tháng 6 (10/2026)</option>
+          <option value="ALL">Tất cả T1–T8</option>
+        </select>
+        <select id="plan-owner" onchange="renderPlan()">
+          <option value="">Tất cả Owner</option>
+          <option value="GTV">GTV</option>
+          <option value="CRV">CRV</option>
+          <option value="GTV + CRV">GTV + CRV</option>
+        </select>
+        <select id="plan-status" onchange="renderPlan()">
+          <option value="">Tất cả Trạng thái</option>
+          <option value="Chậm">Chậm</option>
+          <option value="Đang làm">Đang làm</option>
+          <option value="Chưa bắt đầu">Chưa bắt đầu</option>
+          <option value="Done / Verified">Done / Verified</option>
+          <option value="Dời tháng sau">Dời tháng sau</option>
+        </select>
+        <input type="text" id="plan-search" placeholder="Tìm task, mã HĐ (M01..EX04), PIC..." oninput="renderPlan()" />
+      </div>
+
+      <div id="plan-tasks-view" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Tháng</th>
+              <th>Mã HĐ</th>
+              <th>Hạng mục</th>
+              <th>Chi tiết công việc</th>
+              <th>Owner</th>
+              <th>PIC</th>
+              <th>Deadline</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="plan-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="plan-okrs-view" class="table-wrap" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%">Objective (Quý III)</th>
+              <th style="width:42%">Key Result & Đo lường</th>
+              <th>PIC</th>
+              <th>Deadline</th>
+              <th>Trạng thái</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="okr-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: TECHNICAL QA & CHANGELOG ==================== -->
+    <section id="tab-tech" class="tab-panel">
+      <div class="kpi-grid" id="tech-kpi-cards"></div>
+
+      <div class="filter-bar">
+        <div class="pill-group" id="tech-prio-pills">
+          <button class="pill active" data-val="all" onclick="filterTech('all')">Tất cả</button>
+          <button class="pill" data-val="P0" onclick="filterTech('P0')">P0 Critical</button>
+          <button class="pill" data-val="P1" onclick="filterTech('P1')">P1 High</button>
+          <button class="pill" data-val="P2" onclick="filterTech('P2')">P2 Medium</button>
+          <button class="pill" data-val="qa_issue" onclick="filterTech('qa_issue')">QA Fail / Partial</button>
+        </div>
+        <input type="text" id="tech-search" placeholder="Tìm tên lỗi, nhóm trang, JSK ticket..." oninput="renderTech()" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Priority</th>
+              <th>Lỗi kỹ thuật & Nhóm trang</th>
+              <th>Đội</th>
+              <th>Trạng thái Dev</th>
+              <th>Trạng thái QA 2 lớp</th>
+              <th>Ticket</th>
+              <th>Chi tiết GTV Fact-check & Hướng xử lý</th>
+            </tr>
+          </thead>
+          <tbody id="tech-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Release & Incident Change Log -->
+      <div class="card" style="margin-top:18px;">
+        <div class="section-hdr">
+          <div>
+            <h2 class="section-title">Release & Incident Change Log (Trục thời gian đối chiếu KPI)</h2>
+            <div class="section-sub">Đối chiếu các đợt deploy của CRV, rollback và Google Core Update với biến động PV/Apply</div>
+          </div>
+        </div>
+        <div class="timeline" id="changelog-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: KPI RECOVERY PLAN (100% vs 80%) ==================== -->
+    <section id="tab-recovery" class="tab-panel">
+      <div class="filter-bar">
+        <div class="pill-group">
+          <button class="pill active" data-scen="100" onclick="setScenario('100')">🎯 Tình huống A: Đạt 100% KPI</button>
+          <button class="pill" data-scen="80" onclick="setScenario('80')">🛡 Tình huống B: Backup 80% KPI (Sàn nghiệm thu)</button>
+        </div>
+        <div class="pill-group internal-only">
+          <button class="pill active" data-base="sheet" onclick="setRecoveryBase('sheet')">Chuẩn Sheet (78,29M / 1,024M)</button>
+          <button class="pill" data-base="contract" onclick="setRecoveryBase('contract')">Chuẩn HĐ 2904 🔒 (85,01M / 1,106M)</button>
+        </div>
+        <div style="margin-left:auto;font-size:12.5px;color:#475569;">
+          Tết 2027: <strong>06/02/2027</strong> · Gate chốt kịch bản: <strong>15/01/2027</strong>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="rec-kpi-cards"></div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="section-hdr">
+          <div>
+            <h2 class="section-title" id="rec-table-title">Lộ trình đẩy KPI từng tháng (T12/2026 – T04/2027)</h2>
+            <div class="section-sub">Phân bổ theo đường cong phục hồi thực tế: PV [13% · 15% · 20% · 27% · 25%] · Apply [15% · 16% · 19% · 26% · 24%]</div>
+          </div>
+          <div class="pill-group">
+            <button class="pill active" data-rec-chart="pv" onclick="setRecChartMetric('pv')">Biểu đồ PV 12T</button>
+            <button class="pill" data-rec-chart="apply" onclick="setRecChartMetric('apply')">Biểu đồ Apply 12T</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="rec-chart"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tháng</th>
+              <th>Kỳ</th>
+              <th class="num">Tỷ trọng PV</th>
+              <th class="num">PV Cần đạt</th>
+              <th class="num">PV / ngày</th>
+              <th class="num">Gấp vs T11</th>
+              <th class="num">PV YoY %</th>
+              <th class="num">Tỷ trọng Apply</th>
+              <th class="num">Apply Cần đạt</th>
+              <th class="num">Apply / ngày</th>
+              <th class="num">CR yêu cầu</th>
+              <th>Trọng tâm pha thực thi</th>
+            </tr>
+          </thead>
+          <tbody id="rec-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-hdr">
+            <div>
+              <h2 class="section-title">4 Động cơ Tăng trưởng cho Team Vận hành</h2>
+              <div class="section-sub">Mọi task T12–T4 phải quy về 1 trong 4 động cơ tạo số trực tiếp</div>
+            </div>
+          </div>
+          <div class="mini-list" id="rec-engines"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-hdr">
+            <div>
+              <h2 class="section-title">Decision Gate 15/01/2027 (Khóa 100% hay Chuyển Backup 80%)</h2>
+              <div class="section-sub">Đủ 3/3 tiêu chí mới đánh 100%; thiếu 1 tiêu chí kích hoạt ngay Backup 80% + SLA Escalate</div>
+            </div>
+          </div>
+          <div class="mini-list" id="rec-gate"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Embedded snapshot fallback so opening index.html directly works offline with zero CORS -->
+  <script src="../data/scope-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
