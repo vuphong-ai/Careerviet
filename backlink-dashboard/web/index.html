@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerViet.vn — Backlink Health Command Center (Real-Time Dashboard)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">CV</div>
+        <div>
+          <h1>CareerViet.vn · Backlink Health Command Center</h1>
+          <div class="brand-sub">
+            <span><span class="live-dot"></span> <span id="sync-status-label">Đang nạp dữ liệu...</span></span>
+            <span>•</span>
+            <span id="ahrefs-pill">Ahrefs API: Đang kiểm tra...</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="mode-toggle" title="Chuyển chế độ hiển thị Nội bộ Team hoặc Báo cáo Khách hàng">
+          <button class="mode-btn active" id="mode-internal" onclick="setViewMode('internal')">🔒 Internal Team</button>
+          <button class="mode-btn" id="mode-client" onclick="setViewMode('client')">👤 Client View</button>
+        </div>
+        <button class="btn btn-sync" id="btn-sync-sheet" onclick="triggerSheetSync()">🔄 Sync Google Sheet</button>
+        <button class="btn btn-ahrefs internal-only" id="btn-sync-ahrefs" onclick="triggerAhrefsSync()">⚡ Pull Ahrefs + Đối thủ</button>
+        <a class="btn btn-outline" id="btn-open-sheet" href="https://docs.google.com/spreadsheets/d/1vQaMPkcltC_-UDpDchNdofaCD5LygU2NEa6KiAftRvg/edit#gid=17240368" target="_blank" rel="noopener">📊 Mở Sheet</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="nav-wrap">
+    <div class="nav-tabs" id="main-tabs">
+      <button class="nav-tab active" data-tab="overview">📊 Tổng quan <span class="tab-badge" id="badge-alerts">0</span></button>
+      <button class="nav-tab" data-tab="quality">🛡️ Chất lượng RD &amp; Velocity</button>
+      <button class="nav-tab" data-tab="anchors">⚓ Anchor Text</button>
+      <button class="nav-tab" data-tab="ratios">⚖️ Tỉ lệ Backlinks</button>
+      <button class="nav-tab" data-tab="competitors">🏆 Benchmark Đối thủ</button>
+      <button class="nav-tab" data-tab="sync">🔌 Sync &amp; Ahrefs API</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main">
+    <!-- TAB 1: OVERVIEW -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="kpi-grid" id="kpi-strip"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>📈 Xu hướng Chất lượng Referring Domains (T08 → T12/2026)</h2>
+            <span class="card-meta">Cột chồng + đường % Sạch (DR ≥ 30)</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-box" id="chart-rd-trend"></div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Sạch (DR ≥ 30)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Trung bình (DR 10–29)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Yếu / Rác (DR &lt; 10)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#1b4d89;border-radius:99px"></span>% Sạch (DR ≥ 30)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>🏆 So sánh 4 Sàn Tuyển Dụng (Benchmark Đối thủ)</h2>
+            <span class="card-meta">RD Sạch · DF Sạch · Trường ĐH · Company Page</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-box" id="chart-comp-overview"></div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#1b4d89"></span>RD Sạch (DR≥30)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>DF RD Sạch</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6"></span>Trường ĐH (.edu)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#f97316"></span>Company Page RD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🚨 Radar Cảnh Báo Sớm &amp; Hành Động Can Thiệp (Early Warning Matrix)</h2>
+          <div class="chips" id="radar-filters">
+            <button class="chip active" data-rf="all">Tất cả</button>
+            <button class="chip" data-rf="danger">🔴 Nguy hiểm</button>
+            <button class="chip" data-rf="warn">🟡 Cảnh báo</button>
+            <button class="chip" data-rf="P0">Ưu tiên P0</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã</th><th>Trụ cột</th><th>Chỉ số kiểm soát</th>
+                <th class="num">Hiện tại</th><th class="center">Ngưỡng</th>
+                <th class="center">Trạng thái</th><th class="center">Ưu tiên</th>
+                <th>Phát hiện &amp; Hành động can thiệp</th><th>Owner</th><th>Deadline</th>
+              </tr>
+            </thead>
+            <tbody id="radar-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUALITY & VELOCITY -->
+    <section class="tab-panel" id="panel-quality">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>🚀 Nhịp Velocity RD Mới 12 Tháng (`2026-01 → 2026-12`)</h2>
+            <span class="card-meta">Đường đứt nét: Nhịp chuẩn đối thủ (21 RD sạch/tháng)</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-box" id="chart-velocity"></div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#1b4d89"></span>RD mới DR ≥ 50</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>RD mới DR 30–49</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#cbd5e1"></span>RD mới DR &lt; 10</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>🧱 Phân Tầng 4 Lớp Chất Lượng (Đối chiếu T10 → T12)</h2>
+            <span class="card-meta">94,9% RD biến mất thuộc Tầng 3–4 (Rác / Ít giá trị)</span>
+          </div>
+          <div class="card-body" id="tiers-visual"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>📅 Log Theo Dõi Chất Lượng Referring Domains Hàng Tháng</h2>
+          <span class="card-meta">Đồng bộ trực tiếp từ Tab `02 · Chất lượng RD (Monthly)`</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kỳ báo cáo</th><th>Bộ lọc</th><th class="num">DR</th><th class="num">Tổng RD</th>
+                <th class="num">MoM</th><th class="num">DF RD</th><th class="num">% DF</th>
+                <th class="num">DR Med</th><th class="num">DR≥70</th><th class="num">50–69</th>
+                <th class="num">30–49</th><th class="num">&lt;10</th><th class="num">% Sạch</th>
+                <th class="num">% Tr≥100</th><th class="num">Disavow</th><th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="monthly-rd-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card internal-only">
+        <div class="card-head">
+          <h2>📰 Giám Sát QA 22 Đầu Báo Textlink Vendor (Live `08/12/2026`)</h2>
+          <div class="chips" id="vendor-filters">
+            <button class="chip active" data-vf="all">Tất cả</button>
+            <button class="chip" data-vf="bad">🔴 Lỗi NF / Mất link</button>
+            <button class="chip" data-vf="ok">🟢 100% Dofollow</button>
+            <input class="input-search" id="vendor-search" placeholder="Tìm đầu báo..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Đầu báo</th><th>Gói triển khai</th><th class="num">DR</th>
+                <th class="num">Tổng Links</th><th class="num">Dofollow</th><th class="num">Nofollow</th>
+                <th class="num">% NF</th><th>Trạng thái QA</th><th>Hành động xử lý</th>
+              </tr>
+            </thead>
+            <tbody id="vendor-qa-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANCHOR TEXT -->
+    <section class="tab-panel" id="panel-anchors">
+      <div class="card">
+        <div class="card-head">
+          <h2>⚓ So Sánh 8 Nhóm Anchor: CareerViet vs SERP Consensus Đối Thủ</h2>
+          <span class="card-meta">Khung GĐ2: An toàn 40–50% · Từ khóa 50–60% · Trần cứng Exact ≤ 8–10%</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-box" id="chart-anchors"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>CareerViet (% Unique RDs)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>SERP Đối thủ (Toàn site)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>SERP Đối thủ (Job Listing)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🚨 Cảnh Báo Anchor Rủi Ro Cao &amp; Lỗi QA Chính Tả</h2>
+          <span class="card-meta">Anchor `"tuyển dụng"` widget đang ở 13,79% (vượt trần 10%)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Anchor Text / Lỗi</th><th>Phạm vi</th><th class="num">Hiện tại</th>
+                <th class="num">Ngưỡng trần</th><th>Trạng thái</th><th>Nguồn phát sinh</th><th>Hành động xử lý</th>
+              </tr>
+            </thead>
+            <tbody id="anchor-risks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>📋 Bảng Chi Tiết 8 Nhóm Anchor &amp; Tracker Hàng Tháng</h2>
+          <span class="card-meta">Nguồn: `03 · Anchor Text Audit`</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm Anchor</th><th>Phân loại</th><th class="num">Unique RDs</th><th class="num">% RD</th>
+                <th class="num">Links (30k)</th><th class="num">% Links</th><th>Khung GĐ2</th>
+                <th class="num">SERP Site</th><th class="num">SERP JL</th><th>Đánh giá</th>
+              </tr>
+            </thead>
+            <tbody id="anchor-groups-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BACKLINK RATIOS -->
+    <section class="tab-panel" id="panel-ratios">
+      <!-- Interactive tuoitre.vn removal simulator -->
+      <div class="sim-bar">
+        <div>
+          <strong style="color:var(--navy);font-size:14px;">🧪 Mô phỏng Tỉ Lệ Tập Trung: Kịch bản Gỡ <code>vieclam.tuoitre.vn</code></strong>
+          <div style="font-size:12.2px;color:var(--muted);margin-top:2px;">Bấm chuyển qua lại để xem toàn bộ tỉ lệ Backlinks, Concentration Top 1–3 &amp; Link/RD thay đổi như thế nào sau khi gỡ.</div>
+        </div>
+        <div class="sim-toggle">
+          <button class="sim-btn active" id="sim-before" onclick="setSimMode('before')">Hiện tại (Có vieclam.tuoitre.vn)</button>
+          <button class="sim-btn" id="sim-after" onclick="setSimMode('after')">Sau khi gỡ vieclam.tuoitre.vn</button>
+        </div>
+      </div>
+
+      <div class="grid-4" id="sim-cards"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>⚖️ Tỉ Lệ Dofollow / Nofollow Theo 4 Cấp Độ</h2>
+            <span class="card-meta">Ngưỡng lành mạnh RD: 65–85% DF</span>
+          </div>
+          <div class="card-body" id="attr-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>🎯 Phân Bổ Trang Đích (Target URL Split — CRV vs 3 Đối Thủ)</h2>
+            <span class="card-meta">Mỏ link lớn nhất bị bỏ trống: Company Page</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-box" id="chart-targets"></div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>CareerViet</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>TopCV</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Vieclam24h</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6"></span>VietnamWorks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🔎 Chi Tiết Tỉ Lệ Tập Trung (Concentration) &amp; Link Placement</h2>
+          <span class="card-meta">Nguồn: `04 · Tỉ lệ Backlinks`</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chỉ số</th><th>Phạm vi / Domain</th><th class="num">DF Links (Live)</th>
+                <th class="num">Tỉ trọng %</th><th>Ngưỡng an toàn</th><th>Trạng thái</th><th>Kịch bản sau gỡ vieclam.tuoitre.vn</th>
+              </tr>
+            </thead>
+            <tbody id="conc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: COMPETITOR BENCHMARK -->
+    <section class="tab-panel" id="panel-competitors">
+      <div class="card">
+        <div class="card-head">
+          <h2>🏆 Scorecard Đối Đầu: CareerViet vs TopCV · Vieclam24h · VietnamWorks</h2>
+          <span class="card-meta" id="comp-ahrefs-note">Snapshot Research 26/09 + Live CRV 08/12 · Sẵn sàng cập nhật tự động qua Ahrefs API</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chỉ số so sánh</th><th class="num">CareerViet (Live)</th>
+                <th class="num">TopCV</th><th class="num">Vieclam24h</th><th class="num">VietnamWorks</th>
+                <th class="num">TB Top 3</th><th class="num">Gap CRV</th><th>Đánh giá vị thế</th>
+              </tr>
+            </thead>
+            <tbody id="comp-score-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🎯 Money-Page Link-Gap Test (9 Trang Tỉnh &amp; Ngành Cốt Lõi)</h2>
+          <span class="card-meta">Đo số RD tại trang đích so với 3 đối thủ + khối lượng đã bơm T10</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Money Page (Job Listing)</th><th class="num">CareerViet</th>
+                <th class="num">TopCV</th><th class="num">Vieclam24h</th><th class="num">VietnamWorks</th>
+                <th class="num">Max ĐT</th><th class="internal-only">Đã bơm T10</th><th>Kết luận &amp; Trọng tâm</th>
+              </tr>
+            </thead>
+            <tbody id="comp-gap-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🚀 4 Workstream Thu Hẹp Khoảng Cách Đối Thủ (Q1–Q2/2027)</h2>
+          <span class="card-meta">Khai thác các mỏ link bền vững chi phí thấp</span>
+        </div>
+        <div class="card-body">
+          <div class="grid-2" id="comp-ws-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SYNC & AHREFS API -->
+    <section class="tab-panel" id="panel-sync">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>📊 Kết Nối Real-Time Google Sheets</h2>
+            <span class="badge b-green">Đã liên kết 5 tab</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <p style="font-size:13px;color:var(--muted);">
+              Dashboard đọc trực tiếp từ 5 tab chuẩn hóa trên Google Sheet <strong>Audit backlink / monthly | CareerViet</strong> (<code class="mono">1vQaMPkcltC_-UDpDchNdofaCD5LygU2NEa6KiAftRvg</code>).
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-sync" onclick="triggerSheetSync()">🔄 Sync Google Sheet Ngay</button>
+              <button class="btn btn-soft" onclick="downloadJSON()">💾 Tải Snapshot JSON</button>
+              <a class="btn btn-soft" href="https://docs.google.com/spreadsheets/d/1vQaMPkcltC_-UDpDchNdofaCD5LygU2NEa6KiAftRvg/edit#gid=17240368" target="_blank" rel="noopener">↗️ Mở File Sheet</a>
+            </div>
+            <div class="code-block"># Chạy local server để bật nút Sync 1-click trực tiếp trên trình duyệt:
+cd "/Users/mac/Downloads/Claude code/SEO Production - Careerviet/07-offpage/backlink-dashboard"
+python3 serve.py --port 8765
+# Mở trình duyệt: http://127.0.0.1:8765/</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>⚡ Kết Nối Ahrefs API v3 (CareerViet + 3 Đối Thủ)</h2>
+            <span class="badge b-amber" id="ahrefs-badge-status">Chờ reset units 17/12</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div id="ahrefs-detail-box" style="font-size:13px;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-ahrefs" onclick="triggerAhrefsSync()">⚡ Pull Live Ahrefs (4 Sàn)</button>
+            </div>
+            <div class="code-block"># Chạy kéo live Ahrefs API v3 từ terminal (từ 17/12/2026 khi reset 800,000 units):
+python3 sync_backlink_data.py --with-ahrefs
+# Dự kiến tiêu thụ: ~400–800 units / lần cho cả 4 domain:
+# careerviet.vn · topcv.vn · vieclam24h.vn · www.vietnamworks.com</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🗓️ Quy Trình Cập Nhật Hàng Tháng (5 Phút Đầu Tháng)</h2>
+          <span class="card-meta">Đảm bảo dữ liệu giữa Google Sheet, Ahrefs API và Web Dashboard luôn đồng bộ 100%</span>
+        </div>
+        <div class="card-body">
+          <div class="grid-3">
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:#f8fafc;">
+              <strong style="color:var(--navy);">Bước 1 · Nạp Data Tháng Mới</strong>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+                Export <strong>Referring domains</strong> (bộ lọc cố định <code>Best links</code>) &amp; <strong>Anchors</strong> từ Ahrefs (hoặc chạy <code>--with-ahrefs</code> từ 17/12) → tạo tab <code>RD (MM/YYYY)</code> trên Google Sheet và copy 1 dòng công thức trên Tab 02.
+              </p>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:#f8fafc;">
+              <strong style="color:var(--navy);">Bước 2 · Bấm Sync 1-Click</strong>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+                Bấm nút <strong>🔄 Sync Google Sheet</strong> (trên <code>serve.py</code> hoặc chạy <code>python3 sync_backlink_data.py</code>) → toàn bộ KPI, biểu đồ xu hướng, Velocity, Anchor &amp; Benchmark đối thủ tự cập nhật tức thì.
+              </p>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:#f8fafc;">
+              <strong style="color:var(--navy);">Bước 3 · Chia Sẻ Báo Cáo</strong>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+                Gạt sang <strong>👤 Client View</strong> khi trình bày với CareerViet (ẩn tự động mục nội bộ vendor textlink) hoặc giữ <strong>🔒 Internal Team</strong> để họp xử lý checklist QA hàng tuần.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      CareerViet.vn Backlink Health Command Center · Nguồn: Google Sheet <code>Audit backlink / monthly | CareerViet</code> + Ahrefs API v3 Connector.
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../data/backlink-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
