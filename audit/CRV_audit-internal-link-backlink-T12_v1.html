@@ -495,23 +495,23 @@
             <div class="issue-title-wrap">
               <span class="issue-id">IL-03</span>
               <span class="badge b-red">🔴 P0 · Khẩn</span>
-              <h3>"Hố đen" Internal Link trên cụm `Ngành × Tỉnh (-c×l)` và Tool `/tinh-luong-gross-net`</h3>
+              <h3>"Hố đen" Internal Link trên cụm <code>Ngành × Tỉnh (-c×l)</code> và Tool <code>/tinh-luong-gross-net</code></h3>
             </div>
             <span class="badge b-blue">Product + Dev + SEO</span>
           </div>
           <div class="issue-body">
             <div class="grid-2">
               <div class="impact-box">
-                <strong class="hd">Bằng chứng đứt mạch dẫn truyền (External vs Internal)</strong>
+                <strong class="hd">Bằng chứng đứt mạch dẫn truyền (GSC + Kiểm tra Live DOM 09/12)</strong>
                 <ul>
-                  <li><strong>Tool <code>/tinh-luong-gross-net</code>:</strong> đang hút tới <strong>162 website trỏ backlink tự nhiên</strong> (Top 8 toàn site!) nhưng lại <strong>= 0 trong Top 1.000 Internal Links</strong> → vừa không hưởng được nội lực từ site, vừa không truyền ngược sức mạnh 162 backlink ra các trang Job Listing.</li>
-                  <li><strong>Cụm Ngành × Tỉnh (<code>-c×l</code>):</strong> là nhóm có tỷ lệ Apply cao nhất (Kế toán TP.HCM, Nhân sự TP.HCM, CNTT TP.HCM, Kế toán Hà Nội…), nhưng chỉ có <strong>3/1.000 URL (0,28%)</strong> lọt Top Internal Links.</li>
+                  <li><strong>Tool <code>/tinh-luong-gross-net</code> (Lỗi ẩn link trong Radix UI Dropdown):</strong> Đang hút <strong>162 website trỏ backlink tự nhiên</strong> (Top 8 toàn site!) nhưng <strong>= 0 trong Top 1.000 Internal Links</strong>. Kiểm tra HTML live cho thấy dù đã đặt dưới mục <em>"Công cụ"</em> trên Menu, nhưng dropdown đang dùng <strong>Radix UI</strong> (<code>id="radix-..." aria-expanded="false" data-state="closed"</code>) <strong>unmount toàn bộ link con khỏi DOM</strong> khi chưa hover/click (và trong 41 link Footer cũng không có). Người dùng bấm vào thì thấy, nhưng <strong>Googlebot đọc thấy 0 link</strong> — trái ngược hoàn toàn với <code>/cv-hay</code> đứng ngay cạnh (render thẻ <code>&lt;a&gt;</code> tĩnh → nhận <strong>76.806 internal links</strong>).</li>
+                  <li><strong>Cụm Ngành × Tỉnh (<code>-c×l</code>):</strong> Là nhóm có tỷ lệ Apply cao nhất (Kế toán TP.HCM, Nhân sự TP.HCM, CNTT TP.HCM, Kế toán Hà Nội…), nhưng chỉ có <strong>3/1.000 URL (0,28%)</strong> lọt Top Internal Links.</li>
                 </ul>
               </div>
               <div class="fix-box">
                 <strong class="hd">Giải pháp điều chỉnh trong tháng 12</strong>
                 <ul>
-                  <li>Đưa <code>/tinh-luong-gross-net</code> (và các Tool chính) lên <strong>Menu Công cụ + Footer toàn site</strong>; đồng thời đặt cụm link điều hướng từ trang Tool về các trang Job Listing lõi.</li>
+                  <li><strong>Sửa Menu dropdown <em>"Công cụ"</em> (Desktop &amp; Mobile):</strong> Render sẵn danh sách <code>&lt;a href="/tinh-luong-gross-net"&gt;</code> (và các tool Thuế TNCN, BHXH, BHTN) trong SSR HTML DOM (ẩn/hiện bằng CSS hoặc bật <code>forceMount</code> thay vì unmount khi đóng) + bổ sung nhóm Tool vào <strong>Footer toàn site</strong>; đồng thời đặt cụm link từ trang Tool điều hướng về Job Listing lõi.</li>
                   <li>Golive <strong>Box Silo 2 chiều (Job Detail &amp; Trang Tỉnh → Top 15 Ngành × Tỉnh trọng điểm)</strong> — đã gửi phương án thiết kế từ T10/T11.</li>
                 </ul>
               </div>
@@ -520,7 +520,7 @@
               <table>
                 <thead><tr><th>Trang đích Money Page trọng điểm</th><th class="num">External Sites (GSC)</th><th class="num">Internal Links (Top 1.000)</th><th>Chẩn đoán</th></tr></thead>
                 <tbody>
-                  <tr><td><code>/tinh-luong-gross-net</code></td><td class="num"><strong>162</strong></td><td class="num" style="color:var(--red);font-weight:800">0 (Ngoài Top 1000)</td><td><span class="badge b-red">Đứt mạch — Mạnh Backlink nhưng thiếu Internal</span></td></tr>
+                  <tr><td><code>/tinh-luong-gross-net</code></td><td class="num"><strong>162</strong></td><td class="num" style="color:var(--red);font-weight:800">0 (Ngoài Top 1000)</td><td><span class="badge b-red">Có trên Menu "Công cụ" nhưng bị Radix UI ẩn khỏi DOM khi đóng + thiếu ở Footer</span></td></tr>
                   <tr><td><code>/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></td><td class="num">0</td><td class="num" style="color:var(--red);font-weight:800">0 (Ngoài Top 1000)</td><td><span class="badge b-red">Hố đen Ngành×Tỉnh (112 apply/tháng)</span></td></tr>
                   <tr><td><code>/viec-lam/nhan-su-tai-ho-chi-minh-c22l8-vi.html</code></td><td class="num">0</td><td class="num" style="color:var(--red);font-weight:800">0 (Ngoài Top 1000)</td><td><span class="badge b-red">Hố đen Ngành×Tỉnh (125 apply/tháng)</span></td></tr>
                   <tr><td><code>/viec-lam/ho-chi-minh-l8-vi.html</code> &amp; <code>/ha-noi-l4-vi.html</code></td><td class="num">36 · 35</td><td class="num">39.684 · 39.680</td><td><span class="badge b-amber">Thấp hơn cả trang Login (83.757) &amp; 1 tin lẻ (80k)</span></td></tr>
@@ -733,7 +733,7 @@
               </tr>
               <tr>
                 <td><code>IL-03</code></td><td><span class="badge b-red">P0</span></td>
-                <td>Gắn <code>/tinh-luong-gross-net</code> lên Menu/Footer + Box Silo Ngành×Tỉnh</td>
+                <td>Render sẵn link trong dropdown <em>"Công cụ"</em> (Radix UI đang ẩn khỏi DOM) + thêm <code>/tinh-luong-gross-net</code> vào Footer + Box Silo Ngành×Tỉnh</td>
                 <td>Product duyệt + Dev làm</td><td>Chốt danh sách URL ưu tiên</td><td><strong>22/12/2026</strong></td>
                 <td>Mở khóa <strong>162 backlink</strong> Tool &amp; đẩy nhóm Apply cao</td>
               </tr>
@@ -808,7 +808,7 @@
         "[P0 - KHẨN · INTERNAL LINK]",
         "1. IL-01: Ghi nhận Job Listing đã đổi nút Apply sang <button> & trang apply?job_id= đã có noindex. Cần làm nốt: đổi 2 nút 'NỘP ĐƠN ỨNG TUYỂN' (.apply-now-btn > a.btnApplyClick) trên Job Detail + các link /login toàn site sang <button>/JS hoặc rel=nofollow; chờ 2-4 tuần rồi thêm Disallow ở Nhịp B robots.txt.",
         "2. IL-02: Chuẩn hóa 12 URL -k có dấu tiếng Việt (489k internal links, lớn nhất /thiết-kế-đồ-họa-k-vi.html 76.1k) sang không dấu + 301 Redirect.",
-        "3. IL-03: Đưa /tinh-luong-gross-net (162 backlink tự nhiên nhưng 0 Top 1000 internal) lên Menu/Footer + golive Box Silo cho cụm Ngành x Tỉnh (-cxl).",
+        "3. IL-03: Dropdown 'Công cụ' trên Menu đang dùng Radix UI (data-state='closed') nên unmount link /tinh-luong-gross-net khỏi HTML DOM (Googlebot thấy 0 link, khác /cv-hay 76.8k). Cần render sẵn thẻ <a> trong SSR DOM (ẩn/hiện bằng CSS hoặc forceMount) + thêm vào Footer + golive Box Silo Ngành x Tỉnh (-cxl).",
         "",
         "[P0 - KHẨN · BACKLINK]",
         "4. BL-01: Kiểm tra 404/410 và dựng 301 cứu 29 trường ĐH (.edu.vn) bị mất (~800+ DF link: humg, hlu, hvtc, hcmuc, hcmute, sgu, vnuhcm).",
