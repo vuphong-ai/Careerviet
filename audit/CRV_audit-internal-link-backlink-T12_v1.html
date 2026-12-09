@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerViet.vn — Báo Cáo Audit Internal Link &amp; Backlink Tháng 12/2026</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --blue: #1b4d89;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #dce4ef;
+      --text: #1e293b;
+      --muted: #52637a;
+      --red-bg: #fef2f2; --red-fg: #991b1b; --red-bd: #fecaca; --red: #dc2626;
+      --amber-bg: #fffbeb; --amber-fg: #92400e; --amber-bd: #fde68a; --amber: #d97706;
+      --green-bg: #ecfdf5; --green-fg: #065f46; --green-bd: #a7f3d0; --green: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1f3a 0%, #1b4d89 70%, #2563eb 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 12px 30px rgba(11, 31, 58, 0.16);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+    .hero p { font-size: 13.5px; color: rgba(255,255,255,0.88); max-width: 780px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: none; border-radius: 8px; padding: 9px 14px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-white { background: #fff; color: var(--navy); }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+
+    /* Highlight Banner (Good News first) */
+    .good-banner {
+      background: linear-gradient(90deg, #ecfdf5, #eff6ff);
+      border: 1px solid var(--green-bd);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .good-banner { grid-template-columns: 1fr; } }
+    .good-item strong { display: block; color: var(--green-fg); font-size: 13.5px; margin-bottom: 3px; }
+    .good-item span { font-size: 12.5px; color: var(--text); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 1050px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      border-top: 4px solid var(--red);
+      box-shadow: 0 2px 6px rgba(15,41,74,0.04);
+    }
+    .kpi-card.warn { border-top-color: var(--amber); }
+    .kpi-card.blue { border-top-color: var(--accent); }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--red-fg); margin: 4px 0 2px; line-height: 1.15; }
+    .kpi-card.warn .kpi-val { color: var(--amber-fg); }
+    .kpi-card.blue .kpi-val { color: var(--navy); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Section Nav */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pill:hover:not(.active) { background: var(--accent-soft); border-color: var(--accent); }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15,41,74,0.04);
+    }
+    .section-head {
+      background: #f8fbff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-head h2 { font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .section-head .meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .section-body { padding: 18px 20px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 2.5px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-red { background: var(--red-bg); color: var(--red-fg); border: 1px solid var(--red-bd); }
+    .b-amber { background: var(--amber-bg); color: var(--amber-fg); border: 1px solid var(--amber-bd); }
+    .b-green { background: var(--green-bg); color: var(--green-fg); border: 1px solid var(--green-bd); }
+    .b-blue { background: var(--accent-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+    .b-gray { background: #f1f5f9; color: #475569; border: 1px solid var(--border); }
+
+    /* Issue Cards */
+    .issue-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .issue-card:last-child { margin-bottom: 0; }
+    .issue-top {
+      padding: 13px 16px;
+      background: #fafcff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .issue-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .issue-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800; font-size: 12px; color: #fff;
+      background: var(--navy); padding: 2px 8px; border-radius: 6px;
+    }
+    .issue-top h3 { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+    .issue-body { padding: 14px 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .impact-box {
+      background: #fff5f5; border: 1px solid var(--red-bd);
+      border-radius: 10px; padding: 12px 14px; font-size: 13px;
+    }
+    .fix-box {
+      background: #f0fdf4; border: 1px solid var(--green-bd);
+      border-radius: 10px; padding: 12px 14px; font-size: 13px;
+    }
+    .info-box {
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      border-radius: 10px; padding: 12px 14px; font-size: 13px;
+    }
+    .impact-box strong.hd, .fix-box strong.hd, .info-box strong.hd {
+      display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;
+    }
+    .impact-box strong.hd { color: var(--red-fg); }
+    .fix-box strong.hd { color: var(--green-fg); }
+    .info-box strong.hd { color: var(--blue); }
+    .impact-box ul, .fix-box ul, .info-box ul { padding-left: 18px; }
+    .impact-box li, .fix-box li, .info-box li { margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th {
+      background: #f8fafc; color: var(--navy); font-weight: 700;
+      text-align: left; padding: 9px 11px; border-bottom: 2px solid var(--border);
+      white-space: nowrap; font-size: 11.8px;
+    }
+    td { padding: 8px 11px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .center { text-align: center; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.8px; background: #f1f5f9; color: #0f172a;
+      padding: 1px 5px; border-radius: 4px; border: 1px solid #e2e8f0;
+    }
+
+    details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafcff;
+    }
+    summary {
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    details .inner { padding: 0 14px 14px; }
+
+    /* Progress bars */
+    .bar-row { margin-bottom: 10px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
+    .bar-track { height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .hidden-sec { display: none; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5px; }
+      .hero-actions, .nav-bar { display: none !important; }
+      .hero, .badge, .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      details { open: true; }
+      .section { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <span class="hero-kicker">HỌP PHỐI HỢP SEO · CAREERVIET.VN · THÁNG 12/2026</span>
+        <h1>Audit Internal Link &amp; Backlink — 8 Hạng Mục Cần Điều Chỉnh Trong Tháng 12</h1>
+        <p>
+          Phân tích trực tiếp từ dữ liệu <strong>Google Search Console (09/12/2026)</strong>, <strong>Ahrefs (08/12/2026)</strong> và <strong>GA4 (11–12/2026)</strong>. Tập trung vào các điểm nghẽn đang làm thất thoát sức mạnh trang (Link Equity) và rủi ro tụt nguồn liên kết uy tín trước cao điểm tuyển dụng Tết 2027.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-white" onclick="window.print()">🖨️ In / Xuất PDF Họp</button>
+        <button class="btn btn-ghost" id="btn-copy-summary" onclick="copyDevSummary()">📋 Copy Checklist gửi Dev</button>
+      </div>
+    </header>
+
+    <!-- POSITIVE BASELINE BANNER -->
+    <section class="good-banner">
+      <div class="good-item">
+        <strong>✅ Điểm sáng 1 · Sạch 100% URL Spam `?q=` trên GSC</strong>
+        <span>Google đã loại bỏ hoàn toàn các URL spam tìm kiếm <code>TG:e10838</code> khỏi Top 1.000 trang nhận backlink; tỷ lệ IP thuần giảm hơn một nửa (<code>60,7% → 29,5%</code>).</span>
+      </div>
+      <div class="good-item">
+        <strong>✅ Điểm sáng 2 · Chất lượng hồ sơ Backlink tăng mạnh</strong>
+        <span>DR giữ vững <strong>72</strong>; DR trung vị tăng từ <code>1,0 → 27,0</code>; tỷ trọng domain sạch (DR ≥ 30) tăng lên <strong>44,2%</strong> (557 domain); Dofollow RD đạt <strong>75,6%</strong>.</span>
+      </div>
+      <div class="good-item">
+        <strong>✅ Điểm sáng 3 · Cụm Tool &amp; Enterprise of Choice hút link cực tốt</strong>
+        <span><code>/tinh-luong-gross-net</code> hút <strong>162 website</strong>, <code>/cv-hay</code> hút <strong>265 website</strong>, 2 trang <em>Enterprise of Choice</em> hút <strong>85 website</strong> — gấp 2–4 lần trang tỉnh.</span>
+      </div>
+    </section>
+
+    <!-- 6 IMPACT KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Internal Link lãng phí</div>
+        <div class="kpi-val">1,41 triệu</div>
+        <div class="kpi-sub">32 URL Login &amp; <code>apply?job_id=</code></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">URL có dấu tiếng Việt</div>
+        <div class="kpi-val">489.445</div>
+        <div class="kpi-sub">12 URL <code>-k</code> xung đột bản không dấu</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hố đen Ngành × Tỉnh</div>
+        <div class="kpi-val">0,28%</div>
+        <div class="kpi-sub">Chỉ 3/1.000 URL &amp; Tool Gross-Net = 0</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">Lệch tỉ trọng Internal</div>
+        <div class="kpi-val">73,8%</div>
+        <div class="kpi-sub">Dồn vào Company (59,2%) &amp; Job Detail</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Trường ĐH (.edu.vn) mất</div>
+        <div class="kpi-val">−29 trường</div>
+        <div class="kpi-sub">Mất ~800+ DF link giữa T10→T12</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">Anchor Widget "tuyển dụng"</div>
+        <div class="kpi-val">13,79%</div>
+        <div class="kpi-sub">Vượt trần an toàn ≤ 10%</div>
+      </div>
+    </section>
+
+    <!-- SECTION FILTER BAR -->
+    <nav class="nav-bar">
+      <div class="nav-pills" id="sec-pills">
+        <button class="pill active" data-show="all">Xem toàn bộ (8 hạng mục)</button>
+        <button class="pill" data-show="internal">🔗 Phần 1 · Internal Link (4 lỗi)</button>
+        <button class="pill" data-show="backlink">🌐 Phần 2 · Backlink &amp; Offsite (4 hạng mục)</button>
+        <button class="pill" data-show="plan">📅 Phần 3 · Phân công &amp; Lộ trình T12</button>
+      </div>
+      <span style="font-size:12px;color:var(--muted);font-weight:600;">Dữ liệu chốt: GSC 09/12/2026 · Ahrefs 08/12/2026</span>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- PART 1: INTERNAL LINK AUDIT                                  -->
+    <!-- ============================================================ -->
+    <section class="section" data-group="internal">
+      <div class="section-head">
+        <h2>🔗 Phần 1 · 4 Lỗi Internal Link Gây Thất Thoát Link Equity (Ưu Tiên Team Product &amp; Dev)</h2>
+        <span class="meta">Phân tích Top 1.000 trang nhận Internal Link trên GSC (`40.548.295` internal links)</span>
+      </div>
+      <div class="section-body">
+        <!-- Visual Distribution Chart -->
+        <div class="info-box" style="margin-bottom:18px;background:#fafcff;border-color:var(--border);">
+          <strong class="hd">Phân bổ 40,55 triệu Internal Links hiện tại trên CareerViet.vn (GSC 09/12/2026)</strong>
+          <div class="bar-row">
+            <div class="bar-meta"><span><strong>Company Page (`/nha-tuyen-dung/`)</strong> — 602 URLs</span><strong>59,20% (24,01M links) 🔴 Quá tải</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:59.2%;background:#dc2626"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span><strong>Job Detail (Tin lẻ ngắn hạn)</strong> — 137 URLs</span><strong>14,57% (5,91M links) 🟠 Cao</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:14.6%;background:#f59e0b"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span><strong>Job Listing Tỉnh (`-l`) + Ngành (`-c`)</strong> — 140 URLs</span><strong>13,88% (5,63M links) 🟡 Cần nâng lên &gt;35%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:13.9%;background:#2563eb"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span><strong>Job Listing Keyword (`-k`)</strong> — 40 URLs *(gồm 12 URL có dấu)*</span><strong>3,85% (1,56M links)</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:3.85%;background:#6366f1"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span><strong>URL Hệ thống Login / `apply?job_id=`</strong> — 32 URLs</span><strong>3,49% (1,41M links) 🔴 Lãng phí</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:3.5%;background:#ef4444"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-meta"><span><strong>Tool/CV (0,56%) + Ngành×Tỉnh `-c×l` (0,28%) + Homepage/Hub (0,55%)</strong></span><strong>1,39% (565k links) 🔴 Quá mỏng</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:2%;background:#059669"></div></div>
+          </div>
+        </div>
+
+        <!-- IL-01 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">IL-01</span>
+              <span class="badge b-red">🔴 P0 · Khẩn</span>
+              <h3>1,41 triệu Internal Links chảy vào 32 URL Đăng nhập &amp; Nút Ứng tuyển (<code>apply?job_id=</code>)</h3>
+            </div>
+            <span class="badge b-blue">Dev CareerViet</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="impact-box">
+                <strong class="hd">Hiện trạng &amp; Kiểm tra Live HTML (09/12/2026)</strong>
+                <ul>
+                  <li><strong>Link Đăng nhập toàn site (Header/Menu):</strong> <code>/vi/jobseekers/login</code> nhận <strong>83.757 internal links</strong> (#4 toàn site — hơn gấp đôi trang TP.HCM 39.684), <code>/vi/employers/login</code> (<strong>80.883</strong> · #6), <code>/en/employers/login</code> (<strong>78.310</strong>), <code>/en/jobseekers/login</code> (<strong>61.839</strong>).</li>
+                  <li><strong>Nút <code>apply?job_id=</code> trên Job Detail (ĐANG CÒN LỖI LIVE):</strong> Cả 2 nút <em>"NỘP ĐƠN ỨNG TUYỂN"</em> (1 nút trên <strong>Hero Banner</strong> <code>.job-actions-row &gt; .apply-now-btn</code> và 1 nút trên <strong>thanh Sticky bar cuối trang</strong> cạnh nút <em>"Báo xấu"</em>) vẫn là thẻ <code>&lt;a class="btn-gradient btnApplyClick" href="/vi/jobseekers/jobs/apply?job_id=..."&gt;</code> không có <code>rel="nofollow"</code>.</li>
+                  <li><strong>Nút <em>"Ứng tuyển ngay"</em> trên Job Listing (ĐÃ CẢI THIỆN):</strong> Ghi nhận Dev <strong>đã đổi sang <code>&lt;button class="apply-button"&gt;</code></strong> (JS) và <strong>đã gắn <code>noindex, follow</code></strong> trên trang <code>apply?job_id=</code>. Con số 40.000–65.528 links/URL trên GSC (<code>35C8E041</code> 65.528, <code>35C8DC04</code> 40.000…) là độ trễ dữ liệu cũ (lag 2–4 tuần) chờ Google recrawl hết các trang Listing.</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Việc cần chốt nốt trong tháng 12 (Đồng bộ Lỗi #9)</strong>
+                <ul>
+                  <li><strong>Job Detail (cần xử lý ngay):</strong> Đổi nốt <strong>2 nút <em>"NỘP ĐƠN ỨNG TUYỂN"</em></strong> (Hero Banner + Sticky bar cuối trang) từ <code>&lt;a href&gt;</code> sang <code>&lt;button&gt;</code> đồng bộ với Job Listing (hoặc tối thiểu gắn <code>rel="nofollow"</code>).</li>
+                  <li><strong>Header / Menu toàn site:</strong> Đổi toàn bộ link <strong>Đăng nhập</strong> (<code>/vi/jobseekers/login</code>, <code>/vi/employers/login</code>, bản <code>/en/</code>) sang <code>&lt;button&gt;</code>/Modal JS hoặc gắn <code>rel="nofollow"</code>; đồng thời bổ sung <code>noindex</code> cho <code>/employers/login</code>.</li>
+                  <li><strong>Nhịp B <code>robots.txt</code> (sau 2–4 tuần):</strong> Tạm giữ mở để Googlebot đọc hết thẻ <code>noindex</code> mới gắn trên <code>apply?job_id=</code> và <code>login</code>, sau đó mới thêm 6 dòng <code>Disallow</code> (<code>/vi/jobseekers/jobs/apply</code>, <code>/en/jobseekers/jobs/apply</code> và 4 path <code>/login</code>).</li>
+                </ul>
+              </div>
+            </div>
+            <details>
+              <summary>Xem chi tiết vị trí HTML &amp; Trạng thái Live (09/12/2026) để Dev kiểm tra nhanh</summary>
+              <div class="inner table-wrap">
+                <table>
+                  <thead><tr><th>URL / Vị trí trên website</th><th class="num">Internal Links (GSC)</th><th>Trạng thái Live 09/12</th><th>Khuyến nghị xử lý</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>/vi/jobseekers/login</code> &amp; <code>/en/jobseekers/login</code><br><small>Header / Menu mọi trang (4 thẻ <code>&lt;a&gt;</code>/trang)</small></td><td class="num"><strong>83.757 · 61.839</strong></td><td><span class="badge b-red">Chưa đổi thẻ &lt;a&gt;</span></td><td>Đổi sang <code>&lt;button&gt;</code> / JS popup hoặc <code>rel="nofollow"</code></td></tr>
+                    <tr><td><code>/vi/employers/login</code> &amp; <code>/en/employers/login</code><br><small>Header / Menu mọi trang (2 thẻ <code>&lt;a&gt;</code>/trang)</small></td><td class="num"><strong>80.883 · 78.310</strong></td><td><span class="badge b-red">Chưa đổi thẻ &lt;a&gt;</span></td><td>Đổi sang <code>&lt;button&gt;</code> / <code>rel="nofollow"</code> + gắn <code>noindex</code></td></tr>
+                    <tr><td><strong>Job Detail</strong> · 2 nút <em>"NỘP ĐƠN ỨNG TUYỂN"</em><br><small><code>.apply-now-btn &gt; a.btnApplyClick</code> (Hero &amp; Sticky bar cuối trang)</small></td><td class="num"><strong>2 link/trang × toàn bộ Job Detail</strong></td><td><span class="badge b-red">Vẫn là thẻ &lt;a&gt;</span></td><td>Đổi sang <code>&lt;button&gt;</code> (như Job Listing) hoặc gắn <code>rel="nofollow"</code></td></tr>
+                    <tr><td><strong>Job Listing</strong> · Nút <em>"Ứng tuyển ngay"</em> (50 thẻ tin/trang)<br><small>Nguồn gốc số liệu cũ: <code>apply?job_id=35C8E041</code> (65.528), <code>35C8DC04</code> (40.000)…</small></td><td class="num"><strong>40k–65,5k / URL</strong><br><small>(GSC lag)</small></td><td><span class="badge b-green">✅ Đã đổi &lt;button&gt;</span></td><td>Đã sạch thẻ <code>&lt;a&gt;</code> trên SSR · Theo dõi GSC tự tụt sau 2–4 tuần</td></tr>
+                    <tr><td>Trang đích <code>/vi/jobseekers/jobs/apply?job_id=...</code></td><td class="num">—</td><td><span class="badge b-green">✅ Đã có noindex</span></td><td>Chờ Google đọc hết <code>noindex</code> → đóng <code>Disallow</code> ở Nhịp B</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- IL-02 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">IL-02</span>
+              <span class="badge b-red">🔴 P0 · Khẩn</span>
+              <h3>489.445 Internal Links đang trỏ vào 12 URL có dấu tiếng Việt (Cannibalization với URL chuẩn)</h3>
+            </div>
+            <span class="badge b-blue">Dev + SEO Onpage</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="impact-box">
+                <strong class="hd">Hiện trạng &amp; Tác động</strong>
+                <ul>
+                  <li>Hệ thống tag / gợi ý từ khóa đang tạo hàng trăm nghìn internal link tới <strong>12 URL có dấu tiếng Việt</strong> (non-ASCII), dẫn đầu là <code>/viec-lam/thiết-kế-đồ-họa-k-vi.html</code> (<strong>76.162 links</strong> — gấp đôi cả trang TP.HCM!).</li>
+                  <li>Gây chia đôi tín hiệu xếp hạng (Cannibalization) giữa bản có dấu (nhận Internal Link) và bản không dấu chuẩn SEO (<code>/viec-lam/thiet-ke-do-hoa-k-vi.html</code>).</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Giải pháp điều chỉnh trong tháng 12</strong>
+                <ul>
+                  <li>Sửa hàm sinh URL trong các khối gợi ý từ khóa/footer/tag để chuẩn hóa <strong>100% slug không dấu, chữ thường</strong>.</li>
+                  <li>Cấu hình <strong>301 Redirect</strong> từ toàn bộ 12 URL có dấu bên dưới sang đúng bản URL không dấu chuẩn để gom trọn 489k internal links.</li>
+                </ul>
+              </div>
+            </div>
+            <details open>
+              <summary>Danh sách đầy đủ 12 URL có dấu tiếng Việt cần chuẩn hóa &amp; 301 Redirect</summary>
+              <div class="inner table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>URL có dấu hiện đang nhận Internal Link</th><th class="num">Internal Links</th><th>URL không dấu chuẩn cần 301 &amp; đổi link nội bộ</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td><code>/viec-lam/thiết-kế-đồ-họa-k-vi.html</code></td><td class="num"><strong>76.162</strong></td><td><code>/viec-lam/thiet-ke-do-hoa-k-vi.html</code></td></tr>
+                    <tr><td>2</td><td><code>/viec-lam/Giám-sát-an-toàn-lao-động-k-vi.html</code></td><td class="num"><strong>39.878</strong></td><td><code>/viec-lam/giam-sat-an-toan-lao-dong-k-vi.html</code></td></tr>
+                    <tr><td>3</td><td><code>/viec-lam/thiết-kế-nội-thất-k-vi.html</code></td><td class="num"><strong>39.485</strong></td><td><code>/viec-lam/thiet-ke-noi-that-k-vi.html</code></td></tr>
+                    <tr><td>4</td><td><code>/viec-lam/lễ-tân-k-vi.html</code></td><td class="num"><strong>39.424</strong></td><td><code>/viec-lam/le-tan-k-vi.html</code></td></tr>
+                    <tr><td>5</td><td><code>/viec-lam/Giáo-viên-tiếng-Anh-k-vi.html</code></td><td class="num"><strong>39.405</strong></td><td><code>/viec-lam/giao-vien-tieng-anh-k-vi.html</code></td></tr>
+                    <tr><td>6</td><td><code>/viec-lam/Kỹ-sư-xây-dựng-k-vi.html</code></td><td class="num"><strong>38.543</strong></td><td><code>/viec-lam/ky-su-xay-dung-k-vi.html</code></td></tr>
+                    <tr><td>7</td><td><code>/viec-lam/nhân-viên-văn-phòng-k-vi.html</code></td><td class="num"><strong>38.227</strong></td><td><code>/viec-lam/nhan-vien-van-phong-k-vi.html</code></td></tr>
+                    <tr><td>8</td><td><code>/viec-lam/kế-toán-trưởng-k-vi.html</code></td><td class="num"><strong>36.431</strong></td><td><code>/viec-lam/ke-toan-truong-k-vi.html</code></td></tr>
+                    <tr><td>9</td><td><code>/viec-lam/thu-ngân-k-vi.html</code></td><td class="num"><strong>36.155</strong></td><td><code>/viec-lam/thu-ngan-k-vi.html</code></td></tr>
+                    <tr><td>10</td><td><code>/viec-lam/Tài-xế-chạy-xe-7-chỗ-k-vi.html</code></td><td class="num"><strong>35.963</strong></td><td><code>/viec-lam/tai-xe-chay-xe-7-cho-k-vi.html</code></td></tr>
+                    <tr><td>11</td><td><code>/viec-lam/Nhân-viên-hành-chính-nhân-sự-k-vi.html</code></td><td class="num"><strong>35.511</strong></td><td><code>/viec-lam/nhan-vien-hanh-chinh-nhan-su-k-vi.html</code></td></tr>
+                    <tr><td>12</td><td><code>/viec-lam/kiểm-soát-nội-bộ-k-vi.html</code></td><td class="num"><strong>34.261</strong></td><td><code>/viec-lam/kiem-soat-noi-bo-k-vi.html</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- IL-03 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">IL-03</span>
+              <span class="badge b-red">🔴 P0 · Khẩn</span>
+              <h3>"Hố đen" Internal Link trên cụm `Ngành × Tỉnh (-c×l)` và Tool `/tinh-luong-gross-net`</h3>
+            </div>
+            <span class="badge b-blue">Product + Dev + SEO</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="impact-box">
+                <strong class="hd">Bằng chứng đứt mạch dẫn truyền (External vs Internal)</strong>
+                <ul>
+                  <li><strong>Tool <code>/tinh-luong-gross-net</code>:</strong> đang hút tới <strong>162 website trỏ backlink tự nhiên</strong> (Top 8 toàn site!) nhưng lại <strong>= 0 trong Top 1.000 Internal Links</strong> → vừa không hưởng được nội lực từ site, vừa không truyền ngược sức mạnh 162 backlink ra các trang Job Listing.</li>
+                  <li><strong>Cụm Ngành × Tỉnh (<code>-c×l</code>):</strong> là nhóm có tỷ lệ Apply cao nhất (Kế toán TP.HCM, Nhân sự TP.HCM, CNTT TP.HCM, Kế toán Hà Nội…), nhưng chỉ có <strong>3/1.000 URL (0,28%)</strong> lọt Top Internal Links.</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Giải pháp điều chỉnh trong tháng 12</strong>
+                <ul>
+                  <li>Đưa <code>/tinh-luong-gross-net</code> (và các Tool chính) lên <strong>Menu Công cụ + Footer toàn site</strong>; đồng thời đặt cụm link điều hướng từ trang Tool về các trang Job Listing lõi.</li>
+                  <li>Golive <strong>Box Silo 2 chiều (Job Detail &amp; Trang Tỉnh → Top 15 Ngành × Tỉnh trọng điểm)</strong> — đã gửi phương án thiết kế từ T10/T11.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Trang đích Money Page trọng điểm</th><th class="num">External Sites (GSC)</th><th class="num">Internal Links (Top 1.000)</th><th>Chẩn đoán</th></tr></thead>
+                <tbody>
+                  <tr><td><code>/tinh-luong-gross-net</code></td><td class="num"><strong>162</strong></td><td class="num" style="color:var(--red);font-weight:800">0 (Ngoài Top 1000)</td><td><span class="badge b-red">Đứt mạch — Mạnh Backlink nhưng thiếu Internal</span></td></tr>
+                  <tr><td><code>/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></td><td class="num">0</td><td class="num" style="color:var(--red);font-weight:800">0 (Ngoài Top 1000)</td><td><span class="badge b-red">Hố đen Ngành×Tỉnh (112 apply/tháng)</span></td></tr>
+                  <tr><td><code>/viec-lam/nhan-su-tai-ho-chi-minh-c22l8-vi.html</code></td><td class="num">0</td><td class="num" style="color:var(--red);font-weight:800">0 (Ngoài Top 1000)</td><td><span class="badge b-red">Hố đen Ngành×Tỉnh (125 apply/tháng)</span></td></tr>
+                  <tr><td><code>/viec-lam/ho-chi-minh-l8-vi.html</code> &amp; <code>/ha-noi-l4-vi.html</code></td><td class="num">36 · 35</td><td class="num">39.684 · 39.680</td><td><span class="badge b-amber">Thấp hơn cả trang Login (83.757) &amp; 1 tin lẻ (80k)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- IL-04 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">IL-04</span>
+              <span class="badge b-amber">🟠 P1 · Cao</span>
+              <h3>Đảo ngược kim tự tháp PageRank: Company Page (59,2%) &amp; Job Detail đơn lẻ (14,6%) nuốt 73,8% link</h3>
+            </div>
+            <span class="badge b-blue">Product + Dev</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="impact-box">
+                <strong class="hd">Bằng chứng bất hợp lý trên GSC</strong>
+                <ul>
+                  <li>2 trang công ty <code>Olam Vietnam</code> (<code>/en/...</code> 135.588 + <code>/vi/...</code> 111.640 = <strong>247.228 internal links</strong>) đang nhận gấp <strong>2,5 lần cả Homepage <code>/</code> (95.897)</strong> và gấp 6 lần trang TP.HCM.</li>
+                  <li>Nhiều tin tuyển dụng đơn lẻ (<code>chuyen-vien-qa-nha-may</code>, <code>sales-engineer</code>…) nhận <strong>~80.000 internal links/tin</strong> — trong khi tin sẽ hết hạn sau 30 ngày, làm lãng phí toàn bộ nội lực tích lũy.</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Giải pháp điều chỉnh</strong>
+                <ul>
+                  <li>Rà soát các khối <em>Nhà tuyển dụng hàng đầu / Việc làm nổi bật</em> đang render cứng dạng <code>&lt;a href&gt;</code> trên mọi trang con (sitewide).</li>
+                  <li>Chỉ hiển thị khối NTD/Job nổi bật trên <strong>Homepage &amp; Hub chính</strong> (hoặc load động theo ngữ cảnh ngành/tỉnh tương ứng) để trả lại tỷ trọng internal link cho nhóm <strong>Job Listing Tỉnh + Ngành</strong> (&gt;35%).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 2: BACKLINK & OFFSITE AUDIT                             -->
+    <!-- ============================================================ -->
+    <section class="section" data-group="backlink">
+      <div class="section-head">
+        <h2>🌐 Phần 2 · 4 Hạng Mục Backlink &amp; Hồ Sơ Offsite Cần Phối Hợp Xử Lý Trong Tháng 12</h2>
+        <span class="meta">Đối chiếu Ahrefs Referring Domains (`05/10` → `08/12/2026`), GSC (`09/12/2026`) và GA4</span>
+      </div>
+      <div class="section-body">
+        <!-- BL-01 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">BL-01</span>
+              <span class="badge b-red">🔴 P0 · Khẩn</span>
+              <h3>Thu hồi 29 Trường Đại học / Cao đẳng (`.edu.vn`) bị mất (~800+ Dofollow links giữa T10→T12)</h3>
+            </div>
+            <span class="badge b-blue">Dev CRV + CS + SEO</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="impact-box">
+                <strong class="hd">Hiện trạng phát hiện (`08/12` vs `05/10`)</strong>
+                <ul>
+                  <li>Nhóm <code>.edu.vn</code> là nguồn Trust mạnh &amp; sạch nhất của CareerViet, nhưng trong 2 tháng qua có tới <strong>29 trường bị mất khỏi hồ sơ live</strong> (lỗ ròng −15 trường), mất ~800+ Dofollow links.</li>
+                  <li>Các trường mất nhiều nhất: <code>humg.edu.vn</code> (−325 DF), <code>hlu.edu.vn</code> (−155 DF), <code>hvtc.edu.vn</code> (−143 DF), <code>hcmuc.edu.vn</code> (−76 DF), <code>hcmute.edu.vn</code> (−63 DF), <code>sgu.edu.vn</code> (−28 DF), <code>vnuhcm.edu.vn</code> (−15 DF).</li>
+                  <li>Nghi vấn lớn: URL đích trên CareerViet trả <strong>404/410</strong> sau đợt áp dụng rule Job Expired hoặc widget cũ phía trường bị gỡ.</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Hành động cứu link trong tháng 12</strong>
+                <ul>
+                  <li><strong>Team SEO:</strong> Export danh sách backlink mất của 29 trường <code>.edu.vn</code>, tách rõ nhóm lỗi <code>404/410</code> vs nhóm trường gỡ link (hoàn thành 12/12).</li>
+                  <li><strong>Team Dev CRV:</strong> Dựng <strong>301 Redirect</strong> cho các URL đích gãy về trang ngành/công ty tương đương để thu hồi link ngay.</li>
+                  <li><strong>Team CS/Đối ngoại CRV:</strong> Liên hệ lại trung tâm hướng nghiệp của Top 7 trường lớn để cập nhật đường dẫn mới.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BL-02 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">BL-02</span>
+              <span class="badge b-red">🔴 P0 · Khẩn</span>
+              <h3>Điều chỉnh Anchor `"tuyển dụng"` (`13,79%`) trên Widget hệ sinh thái về dưới trần an toàn `≤ 10%`</h3>
+            </div>
+            <span class="badge b-blue">Dev CareerViet</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="impact-box">
+                <strong class="hd">Vấn đề tồn đọng</strong>
+                <ul>
+                  <li>Các khối widget việc làm / chữ ký <em>"Powered by"</em> gắn trên website đối tác &amp; career site đang đẩy tỷ lệ anchor exact <code>"tuyển dụng"</code> lên <strong>13,79%</strong> toàn domain — vượt trần an toàn <strong>8–10%</strong> (dễ tạo tín hiệu tối ưu hóa quá đà với Google).</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Giải pháp kỹ thuật gọn nhẹ</strong>
+                <ul>
+                  <li>Cập nhật template mã nhúng widget &amp; footer career site khách hàng: chuyển anchor text từ <code>"Tuyển dụng"</code> sang dạng thương hiệu <code>"CareerViet.vn"</code> hoặc <code>"Tuyển dụng bởi CareerViet"</code>.</li>
+                  <li>Giúp kéo tỷ lệ anchor <code>"tuyển dụng"</code> về vùng an toàn <strong>&lt; 8%</strong> mà không làm mất backlink.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BL-03 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">BL-03</span>
+              <span class="badge b-amber">🟠 P1 · Cao</span>
+              <h3>Kế hoạch gỡ an toàn `vieclam.tuoitre.vn` (đồng bộ cả `/` · `/vi/` &amp; `/en/` — giữ vững DR 72)</h3>
+            </div>
+            <span class="badge b-blue">Product/Dev CRV + Đối tác Tuổi Trẻ</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="info-box">
+                <strong class="hd">Kết quả đánh giá Impact đã xác minh (Ahrefs + GSC + GA4)</strong>
+                <ul>
+                  <li><strong>Bản chất:</strong> 91,8% GSC links (15,25M) / 94,2% Ahrefs links (9,3M) là link tự động (<code>rel="canonical"</code> + logo) từ subdomain mirror <code>vieclam.tuoitre.vn</code> (đa số <code>UR = 0–4,5</code>, <code>Last seen</code> dừng từ T6/2026).</li>
+                  <li><strong>GA4 30 ngày gần nhất (T11–07/12):</strong> Cả 2 nhánh VI + EN chỉ mang về <strong>802 lượt xem (~27 lượt/ngày = &lt; 0,02% traffic)</strong> → không ảnh hưởng KPI Traffic/Apply.</li>
+                  <li><strong>DR (72):</strong> Chỉ mất 1 Referring Domain trên 1.260 RD (nền đang có <strong>43 DF RD DR ≥ 80</strong>) → <strong>DR giữ nguyên 72 (xấu nhất 71)</strong>.</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Checklist gỡ an toàn &amp; không gây rung nhẹ ranking</strong>
+                <ul>
+                  <li><strong>Xử lý đồng bộ cả 2 subfolder:</strong> Đóng/chuyển hướng toàn bộ <code>vieclam.tuoitre.vn/*</code> (cả <code>/</code>, <code>/vi/*</code> và <code>/en/*</code>) để không sót bản duplicate tiếng Anh.</li>
+                  <li><strong>Ưu tiên 301 Redirect:</strong> Nếu phía Tuổi Trẻ hỗ trợ, 301 <code>/en/* → careerviet.vn/en</code> và <code>/* → careerviet.vn/</code>; nếu không thì tắt hẳn (410) vẫn an toàn.</li>
+                  <li><strong>Giữ "mỏ neo" báo chính:</strong> Đảm bảo vẫn giữ/bổ sung 1–2 bài viết PR có link Dofollow trên báo chính <code>tuoitre.vn</code> (DR 87) → DR gần như <strong>0% biến động</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BL-04 -->
+        <div class="issue-card">
+          <div class="issue-top">
+            <div class="issue-title-wrap">
+              <span class="issue-id">BL-04</span>
+              <span class="badge b-amber">🟠 P1 · Cao</span>
+              <h3>Thu hồi &amp; tận dụng `~968 Linking Sites` sẵn có ở 3 Hub Việc làm &amp; 2 Subdomain mạnh</h3>
+            </div>
+            <span class="badge b-blue">Dev CRV + SEO</span>
+          </div>
+          <div class="issue-body">
+            <div class="grid-2">
+              <div class="impact-box">
+                <strong class="hd">Phân tán sức mạnh trên GSC (`09/12`)</strong>
+                <ul>
+                  <li>Backlink vào Hub Việc làm đang bị chia 3: <code>/viec-lam/tat-ca-viec-lam-vi.html</code> (67 sites), <code>/tim-viec-lam.html</code> (<strong>205 sites</strong> · 746k links), và <code>/search-job.html</code> (284k links).</li>
+                  <li>2 subdomain cùng hệ sinh thái đang giữ lượng domain trỏ về rất lớn: <code>vietnamsalary.careerviet.vn</code> (<strong>471 sites</strong>) và <code>vieclamit.careerviet.vn</code> (<strong>292 sites</strong>) — tổng <strong>763 sites</strong> nhưng chưa dẫn link hiệu quả về Job Listing lõi.</li>
+                </ul>
+              </div>
+              <div class="fix-box">
+                <strong class="hd">Giải pháp thu hồi miễn phí (0 đồng)</strong>
+                <ul>
+                  <li>Kiểm tra trạng thái HTTP &amp; canonical của <code>/tim-viec-lam.html</code> và <code>/search-job.html</code>: đảm bảo 301/canonical sạch về Hub chính <code>/viec-lam/tat-ca-viec-lam-vi.html</code> để gom trọn 205 sites.</li>
+                  <li>Gắn khối liên kết điều hướng Dofollow rõ ràng trên <code>vietnamsalary</code> &amp; <code>vieclamit</code> trỏ về các trang <strong>Job Listing tỉnh/ngành IT &amp; Tool tính lương</strong> trên <code>careerviet.vn</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 3: ACTION PLAN & Q1/2027 DR GROWTH PREVIEW              -->
+    <!-- ============================================================ -->
+    <section class="section" data-group="plan">
+      <div class="section-head">
+        <h2>📅 Phần 3 · Ma Trận Phân Công Phối Hợp Tháng 12/2026 &amp; Định Hướng Q1/2027</h2>
+        <span class="meta">Chốt trách nhiệm &amp; mốc hoàn thành ngay trong buổi họp</span>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Ưu tiên</th>
+                <th>Hạng mục cần xử lý trong tháng 12</th>
+                <th>Phía CareerViet</th>
+                <th>Phía GTV SEO</th>
+                <th>Mốc đề xuất</th>
+                <th>Kỳ vọng tác động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>IL-01</code></td><td><span class="badge b-red">P0</span></td>
+                <td>Đổi link <code>/login</code> toàn site &amp; 2 nút Apply trên Job Detail sang <code>&lt;button&gt;</code>/JS (Job Listing đã xong) + theo dõi Nhịp B <code>robots.txt</code></td>
+                <td>Dev triển khai</td><td>QC sau golive</td><td><strong>18/12/2026</strong></td>
+                <td>Thu hồi <strong>1,41M internal links</strong> &amp; crawl budget</td>
+              </tr>
+              <tr>
+                <td><code>IL-02</code></td><td><span class="badge b-red">P0</span></td>
+                <td>Chuẩn hóa 12 URL <code>-k</code> có dấu → không dấu + 301 Redirect</td>
+                <td>Dev triển khai</td><td>Cung cấp map 12 URL + QC</td><td><strong>18/12/2026</strong></td>
+                <td>Gom <strong>489k internal links</strong>, hết cannibalization</td>
+              </tr>
+              <tr>
+                <td><code>IL-03</code></td><td><span class="badge b-red">P0</span></td>
+                <td>Gắn <code>/tinh-luong-gross-net</code> lên Menu/Footer + Box Silo Ngành×Tỉnh</td>
+                <td>Product duyệt + Dev làm</td><td>Chốt danh sách URL ưu tiên</td><td><strong>22/12/2026</strong></td>
+                <td>Mở khóa <strong>162 backlink</strong> Tool &amp; đẩy nhóm Apply cao</td>
+              </tr>
+              <tr>
+                <td><code>BL-01</code></td><td><span class="badge b-red">P0</span></td>
+                <td>Cứu 29 trường ĐH (<code>.edu.vn</code>) bị mất (301 URL 404/410 + CS liên hệ)</td>
+                <td>Dev (301) + CS (liên hệ ĐH)</td><td>Xuất list URL lỗi 404/410</td><td><strong>20/12/2026</strong></td>
+                <td>Thu hồi ~<strong>800+ Dofollow links .edu.vn</strong></td>
+              </tr>
+              <tr>
+                <td><code>BL-02</code></td><td><span class="badge b-red">P0</span></td>
+                <td>Đổi anchor widget <code>"tuyển dụng"</code> (13,79%) sang Brand/Naked</td>
+                <td>Dev cập nhật mã widget</td><td>Kiểm tra lại tỷ lệ anchor</td><td><strong>22/12/2026</strong></td>
+                <td>Đưa tỷ lệ anchor về ngưỡng an toàn <strong>&lt; 10%</strong></td>
+              </tr>
+              <tr>
+                <td><code>BL-03</code></td><td><span class="badge b-amber">P1</span></td>
+                <td>Gỡ đồng bộ <code>vieclam.tuoitre.vn</code> (cả VI &amp; EN) + giữ mỏ neo báo chính</td>
+                <td>Product/Dev + Đối tác TT</td><td>Theo dõi GSC 14–28 ngày</td><td><strong>Theo lịch gỡ</strong></td>
+                <td>Làm sạch duplicate &amp; giữ vững <strong>DR 72</strong></td>
+              </tr>
+              <tr>
+                <td><code>IL-04</code></td><td><span class="badge b-amber">P1</span></td>
+                <td>Tối ưu cơ chế box NTD/Job nổi bật sitewide (giảm lặp Company/Detail)</td>
+                <td>Product + Dev</td><td>Đề xuất rule hiển thị</td><td><strong>28/12/2026</strong></td>
+                <td>Đẩy tỷ trọng Internal Job Listing từ 14% → &gt;35%</td>
+              </tr>
+              <tr>
+                <td><code>BL-04</code></td><td><span class="badge b-amber">P1</span></td>
+                <td>Kiểm tra 301 <code>/tim-viec-lam.html</code> + gắn link từ <code>vietnamsalary/vieclamit</code></td>
+                <td>Dev triển khai</td><td>Cung cấp danh sách link đích</td><td><strong>28/12/2026</strong></td>
+                <td>Tận dụng <strong>~968 linking sites</strong> sẵn có (0 đồng)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box" style="margin-top:16px;">
+          <strong class="hd">🚀 Bước đệm phối hợp Q1/2027 (Đẩy DR 72 → 75+ bền vững &amp; chi phí thấp)</strong>
+          <ul>
+            <li><strong>Chiến dịch Badge "Enterprise of Choice" / Company Page (Phối hợp Sales &amp; CS CareerViet):</strong> Tặng huy hiệu chứng nhận nhúng HTML (kèm 1 link thương hiệu Dofollow) cho Top 300–500 doanh nghiệp khách hàng lớn — thu hẹp khoảng cách link Company Page so với đối thủ (TopCV đang có 134 RD sạch từ NTD).</li>
+            <li><strong>Digital Data PR định kỳ (Phối hợp Marketing CareerViet):</strong> Chuẩn hóa 1 báo cáo dữ liệu lương / thị trường lao động mỗi quý (từ VietnamSalary &amp; khảo sát nhân sự) để hút link trích dẫn tự nhiên từ báo chí lớn DR 75–90.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Tài liệu họp phối hợp SEO CareerViet.vn · Tháng 12/2026 · Dữ liệu nguồn: Google Search Console (`09/12/2026`), Ahrefs (`08/12/2026`), GA4 (`11–12/2026`).
+    </footer>
+  </div>
+
+  <script>
+    const pills = document.querySelectorAll("#sec-pills .pill");
+    const sections = document.querySelectorAll("section.section[data-group]");
+
+    pills.forEach(p => {
+      p.addEventListener("click", () => {
+        pills.forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        const target = p.dataset.show;
+        sections.forEach(sec => {
+          sec.classList.toggle("hidden-sec", target !== "all" && sec.dataset.group !== target);
+        });
+      });
+    });
+
+    function copyDevSummary() {
+      const txt = [
+        "CHECKLIST ĐIỀU CHỈNH INTERNAL LINK & BACKLINK THÁNG 12/2026 — CAREERVIET.VN",
+        "",
+        "[P0 - KHẨN · INTERNAL LINK]",
+        "1. IL-01: Ghi nhận Job Listing đã đổi nút Apply sang <button> & trang apply?job_id= đã có noindex. Cần làm nốt: đổi 2 nút 'NỘP ĐƠN ỨNG TUYỂN' (.apply-now-btn > a.btnApplyClick) trên Job Detail + các link /login toàn site sang <button>/JS hoặc rel=nofollow; chờ 2-4 tuần rồi thêm Disallow ở Nhịp B robots.txt.",
+        "2. IL-02: Chuẩn hóa 12 URL -k có dấu tiếng Việt (489k internal links, lớn nhất /thiết-kế-đồ-họa-k-vi.html 76.1k) sang không dấu + 301 Redirect.",
+        "3. IL-03: Đưa /tinh-luong-gross-net (162 backlink tự nhiên nhưng 0 Top 1000 internal) lên Menu/Footer + golive Box Silo cho cụm Ngành x Tỉnh (-cxl).",
+        "",
+        "[P0 - KHẨN · BACKLINK]",
+        "4. BL-01: Kiểm tra 404/410 và dựng 301 cứu 29 trường ĐH (.edu.vn) bị mất (~800+ DF link: humg, hlu, hvtc, hcmuc, hcmute, sgu, vnuhcm).",
+        "5. BL-02: Đổi anchor 'tuyển dụng' (13,79%) trên widget hệ sinh thái sang Brand/Naked ('CareerViet.vn') để về <10%.",
+        "",
+        "[P1 - CAO · TRONG THÁNG 12]",
+        "6. BL-03: Khi gỡ vieclam.tuoitre.vn xử lý đồng bộ cả /vi và /en (ưu tiên 301 nếu TT hỗ trợ) + giữ 1-2 bài PR DF trên báo chính tuoitre.vn.",
+        "7. IL-04: Giảm lặp sitewide khối NTD/Job nổi bật (hiện Company + Job Detail chiếm 73,8% tổng internal links).",
+        "8. BL-04: Kiểm tra 301 /tim-viec-lam.html (205 sites) về Hub chính + gắn link Dofollow từ vietnamsalary (471 sites) & vieclamit (292 sites) về Job Listing/Tool."
+      ].join("\n");
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById("btn-copy-summary");
+        const old = btn.textContent;
+        btn.textContent = "✅ Đã copy tóm tắt cho Dev!";
+        setTimeout(() => btn.textContent = old, 2200);
+      });
+    }
+  </script>
+</body>
+</html>
