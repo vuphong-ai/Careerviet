@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>CareerViet SEO — Chiến lược & Kế hoạch KPI 5 tháng cuối (12/2026 – 04/2027)</title>
+<title>CareerViet SEO — Deck Điều hành T11 & Chiến lược KPI T12/2026 – T04/2027 (v2)</title>
 <style>
   :root {
     --navy: #0f172a;
@@ -21,6 +21,8 @@
     --red-soft: #fef2f2;
     --green: #15803d;
     --green-soft: #f0fdf4;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
     --text: #0f172a;
     --muted: #475569;
     --light: #64748b;
@@ -35,14 +37,13 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.45;
+    line-height: 1.42;
   }
 
-  /* Mode & View visibility */
   body.client-mode .internal-only { display: none !important; }
   body.internal-mode .client-only { display: none !important; }
 
-  /* Floating Control Toolbar (hidden on print) */
+  /* Sticky Control Toolbar */
   .toolbar {
     position: sticky;
     top: 0;
@@ -58,11 +59,7 @@
     box-shadow: 0 3px 12px rgba(15, 23, 42, 0.25);
   }
 
-  .tb-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .tb-left { display: flex; align-items: center; gap: 10px; }
   .tb-logo {
     background: linear-gradient(135deg, #2563eb, #38bdf8);
     color: #fff;
@@ -74,12 +71,7 @@
   .tb-title { font-size: 14px; font-weight: 700; }
   .tb-sub { font-size: 11.5px; color: #cbd5e1; }
 
-  .tb-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
+  .tb-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
   .seg {
     display: inline-flex;
@@ -99,10 +91,7 @@
     cursor: pointer;
     transition: all 0.15s;
   }
-  .seg button.active {
-    background: #fff;
-    color: var(--navy);
-  }
+  .seg button.active { background: #fff; color: var(--navy); }
   .seg button.active.mode-int { background: #f59e0b; color: #0f172a; }
   .seg button.active.mode-cli { background: #38bdf8; color: #0f172a; }
   .seg button.active.scen-100 { background: #2563eb; color: #fff; }
@@ -121,9 +110,9 @@
   .tb-btn:hover { background: rgba(255, 255, 255, 0.18); }
   .tb-btn.primary { background: var(--blue); border-color: var(--blue); }
 
-  /* Slide Stage */
+  /* Deck Layout */
   .deck {
-    max-width: 1240px;
+    max-width: 1250px;
     margin: 22px auto 48px;
     padding: 0 16px;
     display: flex;
@@ -135,10 +124,10 @@
     background: #fff;
     width: 100%;
     aspect-ratio: 16 / 9;
-    min-height: 640px;
+    min-height: 660px;
     border-radius: 14px;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-    padding: 28px 36px 24px;
+    padding: 26px 34px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -146,11 +135,7 @@
     overflow: hidden;
   }
 
-  /* Presentation (1-slide) mode */
-  body.present-mode .deck {
-    margin: 14px auto;
-    max-width: 1280px;
-  }
+  body.present-mode .deck { margin: 14px auto; max-width: 1280px; }
   body.present-mode .slide { display: none; }
   body.present-mode .slide.current { display: flex; }
 
@@ -170,13 +155,13 @@
     align-items: flex-start;
     gap: 16px;
     border-bottom: 2px solid #f1f5f9;
-    padding-bottom: 10px;
-    margin-bottom: 14px;
+    padding-bottom: 9px;
+    margin-bottom: 12px;
   }
 
   .s-pill {
     display: inline-block;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -185,22 +170,18 @@
     border: 1px solid var(--blue-bd);
     padding: 2px 9px;
     border-radius: 999px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .s-title {
     margin: 0;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
     color: var(--navy);
     letter-spacing: -0.015em;
   }
 
-  .s-sub {
-    margin: 2px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
+  .s-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
   .copy-btn {
     border: 1px solid var(--border);
@@ -219,7 +200,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
     min-height: 0;
   }
 
@@ -227,52 +208,49 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--light);
     border-top: 1px solid #f1f5f9;
-    padding-top: 8px;
-    margin-top: 10px;
+    padding-top: 7px;
+    margin-top: 8px;
   }
 
   /* Grid & Cards */
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .grid-2-wide { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
 
   .box {
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     background: #f8fafc;
   }
   .box.white { background: #fff; }
   .box.blue { background: var(--blue-soft); border-color: var(--blue-bd); }
   .box.amber { background: var(--amber-soft); border-color: var(--amber-bd); }
   .box.green { background: var(--green-soft); border-color: #bbf7d0; }
+  .box.purple { background: var(--purple-soft); border-color: #ddd6fe; }
 
-  .k-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--light); letter-spacing: 0.03em; }
-  .k-val { font-size: 24px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.02em; }
+  .k-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--light); letter-spacing: 0.03em; }
+  .k-val { font-size: 22px; font-weight: 800; margin: 3px 0 2px; letter-spacing: -0.02em; }
   .k-sub { font-size: 11.5px; color: var(--muted); }
 
   /* Tables */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 11.7px; }
   th {
     background: var(--navy);
     color: #fff;
     font-weight: 700;
-    font-size: 11px;
+    font-size: 10.7px;
     text-align: left;
-    padding: 7px 9px;
+    padding: 6.5px 8px;
     white-space: nowrap;
   }
   th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   td {
-    padding: 6.5px 9px;
+    padding: 6px 8px;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
   }
@@ -281,9 +259,9 @@
 
   .badge {
     display: inline-block;
-    padding: 2px 7px;
+    padding: 1.5px 7px;
     border-radius: 999px;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -291,9 +269,9 @@
   .b-green { background: var(--green-soft); color: var(--green); }
   .b-amber { background: var(--amber-soft); color: var(--amber); }
   .b-red { background: var(--red-soft); color: var(--red); }
+  .b-purple { background: var(--purple-soft); color: var(--purple); }
   .b-slate { background: #e2e8f0; color: #334155; }
 
-  /* Executive 4-row table */
   .exec-table td:first-child {
     width: 155px;
     font-weight: 800;
@@ -301,12 +279,11 @@
     background: #f1f5f9;
   }
 
-  /* Engine cards */
   .eng-card {
     border: 1px solid var(--border);
     border-left: 4px solid var(--blue);
     border-radius: 9px;
-    padding: 11px 13px;
+    padding: 10px 12px;
     background: #fff;
     display: flex;
     flex-direction: column;
@@ -315,12 +292,11 @@
   .eng-card.c2 { border-left-color: var(--teal); }
   .eng-card.c3 { border-left-color: #d97706; }
   .eng-card.c4 { border-left-color: #7c3aed; }
-  .eng-title { font-weight: 800; font-size: 13px; color: var(--navy); }
-  .eng-list { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
+  .eng-title { font-weight: 800; font-size: 12.8px; color: var(--navy); }
+  .eng-list { margin: 0; padding-left: 15px; font-size: 11.7px; color: var(--muted); }
   .eng-list li { margin-bottom: 3px; }
-  .eng-impact { font-size: 11.5px; font-weight: 700; color: var(--green); margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--border); }
+  .eng-impact { font-size: 11.2px; font-weight: 700; color: var(--green); margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--border); }
 
-  /* Phase timeline */
   .phase-col {
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -329,31 +305,39 @@
     flex-direction: column;
     background: #fff;
   }
-  .phase-hdr {
-    padding: 10px 13px;
-    color: #fff;
-    font-weight: 800;
-    font-size: 13px;
-  }
+  .phase-hdr { padding: 9px 12px; color: #fff; font-weight: 800; font-size: 12.5px; }
   .phase-hdr.p1 { background: #1e293b; }
   .phase-hdr.p2 { background: #1d4ed8; }
   .phase-hdr.p3 { background: #0f766e; }
   .phase-body {
-    padding: 11px 13px;
-    font-size: 12px;
+    padding: 10px 12px;
+    font-size: 11.7px;
     color: var(--muted);
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
     flex: 1;
   }
   .phase-kpi {
     background: #f1f5f9;
     border-radius: 7px;
-    padding: 7px 9px;
-    font-size: 11.5px;
+    padding: 6px 9px;
+    font-size: 11.3px;
     color: var(--navy);
     font-weight: 700;
+  }
+
+  .sub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    color: var(--navy);
   }
 
   .toast {
@@ -367,19 +351,16 @@
     font-size: 12.5px;
     display: none;
     z-index: 99;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   }
   .toast.show { display: block; }
 
   @media (max-width: 960px) {
-    .slide { aspect-ratio: auto; min-height: auto; padding: 20px; }
+    .slide { aspect-ratio: auto; min-height: auto; padding: 18px; }
     .grid-4, .grid-3, .grid-2, .grid-2-wide { grid-template-columns: 1fr; }
   }
 
-  @page {
-    size: 13.333in 7.5in;
-    margin: 0;
-  }
+  @page { size: 13.333in 7.5in; margin: 0; }
   @media print {
     body { background: #fff; }
     .toolbar, .present-nav, .copy-btn, .toast { display: none !important; }
@@ -405,31 +386,27 @@
     <div class="tb-left">
       <div class="tb-logo">CRV</div>
       <div>
-        <div class="tb-title">Chiến lược & Kế hoạch KPI CareerViet (T12/2026 – T04/2027)</div>
-        <div class="tb-sub">Dùng chung cho Họp Team Nội bộ & Chèn Slide Báo cáo Tháng 11/2026</div>
+        <div class="tb-title">Deck Điều hành T11/2026 & Chiến lược KPI T12/2026 – T04/2027 (v2)</div>
+        <div class="tb-sub">Format B (8 slide 16:9) · Đồng bộ Deck T11 + Phụ lục 26 trang + Tab 3.1b · Đã chuẩn hóa ngôn ngữ §1b</div>
       </div>
     </div>
 
     <div class="tb-controls">
-      <!-- Mode Toggle -->
       <div class="seg" title="Chuyển chế độ hiển thị">
         <button class="mode-int active" data-mode="internal" onclick="setMode('internal')">🔒 Nội bộ Team</button>
         <button class="mode-cli" data-mode="client" onclick="setMode('client')">👁 Slide Khách hàng</button>
       </div>
 
-      <!-- Scenario Toggle -->
       <div class="seg" title="Chọn kịch bản mục tiêu KPI">
         <button class="scen-100 active" data-scen="100" onclick="setScenario('100')">Mục tiêu 100%</button>
         <button class="scen-80 internal-only" data-scen="80" onclick="setScenario('80')">Backup 80%</button>
       </div>
 
-      <!-- Baseline Toggle (Internal only) -->
       <div class="seg internal-only" title="Chọn bộ số đối chiếu">
         <button class="active" data-base="sheet" onclick="setBase('sheet')">Sheet 78,29M</button>
         <button data-base="contract" onclick="setBase('contract')">HĐ 85,01M</button>
       </div>
 
-      <!-- View Toggle -->
       <div class="seg">
         <button class="active" data-view="scroll" onclick="setView('scroll')">Cuộn trang</button>
         <button data-view="present" onclick="setView('present')">Trình chiếu 16:9</button>
@@ -441,43 +418,41 @@
 
   <main class="deck" id="deck">
 
-    <!-- ==================== SLIDE 1: EXECUTIVE SUMMARY ==================== -->
+    <!-- ==================== SLIDE 1: EXECUTIVE SUMMARY (FORMAT B) ==================== -->
     <section class="slide current" data-slide="1">
       <div>
         <div class="s-head">
           <div>
-            <span class="s-pill">SLIDE 1 · TỔNG QUAN ĐIỀU HÀNH</span>
-            <h1 class="s-title">Tổng quan hiệu suất 7 tháng và định hướng 5 tháng cuối (12/2026 – 04/2027)</h1>
-            <p class="s-sub">Lũy kế thực tế T5–T11/2026 từ GA4 và lộ trình tăng trưởng cho giai đoạn cao điểm Tết – Sau Tết 2027</p>
+            <span class="s-pill">SLIDE 1 · EXECUTIVE SUMMARY</span>
+            <h1 class="s-title">Tổng quan hiệu suất 7 tháng (T5–T11/2026) và định hướng 5 tháng cuối</h1>
+            <p class="s-sub">Thống nhất 1 bộ số chuẩn từ Tab 2.1 Run-rate tháng & Phụ lục T11 · Chuẩn Format B họp điều hành</p>
           </div>
-          <button class="copy-btn" onclick="copySlide(1)">📋 Copy text Slide 1</button>
+          <button class="copy-btn" onclick="copySlide(1)">📋 Copy text</button>
         </div>
 
         <div class="s-body">
-          <!-- 4 KPI Summary Cards -->
           <div class="grid-4" id="s1-cards"></div>
 
-          <!-- 4-row Executive Summary (Format B standard) -->
           <div class="box white" style="padding:0;overflow:hidden;">
             <table class="exec-table">
               <tbody>
                 <tr>
-                  <td>1. Performance<br><span style="font-weight:500;font-size:11px;color:#64748b">KPI đang ở đâu?</span></td>
+                  <td>1. Performance<br><span style="font-weight:500;font-size:10.5px;color:#64748b">KPI đang ở đâu?</span></td>
                   <td id="s1-perf"></td>
                 </tr>
                 <tr>
-                  <td>2. Diagnosis<br><span style="font-weight:500;font-size:11px;color:#64748b">Nguyên nhân chính</span></td>
+                  <td>2. Diagnosis<br><span style="font-weight:500;font-size:10.5px;color:#64748b">Nguyên nhân cốt lõi</span></td>
                   <td>
-                    <strong>(1) Nhóm Job Listing chịu ảnh hưởng kỹ thuật:</strong> HTML >2MB làm Googlebot cắt phần cuối danh sách tin & phân trang; một số URL trùng lặp (`kl` vs `c..l`, có dấu/chữ hoa) và biến động sau cập nhật T10–T11 khiến `Pages per session` giảm từ `7,4 → 7,0`.<br>
-                    <strong>(2) Điểm sáng chuyển đổi:</strong> Tỷ lệ Apply/PV tháng 11 đạt <strong>1,79%</strong> (cao hơn mức dự kiến 1,30%), giúp Applythanks tháng 11 tăng <strong>+6,4%</strong> so với cùng kỳ 2025.
+                    <strong>(1) Job Listing giảm sâu hơn thị trường (Ahrefs −52,5% vs thị trường −24,2%):</strong> Google November 2026 Core Update (11–21/11) diễn ra trùng lúc lỗi kỹ thuật chưa hoàn tất (HTML &gt;2MB, 5.344 biến thể URL có dấu/chữ hoa, trang 0 tin mở index) và AI Overviews chiếm <strong>18,8% Clicks</strong> (CTR 3,6% so với 6,5% khi không có AI).<br>
+                    <strong>(2) Điểm sáng chuyển đổi:</strong> Applythanks tháng 11 đạt <strong>55.833 (+6,4% so cùng kỳ)</strong>, CR tăng lên <strong>1,79%</strong> (cao nhất từ đầu dự án); riêng nhóm Khác (gồm trang Ứng tuyển thành công) tăng <strong>+41,4%</strong> so cùng kỳ.
                   </td>
                 </tr>
                 <tr>
-                  <td>3. Strategy<br><span style="font-weight:500;font-size:11px;color:#64748b">Trọng tâm 5 tháng</span></td>
+                  <td>3. Strategy<br><span style="font-weight:500;font-size:10.5px;color:#64748b">Thay đổi trọng tâm</span></td>
                   <td id="s1-strat"></td>
                 </tr>
                 <tr>
-                  <td>4. Decision<br><span style="font-weight:500;font-size:11px;color:#64748b">Cần chốt ngay</span></td>
+                  <td>4. Decision<br><span style="font-weight:500;font-size:10.5px;color:#64748b">Quyết định trong họp</span></td>
                   <td id="s1-dec"></td>
                 </tr>
               </tbody>
@@ -486,47 +461,151 @@
         </div>
       </div>
       <div class="s-foot">
-        <span>Nguồn: GA4 CareerViet (Tab 2.1 Runrate tháng, dữ liệu T5–T11/2026) · Kỳ dự án 01/05/2026 – 30/04/2027</span>
-        <span>Slide 1 / 6</span>
+        <span>Nguồn: BCKQ · 2.1 RUNRATE THÁNG (T5–T11 = 34.241.279 PV · 501.281 Applythanks) · Phụ lục T11 · Ahrefs & SpySERP 09/12/2026</span>
+        <span>Slide 1 / 8</span>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 2: KPI ALLOCATION & CHART ==================== -->
+    <!-- ==================== SLIDE 2: T11 PERFORMANCE, SOV & AI INSIGHTS ==================== -->
     <section class="slide" data-slide="2">
       <div>
         <div class="s-head">
           <div>
-            <span class="s-pill">SLIDE 2 · LỘ TRÌNH KPI THEO THÁNG</span>
-            <h1 class="s-title" id="s2-title">Phân bổ mục tiêu Organic Pageview và Applythanks giai đoạn 12/2026 – 04/2027</h1>
-            <p class="s-sub" id="s2-sub">Điều chỉnh trọng số theo tiến độ hoàn thiện kỹ thuật T12 và mùa tuyển dụng sau Tết 2027 (Mùng 1 Tết: 06/02/2027)</p>
+            <span class="s-pill">SLIDE 2 · HIỆN TRẠNG THÁNG 11 & ĐỐI CHIẾU THỊ TRƯỜNG</span>
+            <h1 class="s-title">Đối chiếu kết quả tháng 11/2026: 4 site thị trường, AI Overviews và cơ cấu chuyển đổi</h1>
+            <p class="s-sub">Tóm tắt bằng chứng số học từ Báo cáo T11 và Phụ lục 26 trang làm cơ sở điều chỉnh kế hoạch T12–T04</p>
           </div>
-          <button class="copy-btn" onclick="copySlide(2)">📋 Copy text Slide 2</button>
+          <button class="copy-btn" onclick="copySlide(2)">📋 Copy text</button>
+        </div>
+
+        <div class="s-body">
+          <div class="grid-3">
+            <!-- Box 1: Market & SOV -->
+            <div class="box white" style="display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12.5px;">1. Thị trường 4 site (Ahrefs 09/12)</strong>
+                <span class="badge b-blue">Core Update 11–21/11</span>
+              </div>
+              <table>
+                <thead><tr><th>Nhóm</th><th class="num">CRV MoM</th><th class="num">Thị trường</th><th class="num">Thị phần CRV</th></tr></thead>
+                <tbody>
+                  <tr><td>Toàn site</td><td class="num">−32,8%</td><td class="num">−30,6%</td><td class="num"><strong>19%</strong> (#3)</td></tr>
+                  <tr><td><strong>Job listing</strong></td><td class="num" style="color:#b91c1c"><strong>−52,5%</strong></td><td class="num">−24,2%</td><td class="num">23% → <strong>14%</strong></td></tr>
+                  <tr><td>Blog</td><td class="num" style="color:#15803d"><strong>−7,1%</strong></td><td class="num">−33,8%</td><td class="num">26% → <strong>37%</strong> (#2)</td></tr>
+                  <tr><td>Recruiter</td><td class="num">−42,8%</td><td class="num">−43,8%</td><td class="num"><strong>15%</strong> (#3)</td></tr>
+                </tbody>
+              </table>
+              <div style="font-size:11.3px;color:#475569;">
+                • SpySERP (3.198 KW JL): Top 3 giảm <strong>1.141 (22/10) → 623 (26/11)</strong>; sau deploy P0 04/12 đã hồi bước đầu lên <strong>864 (09/12)</strong>.<br>
+                • Blog giữ thị phần tốt (VNW giảm −97,2%); cụm <strong>Blog Lương/Thuế/BHXH tăng +68,0%</strong>.
+              </div>
+            </div>
+
+            <!-- Box 2: AI Overviews & Technical -->
+            <div class="box white" style="display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12.5px;">2. Tác động AI Overviews & Kỹ thuật</strong>
+                <span class="badge b-amber">GSC 01–30/11</span>
+              </div>
+              <div class="grid-2" style="gap:7px;">
+                <div class="box blue" style="padding:7px 9px;">
+                  <div class="k-lbl">Clicks từ AI (/viec-lam)</div>
+                  <div class="k-val" style="font-size:18px;color:var(--blue)">18,8%</div>
+                  <div class="k-sub">32.300 / 171.419 Clicks</div>
+                </div>
+                <div class="box amber" style="padding:7px 9px;">
+                  <div class="k-lbl">CTR có AI vs không AI</div>
+                  <div class="k-val" style="font-size:18px;color:var(--amber)">3,6% vs 6,5%</div>
+                  <div class="k-sub">Job × Location: 1,37% vs 5,14%</div>
+                </div>
+              </div>
+              <div style="font-size:11.3px;color:#475569;">
+                • <strong>Nguyên nhân kép:</strong> Trang tỉnh/ngành vẫn nằm Top 5 nhưng bị AI chia CTR, cộng hưởng lỗi <strong>HTML &gt;2MB (83/100 URL)</strong>, <strong>5.344 dòng URL biến thể có dấu/chữ hoa</strong> và trang 0 tin mở index sau 19/11.<br>
+                • <strong>Work mode</strong> là nhóm duy nhất AI mang CTR ngang tìm kiếm thường (2,63%).
+              </div>
+            </div>
+
+            <!-- Box 3: Conversion & Baseline Forecast -->
+            <div class="box white" style="display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12.5px;">3. Cơ cấu Apply & Nhịp tự nhiên Q3</strong>
+                <span class="badge b-green">Apply +6,4% YoY</span>
+              </div>
+              <table>
+                <thead><tr><th>Nhóm nguồn Apply</th><th class="num">Tỷ trọng</th><th class="num">T11 (lượt)</th><th class="num">YoY</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Nhóm Khác (Home/Hub/Recruiter/Sau UT)</strong></td><td class="num"><strong>~46%</strong></td><td class="num">25.978</td><td class="num" style="color:#15803d"><strong>+18,6%</strong></td></tr>
+                  <tr><td>Job Listing (gồm tương tự)</td><td class="num">32,0%</td><td class="num">17.847</td><td class="num">−6,4%</td></tr>
+                  <tr><td>Job Detail</td><td class="num">21,4%</td><td class="num">11.971</td><td class="num" style="color:#15803d"><strong>+4,5%</strong></td></tr>
+                  <tr><td>Tool & CV</td><td class="num">0,1%</td><td class="num">37</td><td class="num">−50,0%</td></tr>
+                </tbody>
+              </table>
+              <div class="box amber" style="padding:7px 9px;font-size:11.2px;">
+                <strong>Dự báo nếu giữ nhịp T11 theo mùa vụ 2025 (Phụ lục 1.4):</strong> Cả Quý III chỉ ước đạt <strong>~8,20M PV (38,9%)</strong> & <strong>~146,9K Apply (56,2%)</strong> → Bắt buộc hoàn tất Technical P0 trong T12 và phân bổ lại mục tiêu T12–T04.
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-strip">
+            <span><strong>Điểm sáng cần nhân rộng ngay:</strong></span>
+            <span class="badge b-green">Google Jobs: 20.116 URL hợp lệ/ngày (đạt mốc 20K)</span>
+            <span class="badge b-green">Trang Ứng tuyển thành công: 3.451 Apply (+41,4% nhóm Khác)</span>
+            <span class="badge b-green">Blog Lương/Thuế/BHXH: +68,0% PV</span>
+            <span class="badge b-blue">Site vệ tinh: 82,5% index · 8 bài Top 10</span>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>Nguồn: Báo cáo T11 (slide 1b.1, 2–2d, 3.1b, 3.4b) · Phụ lục T11 (slide 1.4, 2.6, 3.0, A.3) · Nhóm Khác = Homepage (9.708) + Recruiter (4.067) + Khác/Sau ứng tuyển (12.203)</span>
+        <span>Slide 2 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: KPI ALLOCATION & PAGE-GROUP SYNC ==================== -->
+    <section class="slide" data-slide="3">
+      <div>
+        <div class="s-head">
+          <div>
+            <span class="s-pill">SLIDE 3 · LỘ TRÌNH KPI 5 THÁNG CUỐI & ĐỒNG BỘ NHÓM TRANG</span>
+            <h1 class="s-title" id="s3-title">Phân bổ mục tiêu Organic Pageview và Applythanks giai đoạn 12/2026 – 04/2027</h1>
+            <p class="s-sub">Đã đồng bộ mục tiêu Tháng 12 xuống từng nhóm trang (Job Listing · Job Detail · Tool/CV/Blog · Nhóm Khác) theo tỷ trọng Tab 3.1b</p>
+          </div>
+          <button class="copy-btn" onclick="copySlide(3)">📋 Copy text</button>
         </div>
 
         <div class="s-body">
           <div class="grid-2-wide" style="align-items:stretch;">
-            <!-- Left: SVG Chart -->
             <div class="box white" style="display:flex;flex-direction:column;justify-content:space-between;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <strong style="font-size:12.5px;">Quỹ đạo 12 tháng: Thực tế (T5–T11) & Mục tiêu (T12–T4)</strong>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:12px;">Quỹ đạo 12 tháng: Thực tế (T5–T11) & Đề xuất (T12–T4)</strong>
                 <div class="seg" style="background:#f1f5f9;border-color:#cbd5e1;">
-                  <button class="active" style="color:#0f172a;font-size:11px;padding:3px 9px;" data-s2m="pv" onclick="setS2Metric('pv')">Pageview</button>
-                  <button style="color:#0f172a;font-size:11px;padding:3px 9px;" data-s2m="apply" onclick="setS2Metric('apply')">Applythanks</button>
+                  <button class="active" style="color:#0f172a;font-size:11px;padding:2px 9px;" data-s3m="pv" onclick="setS3Metric('pv')">Pageview</button>
+                  <button style="color:#0f172a;font-size:11px;padding:2px 9px;" data-s3m="apply" onclick="setS3Metric('apply')">Applythanks</button>
                 </div>
               </div>
-              <div id="s2-chart"></div>
-              <div style="display:flex;gap:14px;font-size:11px;color:#475569;margin-top:4px;flex-wrap:wrap;">
+              <div id="s3-chart"></div>
+              <div style="display:flex;gap:12px;font-size:10.5px;color:#475569;flex-wrap:wrap;">
                 <span>■ <span style="color:#64748b">Xám:</span> Thực tế T5–T11</span>
-                <span>■ <span style="color:#2563eb" id="s2-leg-color">Xanh dương:</span> Mục tiêu T12–T4</span>
-                <span>--- <span style="color:#16a34a">Xanh lá:</span> Cùng kỳ 2025–2026 (YoY)</span>
+                <span>■ <span id="s3-leg-color" style="color:#2563eb">Xanh dương:</span> Đề xuất T12–T4</span>
+                <span>--- <span style="color:#16a34a">Xanh lá:</span> Cùng kỳ 2025–2026</span>
               </div>
             </div>
 
-            <!-- Right: Scenario Highlights -->
-            <div style="display:flex;flex-direction:column;gap:10px;" id="s2-side-cards"></div>
+            <!-- Synchronized T12 Page-Group Breakdown (Fixes Slide 4 vs 4.2-4.5 conflict!) -->
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="box blue" style="padding:9px 12px;" id="s3-summary-box"></div>
+              <div class="box white" style="padding:0;overflow:hidden;flex:1;">
+                <table>
+                  <thead>
+                    <tr><th colspan="4" style="background:#1e293b">Quy đổi Mục tiêu Tháng 12 theo Nhóm trang (Tỷ trọng 3.1b)</th></tr>
+                    <tr><th>Nhóm trang</th><th class="num">KH gốc T12</th><th class="num">Đề xuất mới</th><th class="num">CR mục tiêu</th></tr>
+                  </thead>
+                  <tbody id="s3-t12-groups"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
-          <!-- Monthly Table -->
           <div class="box white" style="padding:0;overflow:hidden;">
             <table>
               <thead>
@@ -534,133 +613,218 @@
                   <th>Tháng</th>
                   <th>Kỳ</th>
                   <th class="num">Tỷ trọng PV</th>
-                  <th class="num">PV Mục tiêu</th>
+                  <th class="num">PV Đề xuất</th>
                   <th class="num">PV / ngày</th>
-                  <th class="num">So với T11</th>
-                  <th class="num">Tỷ trọng Apply</th>
-                  <th class="num">Apply Mục tiêu</th>
+                  <th class="num">So T11</th>
+                  <th class="num">Tỷ trọng AP</th>
+                  <th class="num">Apply Đề xuất</th>
                   <th class="num">Apply / ngày</th>
                   <th class="num">CR cần giữ</th>
                   <th>Trọng tâm tháng</th>
                 </tr>
               </thead>
-              <tbody id="s2-tbody"></tbody>
+              <tbody id="s3-tbody"></tbody>
             </table>
           </div>
         </div>
       </div>
       <div class="s-foot">
-        <span>Ghi chú: Tỷ lệ chuyển đổi thực tế T11/2026 đang đạt 1,79%, cao hơn mức CR yêu cầu bình quân của giai đoạn T12–T4 (1,14%–1,37%).</span>
-        <span>Slide 2 / 6</span>
+        <span>Mùng 1 Tết 2027: 06/02/2027 · T02–T04 gánh 72% Pageview và 69% Applythanks của 5 tháng cuối · Lũy kế T5–T11 thống nhất 34.241.279 PV / 501.281 Applythanks.</span>
+        <span>Slide 3 / 8</span>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3: 4 GROWTH ENGINES ==================== -->
-    <section class="slide" data-slide="3">
+    <!-- ==================== SLIDE 4: 4 GROWTH ENGINES (ENRICHED WITH 3.1b + APPENDIX) ==================== -->
+    <section class="slide" data-slide="4">
       <div>
         <div class="s-head">
           <div>
-            <span class="s-pill">SLIDE 3 · CHIẾN LƯỢC TĂNG TRƯỞNG 4 TRỤ</span>
-            <h1 class="s-title">Bốn nhóm giải pháp trọng tâm tác động trực tiếp đến Pageview và Applythanks</h1>
-            <p class="s-sub">Tập trung nguồn lực vào các hạng mục có tác động đo lường được theo tuần/tháng trên GA4 và Google Search Console</p>
+            <span class="s-pill">SLIDE 4 · CHIẾN LƯỢC 4 TRỤ TĂNG TRƯỞNG</span>
+            <h1 class="s-title">Bốn trụ giải pháp trọng tâm tích hợp Technical, CRO theo ngành, Tool và DR</h1>
+            <p class="s-sub">Tích hợp đầy đủ các đầu việc từ Tab 3.1b, Audit 21 lỗi kỹ thuật, AI Overviews và Plan DR 72 → 75–77</p>
           </div>
-          <button class="copy-btn" onclick="copySlide(3)">📋 Copy text Slide 3</button>
+          <button class="copy-btn" onclick="copySlide(4)">📋 Copy text</button>
         </div>
 
         <div class="s-body">
           <div class="grid-2" style="flex:1;">
             <div class="eng-card">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="badge b-red">ƯU TIÊN SỐ 1 · NỀN TẢNG</span>
-                <span style="font-size:11px;color:#64748b;font-weight:600">Mốc: Tháng 12/2026</span>
+                <span class="badge b-red">TRỤ 1 · JOB LISTING (51,2% PV)</span>
+                <span style="font-size:10.5px;color:#64748b;font-weight:700">Bước 1 · Xong P0 trước 20/12</span>
               </div>
-              <div class="eng-title">1. Hoàn thiện Technical P0 & Khôi phục nhóm Job Listing</div>
+              <div class="eng-title">1. Chuẩn hóa Technical P0 & Khôi phục nhóm Job Listing</div>
               <ul class="eng-list">
-                <li><strong>Giảm dung lượng HTML &lt; 2MB (Lỗi #1):</strong> Loại bỏ phần bảng dịch `next-intl` (919KB) & khối giới thiệu tool (300KB) khỏi HTML Job Listing & Job Detail để Googlebot đọc đủ 50 tin và khối phân trang.</li>
-                <li><strong>Xử lý trang 0 tin & trùng lặp URL (#19, #4, #5):</strong> Đóng index trang không có tin; 301/canonical URL có dấu, chữ hoa; thống nhất 1.119 cặp Dynamic Internal Link.</li>
-                <li><strong>Đẩy lại ranking sau khi P0 live:</strong> Hoàn thành 180 bài Audit/Content JL + kích hoạt Textlink Sidebar (~2.400 link/tháng) & báo PR vào URL chính của 4 ngành trọng điểm.</li>
+                <li><strong>Đóng lỗi P0 & URL trùng:</strong> HTML &lt; 2MB (cắt 919KB `next-intl` + 300KB bài tool), đóng index #19 trang 0 tin, 301 <strong>5.344 biến thể URL có dấu/chữ hoa</strong> (#6) và cập nhật <strong>1.119 cặp Dynamic Link</strong>.</li>
+                <li><strong>Content & Ranking mục tiêu:</strong> 180 URL audit/viết mới mất Clicks + <strong>50 bài 5 ngành yếu</strong> → đưa <strong>&gt;80% / 360 từ khóa ưu tiên vào Top 3</strong>.</li>
+                <li><strong>Tối ưu GEO/AI Overviews & Offpage:</strong> Bổ sung khối dữ liệu (số tin, lương, top công ty) trong 150 từ đầu trang tỉnh/công ty; xong P0 mở lại <strong>Textlink Sidebar (~2.400 link/tháng)</strong> & báo PR.</li>
               </ul>
-              <div class="eng-impact">Tác động mục tiêu: Khôi phục PV nhóm Job Listing từ 1,5M lên 2,7–3,0M (T12–T1) và 4,5–5,5M (T3)</div>
+              <div class="eng-impact">Mục tiêu: Clicks JL về 244.144/30N · Vị trí TB 8,8 → 7,4 · PV JL lên 2,9M (T12) → 4,5–5,5M (T3)</div>
             </div>
 
             <div class="eng-card c2">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="badge b-blue">ƯU TIÊN SỐ 2 · GIỮ CHÂN & SESSION DEPTH</span>
-                <span style="font-size:11px;color:#64748b;font-weight:600">Mốc: 12/2026 – 01/2027</span>
+                <span class="badge b-blue">TRỤ 2 · JOB DETAIL & SESSION DEPTH (46,8% PV)</span>
+                <span style="font-size:10.5px;color:#64748b;font-weight:700">CR Job Detail ≥ 1,5%</span>
               </div>
-              <div class="eng-title">2. Nâng chỉ số Pages / Session từ 7,0 lên 7,8–8,0</div>
+              <div class="eng-title">2. Nâng Pages/Session (7,0 → 7,8) & CRO Job Detail theo ngành</div>
               <ul class="eng-list">
-                <li><strong>Tối ưu khối Việc làm đề xuất & liên quan:</strong> Cải thiện cơ chế gợi ý tin cùng ngành/địa điểm trên Job Listing, Job Detail và trang Job Expired (`301/410`).</li>
-                <li><strong>Gợi ý việc làm ngay sau khi ứng tuyển (`/applythanks/`):</strong> Đề xuất 5–10 việc làm phù hợp để ứng viên xem thêm và nộp tiếp 2–3 hồ sơ trong cùng phiên truy cập.</li>
-                <li><strong>Hoàn thiện trải nghiệm 4 trang lõi:</strong> Golive 11 Template Job Detail, giao diện Hub "Tất cả việc làm" và Job Card (hiển thị kinh nghiệm, phúc lợi).</li>
+                <li><strong>Template & Nguồn cung tin:</strong> Đo 6 template JD đã golive, hoàn tất 5 template còn lại; phối hợp CRV <strong>đẩy nguồn tin Tết/thời vụ</strong> & chuẩn hóa Form đăng tin NTD (Lương, Phúc lợi, Khu vực).</li>
+                <li><strong>CRO 11 ngành traffic lớn, CR thấp (882.503 PV):</strong> Tối ưu nút/form ứng tuyển, khối việc làm đề xuất và rule <strong>Job Expired (301/410)</strong> gợi ý tin cùng ngành.</li>
+                <li><strong>Giữ vững Google Jobs:</strong> Duy trì <strong>≥ 20.000 URL hợp lệ/ngày</strong> và <strong>≥ 3.000 Applythanks/tháng</strong> (audit định kỳ ngày 05).</li>
               </ul>
-              <div class="eng-impact">Tác động mục tiêu: Đóng góp thêm ~500.000 – 900.000 Pageview/tháng từ cùng lượng truy cập hiện hữu</div>
+              <div class="eng-impact">Mục tiêu: +500K–900K PV/tháng từ Pages/Session · +1.348 Apply/tháng từ CRO 11 ngành Job Detail</div>
             </div>
 
             <div class="eng-card c3">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="badge b-amber">ƯU TIÊN SỐ 3 · CHUYỂN ĐỔI APPLY</span>
-                <span style="font-size:11px;color:#64748b;font-weight:600">Mốc: Xuyên suốt T12–T4</span>
+                <span class="badge b-amber">TRỤ 3 · APPLYTHANKS & NHÓM KHÁC (44% APPLY)</span>
+                <span style="font-size:10.5px;color:#64748b;font-weight:700">CR JL ≥ 2,2% · Site ≥ 1,55%</span>
               </div>
-              <div class="eng-title">3. Duy trì tỷ lệ chuyển đổi (CR) ≥ 1,55% – 1,80%</div>
+              <div class="eng-title">3. Khai thác nhóm tạo 44% Applythanks & 6 ngành lõi</div>
               <ul class="eng-list">
-                <li><strong>Bảo vệ nguồn Google Jobs:</strong> Duy trì ≥ 20.000 URL hợp lệ/ngày trên GSC Job Postings; chuẩn hóa gợi ý tiêu đề & thuộc tính trong Form đăng tin Nhà tuyển dụng.</li>
-                <li><strong>Mở rộng Contextual Bridge Widget (Blog → JL/JD):</strong> Hoàn chỉnh UTM tracking, gắn widget gợi ý việc làm vào toàn bộ bài Blog có traffic cao & cụm Tool/CV.</li>
-                <li><strong>Đón cầu ngắn hạn dịp Tết:</strong> Triển khai Landing & Internal Link cho nhóm việc làm Thời vụ, Part-time, Remote — nhóm có tỷ lệ nộp hồ sơ cao.</li>
+                <li><strong>Nhóm Khác (Home, Hub, Công ty, Sau ứng tuyển = ~44–46% Apply):</strong> Golive Home + Hub (đẩy <strong>"tìm việc làm" lên Top 1</strong>), đẩy Top 3 <code>Job × Company</code>, gắn <strong>gợi ý 5–10 job trên trang `/applythanks/`</strong> (T11 đã tạo 3.451 lượt).</li>
+                <li><strong>Job Card & 6 ngành tạo 46% Apply:</strong> Bổ sung kinh nghiệm, phúc lợi trên Job Card; dồn ưu tiên cho Nhân sự, Marketing, Kế toán, Hành chính, Bán hàng, CNTT.</li>
+                <li><strong>Nhóm AI / Remote / Part-time (thống nhất):</strong> Dừng tạo landing Tết riêng; tối ưu content/onpage/internal link trên nhóm URL sẵn có có tỷ lệ ứng tuyển cao.</li>
               </ul>
-              <div class="eng-impact">Tác động mục tiêu: Giữ sản lượng Applythanks đạt 78K–136K/tháng, bảo vệ KPI chuyển đổi ngay cả khi PV biến động</div>
+              <div class="eng-impact">Mục tiêu: Giữ Applythanks đạt 78K–136K/tháng · CR toàn site ≥ 1,55%–1,80%</div>
             </div>
 
             <div class="eng-card c4">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="badge b-slate" style="background:#ede9fe;color:#6d28d9;">ƯU TIÊN SỐ 4 · MỞ RỘNG NGUỒN MỚI</span>
-                <span style="font-size:11px;color:#64748b;font-weight:600">Mốc: Chốt ≤ 15/01/2027</span>
+                <span class="badge b-purple">TRỤ 4 · NGUỒN MỚI, TOOL/CV & PLAN DR</span>
+                <span style="font-size:10.5px;color:#64748b;font-weight:700">2 mốc: 15/12 & 15/01</span>
               </div>
-              <div class="eng-title">4. Mở rộng cấu trúc URL mới, Cụm Tạo CV & Tool mùa Tết</div>
+              <div class="eng-title">4. Mở Ngành nghề, 4 Tool (2 đợt), Cụm CV & Đẩy DR 72 → 75–77</div>
               <ul class="eng-list">
-                <li><strong>Mở tầng cấu trúc Ngành nghề + Sub-category & Địa giới mới:</strong> Bổ sung trên menu điều hướng & sitemap để Google index kịp trước sóng tuyển dụng tháng 2/2027.</li>
-                <li><strong>Nâng cấp Cụm Tạo CV / Mẫu CV (subfolder) & 4 Tool mới:</strong> Lương tháng 13, Thưởng Tết, Tính lương OT, Trợ cấp thôi việc kèm 40 bài Blog bổ trợ.</li>
-                <li><strong>Nhân bản nhóm tăng trưởng dương:</strong> Đẩy cụm `Job × Company` (+38,9% YoY) và từ khóa `Job × Title` còn khoảng trống lớn so với đối thủ.</li>
+                <li><strong>Cấu trúc mới & Cụm CV:</strong> Chốt & mở URL Ngành nghề + Sub-cate trên Menu, địa giới mới; golive subfolder <strong>Tạo CV / Mẫu CV</strong> (đưa "tạo cv" từ hạng 11 vào Top 10).</li>
+                <li><strong>4 Tool mới chia 2 đợt + Blog (+68% trend):</strong> Đợt 1 (≤15/12: <em>Lương T13, Thưởng Tết</em>) · Đợt 2 (≤15/01: <em>Lương OT, Trợ cấp thôi việc</em>) + đẩy ranking tool cũ + 40 bài Blog Lương/Thuế/BHXH & Widget UTM.</li>
+                <li><strong>Plan DR 72 → 75–77 (+150–220 RD dofollow):</strong> Lấy lại link 29 trường ĐH (301), Badge Top 500 NTD, Data PR VietnamSalary & giữ link báo khi gỡ `vieclam.tuoitre.vn`.</li>
               </ul>
-              <div class="eng-impact">Tác động mục tiêu: Mở rộng thêm 1,5M – 3,0M Pageview/tháng ở giai đoạn cao điểm T2–T4/2027</div>
+              <div class="eng-impact">Mục tiêu: Mở thêm 1,5M–3,0M PV/tháng giai đoạn T2–T4 · Tăng nền uy tín DR lên 75–77</div>
             </div>
           </div>
         </div>
       </div>
       <div class="s-foot">
-        <span>Định hướng phân bổ nguồn lực: 70% tập trung vào nhóm trang lõi tạo PV & Apply trực tiếp; 30% mở rộng cấu trúc mới & Tool/CV.</span>
-        <span>Slide 3 / 6</span>
+        <span>Đã chuẩn hóa các điểm mâu thuẫn ở bản nháp trước: thống nhất phương án URL Thời vụ/Part-time, làm rõ tên 4 Tool theo 2 đợt và bổ sung trụ Nhóm Khác (44% Apply).</span>
+        <span>Slide 4 / 8</span>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4: 3-PHASE ROADMAP ==================== -->
-    <section class="slide" data-slide="4">
+    <!-- ==================== SLIDE 5: INDUSTRY & INTENT PRIORITY MATRIX ==================== -->
+    <section class="slide" data-slide="5">
       <div>
         <div class="s-head">
           <div>
-            <span class="s-pill">SLIDE 4 · LỘ TRÌNH THỰC THI 3 PHA</span>
-            <h1 class="s-title">Lộ trình triển khai theo 3 pha gắn với mốc Tết Nguyên đán 2027 (06/02/2027)</h1>
-            <p class="s-sub">Hoàn tất nền tảng kỹ thuật trong tháng 12–01 để dồn toàn bộ hiệu quả xếp hạng cho giai đoạn tuyển dụng T02–T04/2027</p>
+            <span class="s-pill">SLIDE 5 · MA TRẬN ƯU TIÊN NGÀNH & INTENT (TỪ PHỤ LỤC T11)</span>
+            <h1 class="s-title">Phân bổ nguồn lực Content, Internal Link và CRO theo 4 nhóm ngành & intent hiệu suất cao</h1>
+            <p class="s-sub">Dữ liệu ghép URL GA4 tháng 11/2026 (Phụ lục slide 4.1 – 4.3): chọn đúng nhóm tạo nhiều Applythanks nhất trên mỗi lượt xem</p>
           </div>
-          <button class="copy-btn" onclick="copySlide(4)">📋 Copy text Slide 4</button>
+          <button class="copy-btn" onclick="copySlide(5)">📋 Copy text</button>
+        </div>
+
+        <div class="s-body">
+          <div class="grid-2-wide">
+            <div class="box white" style="padding:0;overflow:hidden;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nhóm ưu tiên</th>
+                    <th>Danh sách Ngành (Phụ lục 4.2–4.3)</th>
+                    <th class="num">Chỉ số T11</th>
+                    <th>Hành động T12–T04</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge b-red">① Apply lớn nhất</span></td>
+                    <td><strong>Nhân sự</strong> (1.266) · <strong>Marketing</strong> (958) · <strong>Kế toán</strong> (909) · <strong>Hành chính</strong> (870) · <strong>Bán hàng</strong> (862) · <strong>CNTT</strong> (761)</td>
+                    <td class="num"><strong>46%</strong> Apply có gắn ngành</td>
+                    <td>Ưu tiên cao nhất trong <strong>180 URL khôi phục</strong>, giữ Top 3 & phân bổ Textlink.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge b-green">② ★ Net CRO tốt</span><br><span style="font-size:10px;color:#64748b">CR ≥ 0,75%</span></td>
+                    <td><strong>Marketing</strong> (1,82% · JL 4,39%) · <strong>CNTT</strong> (1,07%) · <strong>Ngân hàng</strong> (0,98%) · <strong>Nhân sự</strong> (0,95%) · <strong>Luật</strong> (0,95%) · <strong>Tài chính</strong> (0,93%) · <strong>Thu mua</strong> (0,77%)</td>
+                    <td class="num"><strong>4.682</strong> Apply (47% Top 18)</td>
+                    <td>Dồn traffic SEO vào <strong>Job Listing Ngành × Tỉnh</strong> — mỗi PV thêm tạo nhiều Apply nhất.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge b-amber">③ CRO Job Detail</span><br><span style="font-size:10px;color:#64748b">PV lớn, CR thấp</span></td>
+                    <td>Kế toán (0,66%) · Sản xuất (0,44%) · Hành chính (0,68%) · Bán hàng (0,72%) · QA/QC (0,55%) · Cơ khí (0,46%) · Kho vận · Xây dựng · Biên dịch · CSKH · XNK</td>
+                    <td class="num"><strong>882.503</strong> PV<br>(81–98% ở JD)</td>
+                    <td>Tối ưu nút/form Job Detail & gợi ý job liên quan → ước <strong>+1.348 Apply/tháng</strong> nếu về CR 0,75%.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge b-blue">④ Phục hồi SOV</span><br><span style="font-size:10px;color:#64748b">SpySERP 14 ngành</span></td>
+                    <td><strong>Kế toán</strong> (Top 3: 46→21, SOV 12%) · <strong>Marketing</strong> (67→39) · <strong>Hành chính</strong> (37→21) · <strong>Bán hàng</strong> (61→44) · <strong>Nhân sự</strong> (44→29)</td>
+                    <td class="num">Top 3: 393 → 277</td>
+                    <td>Fix #3 H1, #6 301 URL có dấu/chữ hoa, #10 lọc `-k` + tối ưu GEO hub ngành (Ngân hàng, Kế toán, Cơ khí).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="box white" style="padding:0;overflow:hidden;">
+                <table>
+                  <thead>
+                    <tr><th colspan="4" style="background:#1e293b">Top Nhóm Trang & Intent theo CR T11 (Phụ lục 4.1)</th></tr>
+                    <tr><th>Nhóm / Intent</th><th class="num">CR T11</th><th class="num">Apply T11</th><th>Ưu tiên</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Homepage</strong></td><td class="num" style="color:#15803d"><strong>4,14%</strong></td><td class="num">9.708</td><td>Giữ UI + "tìm việc làm" Top 1</td></tr>
+                    <tr><td><strong>Job × Title × Location</strong></td><td class="num" style="color:#15803d"><strong>1,78%</strong></td><td class="num">2.760</td><td>43 URL audit + H1 + Textlink</td></tr>
+                    <tr><td><strong>Hub / Tất cả việc làm</strong></td><td class="num" style="color:#15803d"><strong>1,60%</strong></td><td class="num">597</td><td>Golive giao diện Hub mới</td></tr>
+                    <tr><td><strong>Việc làm tương tự</strong></td><td class="num"><strong>1,53%</strong></td><td class="num">1.449</td><td>Tăng +40% Apply; fix tốc độ & #21</td></tr>
+                    <tr><td><strong>Job × Industry × Location</strong></td><td class="num"><strong>1,50%</strong></td><td class="num">2.167</td><td>Mở cấu trúc ngành & menu</td></tr>
+                    <tr><td>Job × Location</td><td class="num">1,20%</td><td class="num">2.014</td><td>44 URL + khối Top công ty + GEO</td></tr>
+                    <tr><td>Job × Title</td><td class="num">1,12%</td><td class="num">2.261</td><td>47 URL + fix trùng `-k`/`-kc`</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="box blue" style="padding:9px 11px;font-size:11.5px;">
+                <strong>Chuẩn hóa dữ liệu đo lường (T12):</strong> Gắn bổ sung nhãn cho <strong>6.262 URL Job Listing</strong> (103K PV chưa gắn intent) và <strong>6.214 URL Job Detail</strong> (297K PV = 18% JD chưa gắn ngành) để báo cáo T12 phản ánh đủ 100% theo ngành.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>Nguồn: Phụ lục Báo cáo tháng 11/2026 (slide 3.1, 3.2, 4.1, 4.2, 4.3, A.3) · Báo cáo chính (slide 2f, 3.4b)</span>
+        <span>Slide 5 / 8</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: 3-PHASE EXECUTION ROADMAP ==================== -->
+    <section class="slide" data-slide="6">
+      <div>
+        <div class="s-head">
+          <div>
+            <span class="s-pill">SLIDE 6 · LỘ TRÌNH THỰC THI 3 PHA</span>
+            <h1 class="s-title">Lộ trình triển khai 3 pha theo tiến độ kỹ thuật và mùa tuyển dụng Tết 2027</h1>
+            <p class="s-sub">Tập trung Bước 1 (Chuẩn hóa nền tảng P0) trong T12 trước khi tăng tốc Bước 2 (Mở rộng & Offpage) đón sóng 11/02 – 30/04/2027</p>
+          </div>
+          <button class="copy-btn" onclick="copySlide(6)">📋 Copy text</button>
         </div>
 
         <div class="s-body">
           <div class="grid-3" style="flex:1;">
             <div class="phase-col">
-              <div class="phase-hdr p1">PHA 1: HOÀN THIỆN NỀN TẢNG<br><span style="font-size:11px;font-weight:500;opacity:0.85">09/12/2026 – 10/01/2027 (T8)</span></div>
+              <div class="phase-hdr p1">PHA 1: CHUẨN HÓA NỀN TẢNG<br><span style="font-size:11px;font-weight:500;opacity:0.85">09/12/2026 – 10/01/2027 (T8)</span></div>
               <div class="phase-body">
-                <div class="phase-kpi" id="s4-p1-kpi"></div>
-                <div><strong>1. Technical P0 (Dev CRV + GTV QA):</strong>
-                  <br>• Fix dứt điểm #1 (HTML &lt;2MB), #19 (trang 0 tin), #5 (quận/huyện) và #9 (`robots.txt`/noindex).
-                  <br>• GTV nghiệm thu production trong ≤ 7 ngày.
+                <div class="phase-kpi" id="s6-p1-kpi"></div>
+                <div><strong>1. Technical P0 & P1 (Dev CRV + GTV QA):</strong>
+                  <br>• Fix dứt điểm #1 (HTML &lt;2MB), #19 (trang 0 tin), #5, #9 trước <strong>15/12</strong>; GTV nghiệm thu production ≤ <strong>20/12</strong>.
+                  <br>• P1 (301 có dấu/chữ hoa, `-k/-kl`, Schema) hoàn tất ≤ <strong>25/12</strong>.
                 </div>
-                <div><strong>2. Content & Internal Link (GTV):</strong>
-                  <br>• Hoàn tất 180 bài Audit/Content Job Listing + 20 bài Blog Tool/Lương/Thuế.
-                  <br>• Cập nhật 1.119 cặp Dynamic Internal Link.
+                <div><strong>2. Content, Tool Đợt 1 & Link (GTV):</strong>
+                  <br>• Xong 180 URL Audit/Content JL + 20 bài Blog Lương/Thuế/BHXH + 1.119 Dynamic Link.
+                  <br>• Đợt 1 Tool (<em>Lương T13, Thưởng Tết</em>) ≤ <strong>15/12</strong>.
                 </div>
-                <div><strong>3. Offpage có điều kiện (GTV):</strong>
-                  <br>• Sau khi P0 live: mở lại Textlink Sidebar (2.400 link/tháng) + backlink báo PR vào URL chính.
+                <div><strong>3. Offpage có điều kiện:</strong>
+                  <br>• P0 live → mở lại Textlink Sidebar (2.400 link/tháng) + 5 bài PR + lấy lại link 29 trường ĐH.
                 </div>
               </div>
             </div>
@@ -668,17 +832,17 @@
             <div class="phase-col">
               <div class="phase-hdr p2">PHA 2: BỆ PHÓNG TRƯỚC TẾT<br><span style="font-size:11px;font-weight:500;opacity:0.85">11/01/2027 – 10/02/2027 (T9–đầu T10)</span></div>
               <div class="phase-body">
-                <div class="phase-kpi" id="s4-p2-kpi"></div>
-                <div><strong>1. Đánh giá mốc 15/01/2027:</strong>
-                  <br>• Kiểm tra toàn bộ điều kiện Technical & Cấu trúc mới để chốt phân bổ nguồn lực giai đoạn cuối.
+                <div class="phase-kpi" id="s6-p2-kpi"></div>
+                <div><strong>1. Mốc kiểm soát 15/01/2027:</strong>
+                  <br>• Đối soát kết quả PV T12 & trạng thái nghiệm thu P0/P1 + Cấu trúc mới để chốt cường độ triển khai T2–T4.
                 </div>
-                <div><strong>2. Thu hoạch cầu cuối năm:</strong>
-                  <br>• Golive cụm Tạo CV / Mẫu CV + 4 Tool (Thưởng Tết, Lương T13, OT, Thôi việc).
-                  <br>• Đẩy cụm Thời vụ / Part-time Tết.
+                <div><strong>2. Đợt 2 Tool, Cụm CV & 5 ngành yếu:</strong>
+                  <br>• Golive subfolder <strong>Tạo CV / Mẫu CV</strong> + Tool Đợt 2 (<em>Lương OT, Trợ cấp thôi việc</em>) + 50 bài 5 ngành yếu.
+                  <br>• Kết nối API job site vệ tinh + 4 site cụm Title.
                 </div>
-                <div><strong>3. UX/UI & Index sẵn sàng:</strong>
-                  <br>• Golive 11 Template JD, Hub Tất cả việc làm & gợi ý job trang `/applythanks/`.
-                  <br>• Đảm bảo 100% URL Ngành nghề & Địa giới mới được Google index trước kỳ nghỉ Tết (06/02).
+                <div><strong>3. UX/UI & Index trước kỳ nghỉ Tết (06/02):</strong>
+                  <br>• Golive đủ template Job Detail, Hub Tất cả việc làm & gợi ý job trang `/applythanks/`.
+                  <br>• Index xong 100% URL Ngành nghề & Địa giới mới trước 06/02.
                 </div>
               </div>
             </div>
@@ -686,41 +850,41 @@
             <div class="phase-col">
               <div class="phase-hdr p3">PHA 3: CAO ĐIỂM SAU TẾT<br><span style="font-size:11px;font-weight:500;opacity:0.85">11/02/2027 – 30/04/2027 (T10–T12)</span></div>
               <div class="phase-body">
-                <div class="phase-kpi" id="s4-p3-kpi"></div>
-                <div><strong>1. Dồn lực 6 ngành Apply cao nhất:</strong>
-                  <br>• Kế toán, Sales/Bán hàng, Marketing, Ngân hàng, Nhân sự, IT/Sản xuất — tối ưu Onpage + Internal Link + Textlink đợt 2.
+                <div class="phase-kpi" id="s6-p3-kpi"></div>
+                <div><strong>1. Dồn lực 6 ngành Apply cao & 7 ngành Net CRO:</strong>
+                  <br>• Nhân sự, Marketing, Kế toán, Hành chính, Bán hàng, CNTT, Ngân hàng — tối ưu Onpage + Textlink đợt 2 + Badge Top 300 NTD + Data PR lương Tết.
                 </div>
-                <div><strong>2. Tối ưu chuyển đổi & giữ chân:</strong>
-                  <br>• Theo dõi sát `Pages/Session` (≥ 7,8) & `CR` hàng ngày trên GA4; tinh chỉnh vị trí hiển thị Job Card & Google Jobs.
+                <div><strong>2. Giám sát chuyển đổi hàng tuần:</strong>
+                  <br>• Theo dõi sát <code>Pages/Session ≥ 7,8</code>, <code>CR JL ≥ 2,2%</code>, <code>CR JD ≥ 1,5%</code> và Google Jobs (≥20K URL/ngày) để điều chỉnh ngay khi biến động.
                 </div>
-                <div><strong>3. Kiểm soát nghiệm thu cuối kỳ:</strong>
-                  <br>• Rà soát sản lượng đủ 14 hạng mục Sổ cái HĐ + dữ liệu đối soát Google Search Console & GA4 theo từng nhóm trang.
+                <div><strong>3. Nghiệm thu cuối kỳ:</strong>
+                  <br>• Tổng hợp đủ 14 hạng mục Sổ cái HĐ, báo cáo kép SEO + AI Visibility và đối soát GA4/GSC.
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="box amber internal-only" style="padding:9px 14px;font-size:12px;">
-            <strong>🔒 Lưu ý điều hành Team (Internal):</strong> Vì Tết 2027 rơi vào <strong>06/02/2027</strong>, toàn bộ hạng mục Technical P0, Content 180 URL và Cấu trúc Ngành phải <strong>hoàn thành trong Pha 1–2</strong> để Google kịp ghi nhận thứ hạng trước ngày 11/02/2027 (khi thị trường tuyển dụng mở lại sau Tết).
+          <div class="box amber internal-only" style="padding:8px 13px;font-size:11.5px;">
+            <strong>🔒 Nguyên tắc điều phối Team (Internal):</strong> Nếu P0 chưa live trước 15/12, lập tức dồn Content/Onpage/Internal Link sang <strong>Job Detail, Tool, Cụm CV, Blog Lương/Thuế</strong> và giữ Google Jobs ≥20K URL/ngày để bảo vệ Applythanks trước.
           </div>
         </div>
       </div>
       <div class="s-foot">
-        <span>Pha 3 (T02–T04/2027) dự kiến đóng góp 72% sản lượng Pageview và 69% sản lượng Applythanks của 5 tháng cuối.</span>
-        <span>Slide 4 / 6</span>
+        <span>3 Mốc kiểm soát chính: Mốc #1 (≤ 20/12: Nghiệm thu Tech P0) · Mốc #2 (≤ 15/01: Golive Ngành mới, Tạo CV, Tool, Template JD) · Mốc #3 (T02–T04: Giám sát CR & Pages/Session hàng tuần).</span>
+        <span>Slide 6 / 8</span>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5: CLIENT COORDINATION ==================== -->
-    <section class="slide" data-slide="5">
+    <!-- ==================== SLIDE 7: COORDINATION (TECH + UX + DR) ==================== -->
+    <section class="slide" data-slide="7">
       <div>
         <div class="s-head">
           <div>
-            <span class="s-pill">SLIDE 5 · HẠNG MỤC PHỐI HỢP CAREERVIET – GTV</span>
-            <h1 class="s-title">Danh sách đầu việc cần phối hợp triển khai ưu tiên trong tháng 12/2026</h1>
-            <p class="s-sub">Xếp hạng theo mức độ tác động trực tiếp đến Pageview và Applythanks giai đoạn cao điểm cuối năm</p>
+            <span class="s-pill">SLIDE 7 · HẠNG MỤC PHỐI HỢP CAREERVIET – GTV</span>
+            <h1 class="s-title">Danh sách hạng mục cần CareerViet phối hợp ưu tiên trong tháng 12/2026</h1>
+            <p class="s-sub">Gom toàn bộ điểm phụ thuộc Kỹ thuật, UX/UI, Cấu trúc và Backlink DR vào 1 bảng theo dõi thống nhất</p>
           </div>
-          <button class="copy-btn" onclick="copySlide(5)">📋 Copy text Slide 5</button>
+          <button class="copy-btn" onclick="copySlide(7)">📋 Copy text</button>
         </div>
 
         <div class="s-body">
@@ -728,62 +892,70 @@
             <table>
               <thead>
                 <tr>
-                  <th>Ưu tiên</th>
+                  <th>Mức</th>
                   <th>Hạng mục phối hợp</th>
-                  <th>Đầu mối triển khai</th>
+                  <th>Trạng thái 09/12</th>
+                  <th>Đầu mối</th>
                   <th>Hạn đề xuất</th>
-                  <th>Trạng thái hiện tại</th>
-                  <th>Tác động lên KPI tháng 12–04</th>
+                  <th>Tác động trực tiếp</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><span class="badge b-red">P0</span></td>
-                  <td><strong>Hoàn tất xử lý HTML Job Listing &lt; 2MB (Lỗi #1)</strong><br><span style="color:#64748b;font-size:11px">Loại bảng dịch `next-intl` (919KB) & khối tool (300KB) khỏi HTML server</span></td>
-                  <td>Dev CRV<br>(GTV QA)</td>
-                  <td><strong>15/12/2026</strong></td>
-                  <td><span class="badge b-amber">Đang xử lý vòng 2</span><br><span style="font-size:11px;color:#64748b">Build 04/12 còn 83/100 URL &gt;2MB</span></td>
-                  <td>Giúp Googlebot đọc đủ 50 tin + phân trang, khôi phục traffic Job Listing.</td>
+                  <td><strong>Hoàn tất HTML &lt; 2MB (#1) & Đóng index trang 0 tin (#19)</strong></td>
+                  <td>#1 còn 83/100 URL &gt;2MB · #19 chưa bắt đầu</td>
+                  <td>Dev CRV (GTV QA)</td>
+                  <td><strong>15/12</strong> (QA ≤20/12)</td>
+                  <td>Mở khóa crawl/index Job Listing & điều kiện mở lại Textlink.</td>
                 </tr>
                 <tr>
                   <td><span class="badge b-red">P0</span></td>
-                  <td><strong>Đóng index trang Job Listing 0 tin (Lỗi #19) & điểm tồn #5, #9</strong><br><span style="color:#64748b;font-size:11px">Noindex URL rỗng sau đợt cập nhật 19/11; hoàn thiện H1 quận & thẻ noindex</span></td>
-                  <td>Dev CRV<br>(GTV QA)</td>
-                  <td><strong>15/12/2026</strong></td>
-                  <td><span class="badge b-slate">Chờ lịch triển khai</span></td>
-                  <td>Tập trung ngân sách crawl & tín hiệu xếp hạng về các URL có việc làm thật.</td>
+                  <td><strong>Chốt 2 quy tắc kỹ thuật (#7 URL công ty `-p/-k` & #4 phân trang)</strong></td>
+                  <td>GTV đã gửi phương án đề xuất</td>
+                  <td>PO CRV</td>
+                  <td><strong>Trong họp</strong></td>
+                  <td>Mở đường cho Dev triển khai đợt P1 (301 có dấu, `-k/-kl`, Schema).</td>
                 </tr>
                 <tr>
                   <td><span class="badge b-amber">P1</span></td>
-                  <td><strong>Mở cấu trúc URL Ngành nghề + Sub-category trên Menu</strong><br><span style="color:#64748b;font-size:11px">Chốt danh sách ngành mở mới & golive đường dẫn</span></td>
-                  <td>Product CRV + Dev CRV</td>
-                  <td><strong>20/12/2026</strong><br><span style="font-size:11px;color:#b91c1c">(hạn cũ 13/11)</span></td>
-                  <td><span class="badge b-amber">Chờ chốt danh sách</span></td>
-                  <td>Mở thêm nhóm trang đích ngành nghề đón sóng tìm việc Q1/2027.</td>
+                  <td><strong>Chốt list Ngành nghề mở mới trên Menu & Duyệt UI Tạo CV / Mẫu CV</strong></td>
+                  <td>Ngành chờ chốt (13/11) · UI CV chờ duyệt (08/12)</td>
+                  <td>Product CRV</td>
+                  <td><strong>15–20/12</strong></td>
+                  <td>Tạo nguồn Pageview mới đón sóng Q1/2027 (cụm ngành + Tạo CV).</td>
                 </tr>
                 <tr>
                   <td><span class="badge b-amber">P1</span></td>
-                  <td><strong>Duyệt & golive Tạo CV / Mẫu CV (subfolder) + 4 Tool mới</strong><br><span style="color:#64748b;font-size:11px">Duyệt giao diện UI/UX Hub Tạo CV & Mẫu CV</span></td>
-                  <td>Product CRV + Dev CRV</td>
-                  <td><strong>20/12/2026</strong><br><span style="font-size:11px;color:#b91c1c">(duyệt 08/12)</span></td>
-                  <td><span class="badge b-amber">Chờ phản hồi UI</span></td>
-                  <td>Tăng trưởng nguồn traffic mới cụm Tool/CV (hướng tới 150K–300K PV/tháng).</td>
+                  <td><strong>Cập nhật 1.119 cặp Dynamic Link · Golive 5 template JD & Hub</strong></td>
+                  <td>GTV gửi file 02/12 · 5 template JD trên staging</td>
+                  <td>Team / Product CRV</td>
+                  <td><strong>11–25/12</strong></td>
+                  <td>Dồn tín hiệu vào URL chính, nâng `Pages/Session` & CR Job Detail.</td>
                 </tr>
                 <tr>
                   <td><span class="badge b-amber">P1</span></td>
-                  <td><strong>Cập nhật 1.119 cặp Dynamic Internal Link & Golive 5 template JD + Hub</strong><br><span style="color:#64748b;font-size:11px">GTV đã bàn giao file 1.119 URL (02/12) & review staging JD (11/12)</span></td>
-                  <td>Team CRV + Product CRV</td>
-                  <td><strong>18–25/12/2026</strong></td>
-                  <td><span class="badge b-blue">Đang triển khai</span></td>
-                  <td>Dồn internal link vào URL chính, nâng `Pages/Session` & tỷ lệ ứng tuyển.</td>
+                  <td><strong>Duyệt mẫu Tiêu đề tin NTD, Rule Job Expired (301/410) & API vệ tinh</strong></td>
+                  <td>Mẫu NTD chờ duyệt · API test site Đà Nẵng</td>
+                  <td>Product / Dev CRV</td>
+                  <td><strong>11–15/12</strong></td>
+                  <td>Giữ nguồn Google Jobs ≥20K URL/ngày & đẩy nhanh 6 site vệ tinh.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-blue">P1 · DR</span></td>
+                  <td><strong>Duyệt 5 bài PR báo · 301 link 29 trường ĐH · Duyệt hướng Data PR / Badge NTD</strong></td>
+                  <td>5 bài PR chờ duyệt (đặt 0/5) · giữ link tuoitre.vn</td>
+                  <td>Marketing / Dev / Sales CRV</td>
+                  <td><strong>Trong họp · Q1/27</strong></td>
+                  <td>Nền tảng đẩy DR 72 → 75–77 (+150–220 RD dofollow mới).</td>
                 </tr>
                 <tr>
                   <td><span class="badge b-slate">P2</span></td>
-                  <td><strong>Cấp quyền Service Account (GSC/GA4) & lịch sử release 15/09–25/11</strong><br><span style="color:#64748b;font-size:11px">Phục vụ đo lường chính xác tác động sau từng đợt deploy</span></td>
+                  <td><strong>Cấp quyền Service Account (GSC/GA4) & lịch deploy 15/09–25/11 + log bot</strong></td>
+                  <td>Chưa cấp quyền · chưa có changelog release</td>
                   <td>PO / Tech CRV</td>
-                  <td><strong>13/12/2026</strong></td>
-                  <td><span class="badge b-slate">Chờ cấp quyền</span></td>
-                  <td>Đảm bảo dữ liệu theo dõi tuần/tháng minh bạch sau Google Core Update.</td>
+                  <td><strong>11–13/12</strong></td>
+                  <td>Đo lường chính xác tác động sau từng đợt deploy & Google Update.</td>
                 </tr>
               </tbody>
             </table>
@@ -791,89 +963,89 @@
         </div>
       </div>
       <div class="s-foot">
-        <span>Quy trình nghiệm thu áp dụng: Sau khi Dev CRV triển khai, GTV kiểm chứng trực tiếp trên production trong ≤ 7 ngày trước khi đánh dấu hoàn thành.</span>
-        <span>Slide 5 / 6</span>
+        <span>Quy ước nghiệm thu 2 lớp: Hạng mục Dev báo deploy chuyển sang trạng thái chờ kiểm; chỉ tính hoàn thành sau khi GTV kiểm chứng production đạt trong ≤ 7 ngày.</span>
+        <span>Slide 7 / 8</span>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: DECISION GATE ==================== -->
-    <section class="slide" data-slide="6">
+    <!-- ==================== SLIDE 8: DECISIONS, GATE & INTERNAL AUDIT CHECKLIST ==================== -->
+    <section class="slide" data-slide="8">
       <div>
         <div class="s-head">
           <div>
-            <span class="s-pill">SLIDE 6 · QUYẾT ĐỊNH CẦN CHỐT & MỐC KIỂM SOÁT</span>
-            <h1 class="s-title" id="s6-title">Các quyết định cần thống nhất trong tuần 09–15/12/2026 và mốc đánh giá 15/01/2027</h1>
-            <p class="s-sub" id="s6-sub">Khóa mục tiêu điều hành, lịch triển khai kỹ thuật và cơ chế chuyển kịch bản dự phòng (nếu cần)</p>
+            <span class="s-pill">SLIDE 8 · QUYẾT ĐỊNH TRONG BUỔI HỌP & MỐC KIỂM SOÁT</span>
+            <h1 class="s-title">Các quyết định cần thống nhất trong buổi họp tháng 11 và mốc đánh giá 15/01/2027</h1>
+            <p class="s-sub">Chốt ngay 4 quyết định điều hành để mở khóa tiến độ tháng 12 và chuẩn bị cho cao điểm sau Tết 2027</p>
           </div>
-          <button class="copy-btn" onclick="copySlide(6)">📋 Copy text Slide 6</button>
+          <button class="copy-btn" onclick="copySlide(8)">📋 Copy text</button>
         </div>
 
         <div class="s-body">
           <div class="grid-2" style="flex:1;">
-            <!-- Left column: Decisions needed this week -->
-            <div class="box white" style="display:flex;flex-direction:column;gap:10px;">
-              <div style="font-weight:800;font-size:14px;color:var(--navy);border-bottom:1px solid var(--border);padding-bottom:6px;">
-                A. Quyết định cần chốt ngay (Tuần 09–15/12/2026)
+            <!-- Left: 4 Meeting Decisions -->
+            <div class="box white" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-weight:800;font-size:13.5px;color:var(--navy);border-bottom:1px solid var(--border);padding-bottom:5px;">
+                A. 4 Quyết định cần chốt trong buổi họp
               </div>
-
-              <div class="box blue" style="padding:10px 12px;">
-                <div style="font-weight:700;font-size:12.5px;">1. Chốt lịch deploy vòng 2 cho Technical P0 (#1 & #19) trước 15–20/12</div>
-                <div style="font-size:12px;color:#334155;margin-top:3px;">Xác nhận ngày release chính thức của Dev CRV để GTV lên lịch nghiệm thu và mở lại chiến dịch Textlink Sidebar (2.400 link/tháng).</div>
+              <div class="box blue" style="padding:8px 11px;">
+                <div style="font-weight:700;font-size:12px;">1. Thống nhất phân bổ lại mục tiêu KPI T12/2026 – T04/2027 (Slide 3)</div>
+                <div style="font-size:11.5px;color:#334155;margin-top:2px;">T12 điều chỉnh về <strong>5.725.914 PV / 78.434 Apply</strong>, dồn trọng số vào cao điểm T2–T4/2027, giữ nguyên tổng 100% KPI cả năm.</div>
               </div>
-
-              <div class="box white" style="padding:10px 12px;">
-                <div style="font-weight:700;font-size:12.5px;">2. Chốt phạm vi & ngày golive: Cấu trúc Ngành nghề + Tạo CV + 5 Template JD</div>
-                <div style="font-size:12px;color:#334155;margin-top:3px;">Cần Product CRV xác nhận danh sách ngành nghề mở mới và ngày release cụ thể trên lịch phát hành tháng 12.</div>
+              <div class="box white" style="padding:8px 11px;">
+                <div style="font-weight:700;font-size:12px;">2. Chốt lịch deploy Technical P0 (#1, #19) trước 15/12 & 2 quy tắc P1 (#7 công ty, #4 phân trang)</div>
+                <div style="font-size:11.5px;color:#334155;margin-top:2px;">Xác nhận ngày deploy chính thức của Dev CRV và quy tắc 1 pháp nhân `-p` / tập đoàn `-k`, trang N tự canonical.</div>
               </div>
-
-              <div class="box amber internal-only" style="padding:10px 12px;">
-                <div style="font-weight:700;font-size:12.5px;">3. 🔒 Chốt 1 bộ số KPI duy nhất (Sheet 78,29M vs HĐ 85,01M) & Quy chế Backup 80%</div>
-                <div style="font-size:12px;color:#334155;margin-top:3px;">Account & Lead làm rõ bằng văn bản quan hệ giữa số Sheet (`78,29M / 1,024M`) và số HĐ (`85,01M / 1,106M`), đồng thời hoàn thiện Tracking SL T7–T8.</div>
+              <div class="box white" style="padding:8px 11px;">
+                <div style="font-weight:700;font-size:12px;">3. Chốt danh sách Ngành nghề mở mới, duyệt UI Tạo CV & 5 bài PR báo</div>
+                <div style="font-size:11.5px;color:#334155;margin-top:2px;">Để kịp golive trước 15/01 và đặt báo PR trong tháng 12 (giữ link `tuoitre.vn` trước khi gỡ `vieclam.tuoitre.vn`).</div>
               </div>
-
-              <div class="box white client-only" style="padding:10px 12px;">
-                <div style="font-weight:700;font-size:12.5px;">3. Cấp quyền Service Account GSC/GA4 & đồng bộ nhật ký release</div>
-                <div style="font-size:12px;color:#334155;margin-top:3px;">Giúp hai team đối chiếu tức thì biến động thứ hạng và lượt xem mỗi khi website cập nhật giao diện hoặc cấu trúc mới.</div>
+              <div class="box white" style="padding:8px 11px;">
+                <div style="font-weight:700;font-size:12px;">4. Cấp quyền Service Account GSC/GA4 & đồng bộ lịch deploy (hạn 13/12)</div>
+                <div style="font-size:11.5px;color:#334155;margin-top:2px;">Phục vụ kiểm chứng tự động sau mỗi lần release và tách rõ tác động kỹ thuật với cập nhật Google.</div>
               </div>
             </div>
 
-            <!-- Right column: Gate 15/01/2027 (Internal has 100% vs 80%; Client shows Q1 readiness milestone) -->
-            <div class="box white" style="display:flex;flex-direction:column;gap:10px;">
-              <div style="font-weight:800;font-size:14px;color:var(--navy);border-bottom:1px solid var(--border);padding-bottom:6px;" id="s6-right-hdr">
-                B. Mốc kiểm tra 15/01/2027 — Điều kiện đạt Kịch bản 100% vs Backup 80%
+            <!-- Right: Gate 15/01 + Internal QA checklist -->
+            <div class="box white" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-weight:800;font-size:13.5px;color:var(--navy);border-bottom:1px solid var(--border);padding-bottom:5px;" id="s8-right-hdr">
+                B. Mốc kiểm soát 15/01/2027 & Rà soát trước khi gửi khách
               </div>
 
-              <div class="internal-only" style="display:flex;flex-direction:column;gap:9px;flex:1;">
-                <div class="box green" style="padding:10px 12px;">
-                  <div style="font-weight:800;font-size:12.5px;color:var(--green);">✅ Điều kiện tiếp tục đánh Kịch bản 100% (Đủ 3/3 tiêu chí trước 15/01/2027)</div>
-                  <ul style="margin:5px 0 0;padding-left:16px;font-size:12px;color:#1e293b;">
-                    <li>Technical P0 (#1 HTML &lt;2MB, #19 trang 0 tin, #5 quận) đã <strong>Live Verified 100%</strong>.</li>
-                    <li>CRV đã golive <strong>Cấu trúc Ngành nghề + Tạo CV subfolder + 4 Tool mới</strong>.</li>
-                    <li>Thực tế Pageview tháng 12/2026 đạt <strong>≥ 5,73M PV</strong> (hoặc ≥ 6,60M theo chuẩn HĐ).</li>
-                  </ul>
+              <!-- Internal view: Gate 100% vs 80% + 5-point Deck T11 fix checklist -->
+              <div class="internal-only" style="display:flex;flex-direction:column;gap:8px;flex:1;">
+                <div class="box green" style="padding:8px 11px;">
+                  <div style="font-weight:800;font-size:12px;color:var(--green);">🔒 Decision Gate 15/01/2027: Giữ Kịch bản 100% vs Kích hoạt Backup 80%</div>
+                  <div style="font-size:11.5px;color:#1e293b;margin-top:3px;">
+                    • <strong>Đủ 3/3 → Chạy 100%:</strong> P0 (#1, #19, #5) Live Verified · Ngành mới + Tạo CV + 4 Tool golive · PV T12 ≥ 5,73M.<br>
+                    • <strong>Thiếu ≥ 1 → Backup 80%:</strong> Dồn 100% vào 6 ngành CR cao + 180 URL JL + Google Jobs để khóa sàn <strong>80% PV (62,6M–68,0M) & 95–100% Apply</strong> + dùng SLA Log đề xuất gia hạn (+60 ngày).
+                  </div>
                 </div>
 
-                <div class="box amber" style="padding:10px 12px;">
-                  <div style="font-weight:800;font-size:12.5px;color:var(--amber);">🛡 Kích hoạt Backup 80% (Nếu thiếu bất kỳ tiêu chí nào sau 15/01/2027)</div>
-                  <ul style="margin:5px 0 0;padding-left:16px;font-size:12px;color:#1e293b;">
-                    <li>Dừng đầu việc mở rộng chậm ra số; dồn 100% công lực vào <strong>180 URL JL cốt lõi + 6 ngành CR cao + Textlink + Google Jobs</strong> để khóa sàn <strong>80% PV (~62,6M–68,0M)</strong> và đẩy <strong>Apply lên 95–100%</strong>.</li>
-                    <li>Dùng <strong>CRV Dependencies & SLA Log</strong> làm căn cứ đề xuất điều chỉnh lộ trình / kích hoạt điều khoản gia hạn (+60 ngày) với CareerViet.</li>
+                <div class="box amber" style="padding:8px 11px;flex:1;">
+                  <div style="font-weight:800;font-size:12px;color:var(--amber);">🔒 Checklist 5 lỗi cần vá trên Deck 43 slide & Phụ lục 26 slide trước khi gửi KH</div>
+                  <ul style="margin:4px 0 0;padding-left:15px;font-size:11.3px;color:#1e293b;">
+                    <li><strong>Lệch số lũy kế PV:</strong> Đổi Slide 1 deck 43 trang từ <code>34.238.983</code> → <strong><code>34.241.279</code></strong> (khớp Phụ lục & Slide 4); đồng bộ target T12 ở Slide 4.2–4.5 với Slide 4.</li>
+                    <li><strong>Dọn placeholder:</strong> Chèn/xóa <strong>3 khung ảnh trống</strong> ở Slide 3.1b + <strong>2 khung ảnh</strong> ở Phụ lục (2.3, 2.4b); xử lý <strong>4 ô `CHỜ SỐ`</strong> & 7 dòng `Chưa cập nhật` ở 6.1; bỏ chữ `DRAFT v2`.</li>
+                    <li><strong>Bỏ note nội bộ:</strong> Xóa dòng *"cần thống nhất"* (chân Slide 4.3) và ẩn/tách **Slide A.3** (*Điểm cần sửa trên sheet*) khỏi Phụ lục gửi khách.</li>
+                    <li><strong>Thống nhất Landing Tết:</strong> Khớp Slide 3.4 (`Dừng` landing mới) với 4a/4b/4.5 (push URL sẵn có).</li>
+                    <li><strong>Chuẩn §1b:</strong> Sửa 3 chỗ `"giảm mạnh"` (Slide 1b, 2f, Phụ lục 3.0) thành số % cụ thể.</li>
                   </ul>
                 </div>
               </div>
 
+              <!-- Client view: 3 readiness milestones -->
               <div class="client-only" style="display:flex;flex-direction:column;gap:9px;flex:1;">
                 <div class="box green" style="padding:10px 12px;">
-                  <div style="font-weight:800;font-size:12.5px;color:var(--green);">Mốc sẵn sàng #1 — Trước 20/12/2026 (Mở khóa tăng trưởng)</div>
-                  <div style="font-size:12px;color:#1e293b;margin-top:4px;">Hoàn tất nghiệm thu production lỗi HTML &lt; 2MB, trang 0 tin và cập nhật 1.119 Dynamic Internal Link để kích hoạt lại đà phục hồi Job Listing.</div>
+                  <div style="font-weight:800;font-size:12.5px;color:var(--green);">Mốc #1 · Trước 20/12/2026 — Hoàn thiện nền tảng kỹ thuật</div>
+                  <div style="font-size:12px;color:#1e293b;margin-top:3px;">Nghiệm thu production HTML Job Listing &lt; 2MB, đóng index trang 0 tin, cập nhật 1.119 cặp Dynamic Link và mở lại chiến dịch Textlink Sidebar.</div>
                 </div>
                 <div class="box blue" style="padding:10px 12px;">
-                  <div style="font-weight:800;font-size:12.5px;color:var(--blue);">Mốc sẵn sàng #2 — Trước 15/01/2027 (Đón sóng Tết & Sau Tết)</div>
-                  <div style="font-size:12px;color:#1e293b;margin-top:4px;">Golive xong Cấu trúc Ngành nghề mới, Tạo CV/Mẫu CV, 4 Tool mới, 11 Template Job Detail và Hub Tất cả việc làm để Google index kịp trước kỳ nghỉ Tết (06/02/2027).</div>
+                  <div style="font-weight:800;font-size:12.5px;color:var(--blue);">Mốc #2 · Trước 15/01/2027 — Sẵn sàng cho sóng tuyển dụng Q1</div>
+                  <div style="font-size:12px;color:#1e293b;margin-top:3px;">Golive Cấu trúc Ngành nghề mới, Tạo CV / Mẫu CV, 4 Tool (2 đợt), đủ template Job Detail và Hub Tất cả việc làm để Google index kịp trước kỳ nghỉ Tết (06/02/2027).</div>
                 </div>
                 <div class="box white" style="padding:10px 12px;">
-                  <div style="font-weight:800;font-size:12.5px;">Mốc sẵn sàng #3 — Tháng 02–04/2027 (Thu hoạch cao điểm)</div>
-                  <div style="font-size:12px;color:#1e293b;margin-top:4px;">Giám sát hàng tuần tỷ lệ chuyển đổi (CR ≥ 1,55%), `Pages/Session` (≥ 7,8) và hiệu suất Google Jobs để tối ưu kịp thời theo từng nhóm ngành tuyển dụng mạnh sau Tết.</div>
+                  <div style="font-weight:800;font-size:12.5px;">Mốc #3 · T02–T04/2027 — Theo dõi tăng trưởng cao điểm</div>
+                  <div style="font-size:12px;color:#1e293b;margin-top:3px;">Giám sát hàng tuần tỷ lệ chuyển đổi (JL ≥ 2,2% · JD ≥ 1,5%), `Pages/Session` (≥ 7,8) và hiệu suất Google Jobs trên 6 nhóm ngành trọng điểm.</div>
                 </div>
               </div>
             </div>
@@ -881,17 +1053,16 @@
         </div>
       </div>
       <div class="s-foot">
-        <span>Cập nhật: 09/12/2026 · Phiên bản song hành Nội bộ Team & Phụ lục Chiến lược Báo cáo Tháng 11/2026</span>
-        <span>Slide 6 / 6</span>
+        <span>Cập nhật: 09/12/2026 · Bản v2 (Format B) — Đọc kèm Phụ lục phân tích 26 trang & Báo cáo chi tiết T11/2026</span>
+        <span>Slide 8 / 8</span>
       </div>
     </section>
 
   </main>
 
-  <!-- Presentation navigation bar -->
   <div class="present-nav">
     <button class="tb-btn" style="background:#0f172a" onclick="moveSlide(-1)">← Slide trước</button>
-    <span id="present-indicator" style="font-weight:700;font-size:13px;">Slide 1 / 6</span>
+    <span id="present-indicator" style="font-weight:700;font-size:13px;">Slide 1 / 8</span>
     <button class="tb-btn" style="background:#0f172a" onclick="moveSlide(1)">Slide sau →</button>
   </div>
 
@@ -909,21 +1080,22 @@ const SUM_7M_PV = 34241279;
 const SUM_7M_AP = 501281;
 const T11_PV = 3111277;
 const T11_AP = 55833;
+const TOTAL_SLIDES = 8;
 
 const REM_META = [
-  { code: "T8", label: "T12/2026", days: 31, wPv: 0.13, wAp: 0.15, focus: "Khắc phục Tech P0 + 180 URL JL + Textlink" },
-  { code: "T9", label: "T01/2027", days: 31, wPv: 0.15, wAp: 0.16, focus: "Tool/CV/Blog cận Tết + Ngành nghề mới" },
-  { code: "T10", label: "T02/2027", days: 28, wPv: 0.20, wAp: 0.19, focus: "Mở sóng sau Tết (từ 11/02) + 11 Template JD" },
-  { code: "T11", label: "T03/2027", days: 31, wPv: 0.27, wAp: 0.26, focus: "Đỉnh tuyển dụng Q1 — 6 ngành CR cao" },
-  { code: "T12", label: "T04/2027", days: 30, wPv: 0.25, wAp: 0.24, focus: "Duy trì đà tăng trưởng & tổng hợp nghiệm thu" },
+  { code: "T8", label: "T12/2026", days: 31, wPv: 0.13, wAp: 0.15, focus: "Tech P0 + 180 URL JL + Tool đợt 1 + Textlink" },
+  { code: "T9", label: "T01/2027", days: 31, wPv: 0.15, wAp: 0.16, focus: "Tạo CV + Tool đợt 2 + Ngành mới + 5 ngành yếu" },
+  { code: "T10", label: "T02/2027", days: 28, wPv: 0.20, wAp: 0.19, focus: "Mở sóng sau Tết (11/02) + đủ template JD + Hub" },
+  { code: "T11", label: "T03/2027", days: 31, wPv: 0.27, wAp: 0.26, focus: "Đỉnh tuyển dụng Q1 — 6 ngành Apply cao & Net CRO" },
+  { code: "T12", label: "T04/2027", days: 30, wPv: 0.25, wAp: 0.24, focus: "Duy trì đỉnh, tối ưu chuyển đổi & nghiệm thu" },
 ];
 
 let state = {
-  mode: "internal", // internal | client
-  scen: "100",      // 100 | 80
-  base: "sheet",    // sheet | contract
-  view: "scroll",   // scroll | present
-  s2m: "pv",        // pv | apply
+  mode: "internal",
+  scen: "100",
+  base: "sheet",
+  view: "scroll",
+  s3m: "pv",
   slideIdx: 1,
 };
 
@@ -988,78 +1160,87 @@ function getPlan() {
 function renderAll() {
   const p = getPlan();
   const accent = p.pct === 100 ? "#2563eb" : "#b45309";
+  const t12 = p.rows[0];
 
-  // Slide 1 KPI cards
+  // Slide 1
   document.getElementById("s1-cards").innerHTML = `
     <div class="box white">
-      <div class="k-lbl">Pageview đã đạt (T5–T11)</div>
+      <div class="k-lbl">Pageview lũy kế (T5–T11)</div>
       <div class="k-val">${fmtM(SUM_7M_PV)}</div>
-      <div class="k-sub">Đạt <strong>85,4%</strong> KH lũy kế 7T · T11: 3,11M (41,8% KH)</div>
+      <div class="k-sub">Đạt <strong>85,4%</strong> KH 7T · T11: 3,11M (41,8% KH)</div>
     </div>
     <div class="box white">
-      <div class="k-lbl">Applythanks đã đạt (T5–T11)</div>
+      <div class="k-lbl">Applythanks lũy kế (T5–T11)</div>
       <div class="k-val">${fmt(SUM_7M_AP)}</div>
-      <div class="k-sub">Đạt <strong>87,0%</strong> KH lũy kế 7T · T11: 55.833 (<strong>+6,4% YoY</strong>)</div>
+      <div class="k-sub">Đạt <strong>87,0%</strong> KH 7T · T11: 55.833 (<strong>+6,4% YoY</strong>)</div>
     </div>
     <div class="box blue">
-      <div class="k-lbl">PV cần đạt 5 tháng cuối (${p.pct}%)</div>
+      <div class="k-lbl">PV cần đạt 5T cuối (${p.pct}%)</div>
       <div class="k-val" style="color:${accent}">${fmtM(p.pvNeed)}</div>
-      <div class="k-sub">BQ <strong>${fmtM(p.pvAvg)}/tháng</strong> · Đỉnh T3–T4 sau Tết</div>
+      <div class="k-sub">BQ <strong>${fmtM(p.pvAvg)}/tháng</strong> · T12: ${fmtM(t12.pvTarget)}</div>
     </div>
     <div class="box green">
-      <div class="k-lbl">Apply cần đạt 5 tháng cuối (${p.pct}%)</div>
+      <div class="k-lbl">Apply cần đạt 5T cuối (${p.pct}%)</div>
       <div class="k-val" style="color:#15803d">${fmt(p.apNeed)}</div>
-      <div class="k-sub">BQ <strong>${fmt(p.apAvg)}/tháng</strong> · CR T11 đang đạt <strong>1,79%</strong></div>
+      <div class="k-sub">BQ <strong>${fmt(p.apAvg)}/tháng</strong> · CR T11 đạt <strong>1,79%</strong></div>
     </div>
   `;
 
   document.getElementById("s1-perf").innerHTML = `
     Sau 7/12 tháng (58,3% thời gian), dự án đạt <strong>${fmt(SUM_7M_PV)} Pageview</strong> và <strong>${fmt(SUM_7M_AP)} Applythanks</strong>.
-    Để hoàn thành mức <strong>${p.pct}% (${p.baseLabel}: ${fmtM(p.pvGoal)} PV / ${fmt(p.apGoal)} Apply)</strong>, 5 tháng cuối cần đóng góp <strong>${fmtM(p.pvNeed)} PV</strong> và <strong>${fmt(p.apNeed)} Apply</strong>.
+    Để hoàn thành <strong>${p.pct}% (${p.baseLabel}: ${fmtM(p.pvGoal)} PV / ${fmt(p.apGoal)} Apply)</strong>, 5 tháng cuối cần <strong>${fmtM(p.pvNeed)} PV</strong> và <strong>${fmt(p.apNeed)} Applythanks</strong>.
   `;
 
   document.getElementById("s1-strat").innerHTML = `
-    Chuyển trọng tâm sang <strong>4 nhóm tác động trực tiếp</strong>: (1) Đóng dứt điểm Technical P0 (#1 HTML &lt;2MB, #19 trang 0 tin) trong T12;
-    (2) Nâng <code>Pages/Session</code> từ <code>7,0 → 7,8</code> qua khối gợi ý tin & trang cảm ơn;
-    (3) Duy trì <code>CR ≥ 1,55%</code>; (4) Mở rộng Ngành nghề, Tạo CV & Tool đón đỉnh tuyển dụng T02–T04/2027.
+    Tập trung 2 bước rõ ràng: <strong>Bước 1 (T12)</strong> đóng dứt điểm Technical P0 (#1 HTML &lt;2MB, #19 trang 0 tin, 5.344 URL trùng) và 180 URL Job Listing;
+    <strong>Bước 2 (T12–T04)</strong> khai thác nhóm tạo <strong>44% Applythanks</strong> (Home/Hub/Công ty/Sau ứng tuyển), <strong>CRO 11 ngành Job Detail</strong> (+1.348 Apply/tháng), 4 Tool chia 2 đợt và Plan DR 72 → 75–77.
   `;
 
   document.getElementById("s1-dec").innerHTML = state.mode === "client"
-    ? `Chốt trong tuần 09–15/12: <strong>(1)</strong> Lịch deploy vòng 2 cho Technical P0 (#1 & #19) trước 20/12; <strong>(2)</strong> Danh sách Ngành nghề mở mới & ngày golive Tạo CV, 5 template Job Detail trước 20/12; <strong>(3)</strong> Quyền Service Account GSC/GA4.`
-    : `<strong>(1)</strong> Đóng Technical P0 trong T12 để mở lại Textlink; <strong>(2)</strong> Chốt 1 bộ số chuẩn (Sheet 78,29M vs HĐ 85,01M); <strong>(3)</strong> Áp <strong>Decision Gate 15/01/2027</strong> để quyết định giữ Kịch bản 100% hay chuyển Backup 80%.`;
+    ? `Chốt trong họp: <strong>(1)</strong> Phân bổ lại KPI T12–T04 giữ nguyên 100% năm; <strong>(2)</strong> Lịch deploy P0 (#1, #19) trước 15/12 & 2 quy tắc P1 (#7 công ty, #4 phân trang); <strong>(3)</strong> List Ngành nghề mới, duyệt UI Tạo CV, 5 bài PR & quyền Service Account GSC/GA4.`
+    : `<strong>(1)</strong> Vá 5 lỗi trên Deck 43 trang & Phụ lục (Slide 8) trước khi gửi KH; <strong>(2)</strong> Chốt 1 bộ số chuẩn (Sheet 78,29M vs HĐ 85,01M); <strong>(3)</strong> Áp <strong>Decision Gate 15/01/2027</strong> để quyết định giữ 100% hay kích hoạt Backup 80%.`;
 
-  // Slide 2
-  document.getElementById("s2-title").textContent = state.mode === "client"
+  // Slide 3
+  document.getElementById("s3-title").textContent = state.mode === "client"
     ? "Phân bổ mục tiêu Organic Pageview và Applythanks giai đoạn 12/2026 – 04/2027"
     : `Phân bổ mục tiêu KPI 5 tháng cuối — Kịch bản ${p.pct}% (${p.baseLabel})`;
 
-  document.getElementById("s2-leg-color").textContent = p.pct === 100 ? "Xanh dương:" : "Vàng hổ phách:";
-  document.getElementById("s2-leg-color").style.color = accent;
+  document.getElementById("s3-leg-color").textContent = p.pct === 100 ? "Xanh dương:" : "Vàng hổ phách:";
+  document.getElementById("s3-leg-color").style.color = accent;
 
-  document.getElementById("s2-side-cards").innerHTML = `
-    <div class="box blue">
-      <div class="k-lbl">Mục tiêu Pageview cả năm (${p.pct}%)</div>
-      <div class="k-val" style="color:${accent}">${fmt(p.pvGoal)}</div>
-      <div class="k-sub">Còn lại 5T: <strong>${fmt(p.pvNeed)}</strong> (BQ ${fmt(p.pvAvg)}/tháng)</div>
-    </div>
-    <div class="box green">
-      <div class="k-lbl">Mục tiêu Applythanks cả năm (${p.pct}%)</div>
-      <div class="k-val" style="color:#15803d">${fmt(p.apGoal)}</div>
-      <div class="k-sub">Còn lại 5T: <strong>${fmt(p.apNeed)}</strong> (BQ ${fmt(p.apAvg)}/tháng)</div>
-    </div>
-    <div class="box white">
-      <div class="k-lbl">Lưu ý mùa vụ Tết Đinh Mùi (06/02/2027)</div>
-      <div class="k-sub" style="margin-top:4px;font-size:12px;">
-        • <strong>T12–T01:</strong> Hồi phục dần từ nền T11 khi Technical P0 live.<br>
-        • <strong>T02–T04:</strong> Gánh <strong>72% PV</strong> & <strong>69% Apply</strong> của 5 tháng cuối khi thị trường tuyển dụng tăng tốc sau Tết.
+  document.getElementById("s3-summary-box").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <div class="k-lbl">Mục tiêu cả năm (${p.pct}%) · Còn thiếu 5T</div>
+        <div style="font-size:15px;font-weight:800;color:${accent};margin-top:2px;">
+          ${fmtM(p.pvGoal)} PV (thiếu ${fmtM(p.pvNeed)}) · ${fmt(p.apGoal)} Apply (thiếu ${fmt(p.apNeed)})
+        </div>
       </div>
+      <span class="badge ${p.pct === 100 ? "b-blue" : "b-amber"}">CR cần: ${((p.apNeed / p.pvNeed) * 100).toFixed(2)}%</span>
     </div>
   `;
 
-  document.getElementById("s2-tbody").innerHTML = p.rows.map((r) => `
+  // Sync T12 Page-Group breakdown proportionally using 3.1b weights (51.2% JL, 46.8% JD, 2.0% Tool/Blog)
+  const jlPv = Math.round(t12.pvTarget * 0.512);
+  const jdPv = Math.round(t12.pvTarget * 0.468);
+  const tbPv = t12.pvTarget - jlPv - jdPv;
+  const apJl = Math.round(t12.apTarget * 0.331);
+  const apJd = Math.round(t12.apTarget * 0.221);
+  const apOther = Math.round(t12.apTarget * 0.440);
+
+  document.getElementById("s3-t12-groups").innerHTML = `
+    <tr><td><strong>PV · Job Listing</strong> (51,2%)</td><td class="num">3.718.609</td><td class="num"><strong style="color:${accent}">${fmt(jlPv)}</strong></td><td class="num">≥ 2,2%</td></tr>
+    <tr><td><strong>PV · Job Detail</strong> (46,8%)</td><td class="num">3.400.369</td><td class="num"><strong style="color:${accent}">${fmt(jdPv)}</strong></td><td class="num">≥ 1,5%</td></tr>
+    <tr><td><strong>PV · Tool/CV + Blog</strong> (2,0%)</td><td class="num">146.768</td><td class="num"><strong style="color:${accent}">${fmt(tbPv)}</strong></td><td class="num">Widget UTM</td></tr>
+    <tr class="tot"><td>TỔNG PV T12</td><td class="num">7.265.746</td><td class="num">${fmt(t12.pvTarget)}</td><td class="num">${t12.cr}%</td></tr>
+    <tr><td><strong>Apply · Nhóm Khác</strong> (44,0%)</td><td class="num">40.717</td><td class="num"><strong style="color:#15803d">${fmt(apOther)}</strong></td><td class="num">Home/Hub/Sau UT</td></tr>
+    <tr><td><strong>Apply · JL + JD</strong> (55,2%)</td><td class="num">51.049</td><td class="num"><strong style="color:#15803d">${fmt(apJl + apJd)}</strong></td><td class="num">JL ${fmt(apJl)} · JD ${fmt(apJd)}</td></tr>
+  `;
+
+  document.getElementById("s3-tbody").innerHTML = p.rows.map((r) => `
     <tr>
       <td><strong>${r.code}</strong></td>
-      <td>${r.label} <span style="color:#64748b;font-size:10.5px">(${r.days}N)</span></td>
+      <td>${r.label} <span style="color:#64748b;font-size:10px">(${r.days}N)</span></td>
       <td class="num">${Math.round(r.wPv * 100)}%</td>
       <td class="num"><strong style="color:${accent}">${fmt(r.pvTarget)}</strong></td>
       <td class="num">${fmt(r.pvDay)}</td>
@@ -1068,7 +1249,7 @@ function renderAll() {
       <td class="num"><strong style="color:#15803d">${fmt(r.apTarget)}</strong></td>
       <td class="num">${fmt(r.apDay)}</td>
       <td class="num"><span class="badge b-green">${r.cr}%</span></td>
-      <td style="font-size:11.5px">${r.focus}</td>
+      <td style="font-size:11.2px">${r.focus}</td>
     </tr>
   `).join("") + `
     <tr class="tot">
@@ -1082,28 +1263,28 @@ function renderAll() {
       <td class="num">${fmt(p.apNeed)}</td>
       <td class="num">${fmt(Math.round(p.apNeed / 151))}</td>
       <td class="num">${((p.apNeed / p.pvNeed) * 100).toFixed(2)}%</td>
-      <td>Tổng hợp khớp mục tiêu ${p.pct}% cả năm</td>
+      <td>Khớp mục tiêu ${p.pct}% cả năm</td>
     </tr>
   `;
 
-  renderS2Chart(p);
+  renderS3Chart(p);
 
-  // Slide 4 phase KPI pills
-  document.getElementById("s4-p1-kpi").textContent = `Mục tiêu T12/2026: ${fmtM(p.rows[0].pvTarget)} PV · ${fmt(p.rows[0].apTarget)} Apply`;
-  document.getElementById("s4-p2-kpi").textContent = `Mục tiêu T01/2027: ${fmtM(p.rows[1].pvTarget)} PV · ${fmt(p.rows[1].apTarget)} Apply`;
+  // Slide 6 phase KPIs
+  document.getElementById("s6-p1-kpi").textContent = `Mục tiêu T12/2026: ${fmtM(p.rows[0].pvTarget)} PV · ${fmt(p.rows[0].apTarget)} Apply`;
+  document.getElementById("s6-p2-kpi").textContent = `Mục tiêu T01/2027: ${fmtM(p.rows[1].pvTarget)} PV · ${fmt(p.rows[1].apTarget)} Apply`;
   const p3Pv = p.rows[2].pvTarget + p.rows[3].pvTarget + p.rows[4].pvTarget;
   const p3Ap = p.rows[2].apTarget + p.rows[3].apTarget + p.rows[4].apTarget;
-  document.getElementById("s4-p3-kpi").textContent = `Mục tiêu T02–T04: ${fmtM(p3Pv)} PV · ${fmt(p3Ap)} Apply`;
+  document.getElementById("s6-p3-kpi").textContent = `Mục tiêu T02–T04: ${fmtM(p3Pv)} PV · ${fmt(p3Ap)} Apply`;
 }
 
-function renderS2Chart(p) {
-  const isPv = state.s2m === "pv";
+function renderS3Chart(p) {
+  const isPv = state.s3m === "pv";
   const actuals = isPv ? ACTUAL_PV : ACTUAL_AP;
   const yoys = isPv ? YOY_PV : YOY_AP;
   const targets = p.rows.map((r) => (isPv ? r.pvTarget : r.apTarget));
   const maxV = Math.max(...actuals, ...targets, ...yoys, 1);
 
-  const W = 640, H = 205, pL = 48, pR = 12, pT = 18, pB = 34;
+  const W = 640, H = 200, pL = 48, pR = 10, pT = 18, pB = 34;
   const plotW = W - pL - pR, plotH = H - pT - pB;
   const slot = plotW / 12, barW = slot * 0.56;
   const yPos = (v) => pT + plotH - (v / (maxV * 1.15)) * plotH;
@@ -1130,7 +1311,7 @@ function renderS2Chart(p) {
     svg += `<text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="8" fill="#64748b">${M_LABELS[i]}</text>`;
   }
   svg += `<polyline fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,2" points="${yoyPts.join(" ")}"/>`;
-  document.getElementById("s2-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${svg}</svg>`;
+  document.getElementById("s3-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${svg}</svg>`;
 }
 
 function setMode(m) {
@@ -1159,10 +1340,10 @@ function setBase(b) {
   renderAll();
 }
 
-function setS2Metric(m) {
-  state.s2m = m;
-  document.querySelectorAll("[data-s2m]").forEach((el) => el.classList.toggle("active", el.dataset.s2m === m));
-  renderS2Chart(getPlan());
+function setS3Metric(m) {
+  state.s3m = m;
+  document.querySelectorAll("[data-s3m]").forEach((el) => el.classList.toggle("active", el.dataset.s3m === m));
+  renderS3Chart(getPlan());
 }
 
 function setView(v) {
@@ -1173,13 +1354,13 @@ function setView(v) {
 }
 
 function moveSlide(delta) {
-  state.slideIdx = Math.max(1, Math.min(6, state.slideIdx + delta));
+  state.slideIdx = Math.max(1, Math.min(TOTAL_SLIDES, state.slideIdx + delta));
   document.querySelectorAll(".slide").forEach((s) => s.classList.toggle("current", Number(s.dataset.slide) === state.slideIdx));
   updateSlideIndicator();
 }
 
 function updateSlideIndicator() {
-  document.getElementById("present-indicator").textContent = `Slide ${state.slideIdx} / 6`;
+  document.getElementById("present-indicator").textContent = `Slide ${state.slideIdx} / ${TOTAL_SLIDES}`;
 }
 
 document.addEventListener("keydown", (e) => {
@@ -1192,16 +1373,17 @@ async function copySlide(num) {
   const slide = document.querySelector(`.slide[data-slide="${num}"]`);
   if (!slide) return;
   const clone = slide.cloneNode(true);
-  clone.querySelectorAll(".copy-btn, .s-foot, .internal-only").forEach((el) => {
-    if (el.classList.contains("internal-only") && state.mode === "client") el.remove();
+  clone.querySelectorAll(".copy-btn, .s-foot, .internal-only, .client-only").forEach((el) => {
     if (el.classList.contains("copy-btn") || el.classList.contains("s-foot")) el.remove();
+    if (el.classList.contains("internal-only") && state.mode === "client") el.remove();
+    if (el.classList.contains("client-only") && state.mode === "internal") el.remove();
   });
   const text = clone.innerText.replace(/\n{3,}/g, "\n\n").trim();
   try {
     await navigator.clipboard.writeText(text);
     showToast(`✅ Đã copy nội dung Slide ${num} vào clipboard!`);
   } catch {
-    showToast("Trình duyệt chặn clipboard; hãy bôi đen và Ctrl/Cmd+C trực tiếp.");
+    showToast("Trình duyệt chặn clipboard; hãy bôi đen và Cmd/Ctrl+C trực tiếp.");
   }
 }
 
